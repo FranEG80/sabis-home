@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { phoneHref, site, whatsappHref } from '../data/site';
+
+const title = 'Contacto para una avería de agua | Sabis Home';
+const description = 'Contacta con Sabis Home por una avería de agua en la costa de Granada o la Alpujarra granadina.';
+const phoneLink = phoneHref();
+const whatsappLink = whatsappHref();
+const hasChannels = Boolean(phoneLink || site.email || whatsappLink);
+---
+
+<BaseLayout title={title} description={description}>
+  <h1>Contacto</h1>
+  <p>Para consultar una avería, indica dónde está el inmueble y describe brevemente qué ocurre.</p>
+
+  {hasChannels ? (
+    <ul>
+      {phoneLink && <li><a href={phoneLink}>Llamar al {site.phone}</a></li>}
+      {site.email && <li><a href={'mailto:' + site.email}>Enviar un correo a {site.email}</a></li>}
+      {whatsappLink && <li><a href={whatsappLink} rel="noopener noreferrer">Contactar por WhatsApp</a></li>}
+    </ul>
+  ) : (
+    <p role="status">Los canales de contacto se añadirán cuando el propietario confirme los datos de atención.</p>
+  )}
+
+  <p>Indica también si la consulta está relacionada con un siniestro gestionado por MAPFRE.</p>
+  <p><a href="/zonas-de-servicio/">Consultar las zonas de servicio</a></p>
+</BaseLayout>

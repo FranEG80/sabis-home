@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Direct old pages to their closest new equivalents.
+RewriteRule ^pagina-de-inicio/?$ / [R=301,L]
+RewriteRule ^fontanero-24h/?$ /servicios/ [R=301,L]
+RewriteRule ^fontanero-en-motril/?$ /zonas-de-servicio/ [R=301,L]
+RewriteRule ^fontanero-en-almunecar-24-horas/?$ /zonas-de-servicio/ [R=301,L]
+RewriteRule ^localizacion-de-averias-con-gas-trazador/?$ /servicios/ [R=301,L]
+
+# Permanently removed topics.
+RewriteRule ^blog/?$ - [G,L]
+RewriteRule ^purificadores-de-aire/?$ - [G,L]

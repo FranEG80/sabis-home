@@ -1,0 +1,14 @@
+old_path,decision,new_path_or_status
+/,keep,/
+/pagina-de-inicio/,301,/
+/contacto/,keep,/contacto/
+/sobre-nosotros/,keep,/sobre-nosotros/
+/fontanero-24h/,301,/servicios/
+/fontanero-en-motril/,301,/zonas-de-servicio/
+/fontanero-en-almunecar-24-horas/,301,/zonas-de-servicio/
+/localizacion-de-averias-con-gas-trazador/,301,/servicios/
+/blog/,410,Gone
+/purificadores-de-aire/,410,Gone
+/aviso-legal/,keep,/aviso-legal/
+/politica-de-privacidad/,keep,/politica-de-privacidad/
+/politica-de-cookies/,keep,/politica-de-cookies/

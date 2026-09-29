@@ -1,0 +1,639 @@
+{
+  "source": "Internet Archive Wayback Machine",
+  "reference_capture": "20260413080354",
+  "generated_at": "2026-09-29T08:15:04.329281",
+  "pages": [
+    {
+      "ok": true,
+      "url": "https://sabis.pro/",
+      "capture": "20260413080354",
+      "bytes": 103669,
+      "kind": "page",
+      "path": "/",
+      "title": "localización, detección de fugas en tuberías - localización y reparación de averías en tuberías de agua",
+      "description": "localización y reparación de averías en tuberías de agua de presión, desagües y filtraciones de cubiertas",
+      "h1": [],
+      "headings": [
+        "localización de fugas en tuberías de presión con gas trazador",
+        "Localización de arquetas y trazado de red de saneamiento e inspección de tuberías con cámara",
+        "Localización de averías con cámara termográfica",
+        "Localización de averías con geófono",
+        "Servicio rápido y comprometido"
+      ],
+      "text_file": "textos/inicio.md"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/aviso-legal/",
+      "capture": "20260207051630",
+      "bytes": 64330,
+      "kind": "page",
+      "path": "/aviso-legal",
+      "title": "Aviso legal - localización y reparación de averías en tuberías de agua",
+      "description": "",
+      "h1": [],
+      "headings": [],
+      "text_file": "textos/aviso-legal.md"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/blog/",
+      "capture": "20260207040039",
+      "bytes": 58461,
+      "kind": "page",
+      "path": "/blog",
+      "title": "Blog - localización y reparación de averías en tuberías de agua",
+      "description": "",
+      "h1": [
+        "Blog"
+      ],
+      "headings": [
+        "Blog",
+        "Fontanero en Motril",
+        "Localización de averías con gas trazador",
+        "Purificadores de aire filtro hepa, ¿sirve para los virus?"
+      ],
+      "text_file": "textos/blog.md"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/contacto/",
+      "capture": "20260311223514",
+      "bytes": 68340,
+      "kind": "page",
+      "path": "/contacto",
+      "title": "Contacto - localización y reparación de averías en tuberías de agua",
+      "description": "",
+      "h1": [],
+      "headings": [],
+      "text_file": "textos/contacto.md"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/fontanero-24h/",
+      "capture": "20260207034111",
+      "bytes": 58411,
+      "kind": "page",
+      "path": "/fontanero-24h",
+      "title": "Fontanero en motril 24H-Sabis mantenimiento y reparaciones",
+      "description": "🚽Reparaciones de fontaneria , Fontanero 24h en Motril, Salobreña, Almuñecar, La herradura, Calahonda, Castell de ferro✅.",
+      "h1": [],
+      "headings": [
+        "Donde prestamos Servicios de fontanero 24 horas",
+        "Accede a nuestra tienda online y compra facilmente",
+        "Servicios de fontanería",
+        "Fontanero de urgencia en Motril y Costa Tropical",
+        "Llámanos o mandanos un whatsapp al 744 47 54 15",
+        "solucionaremos tus problemas de fontanería",
+        "Con mas de 20 años de experiencia en trabajos de reparación e instalaciones de fontanería, ofrecemos un servicio profesional y adaptado al cliente. Con total garantía a un precio justo.",
+        "Fontanero en Motril y resto de costa tropical 24h"
+      ],
+      "text_file": "textos/fontanero-24h.md"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/fontanero-en-almunecar-24-horas/",
+      "capture": "20260207033229",
+      "bytes": 60091,
+      "kind": "page",
+      "path": "/fontanero-en-almunecar-24-horas",
+      "title": "Fontanero en Almuñécar 24 Horas | Sabis Home -Fontanería - localización y reparación de averías en tuberías de agua",
+      "description": "fontanero en Almuñécar 24 horas. Sabis Home ofrece servicios de fontanería 24 horas. ¡Llámanos ahora y solucionaremos tu avería!",
+      "h1": [],
+      "headings": [],
+      "text_file": "textos/fontanero-en-almunecar-24-horas.md"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/fontanero-en-motril/",
+      "capture": "20260207052113",
+      "bytes": 67215,
+      "kind": "page",
+      "path": "/fontanero-en-motril",
+      "title": "Fontanero en Motril - localización y reparación de averías en tuberías de agua",
+      "description": "Fontanero en Motril: Soluciones Rápidas y Fiables para tu Hogar o Negocio¿Buscas un fontanero de confianza? Sabis slu.",
+      "h1": [],
+      "headings": [],
+      "text_file": "textos/fontanero-en-motril.md"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/localizacion-de-averias-con-gas-trazador/",
+      "capture": "20260311225650",
+      "bytes": 89150,
+      "kind": "page",
+      "path": "/localizacion-de-averias-con-gas-trazador",
+      "title": "Localización de averías con gas trazador - localización y reparación de averías en tuberías de agua",
+      "description": "La localización de averías con gas trazador te permitirá reparar tus tuberías de forma precisa y sin destrozos innecesarios.",
+      "h1": [],
+      "headings": [],
+      "text_file": "textos/localizacion-de-averias-con-gas-trazador.md"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/pagina-de-inicio/",
+      "capture": "20260207051533",
+      "bytes": 81109,
+      "kind": "page",
+      "path": "/pagina-de-inicio",
+      "title": "Sabis, productos y servicios de fontanería - localización y reparación de averías en tuberías de agua",
+      "description": "",
+      "h1": [],
+      "headings": [
+        "Fontanería en la costa de Granada",
+        "Fontanero en Motril",
+        "Fontanero en Almuñecar",
+        "Fontanero en Salobreña",
+        "Fontanero en Calstell de Ferro",
+        "Fontanero en la Herradura",
+        "Fontanero urgente 24 horas",
+        "Depuradoras para piscinas",
+        "Suministro e instalación de sanitarios Roca y Gala"
+      ],
+      "text_file": "textos/pagina-de-inicio.md"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/politica-de-cookies/",
+      "capture": "20260115181119",
+      "bytes": 97522,
+      "kind": "page",
+      "path": "/politica-de-cookies",
+      "title": "Politica de cookies - localización y reparación de averías en tuberías de agua",
+      "description": "",
+      "h1": [],
+      "headings": [],
+      "text_file": "textos/politica-de-cookies.md"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/politica-de-privacidad/",
+      "capture": "20260207043739",
+      "bytes": 68059,
+      "kind": "page",
+      "path": "/politica-de-privacidad",
+      "title": "Política de privacidad - localización y reparación de averías en tuberías de agua",
+      "description": "",
+      "h1": [],
+      "headings": [],
+      "text_file": "textos/politica-de-privacidad.md"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/purificadores-de-aire/",
+      "capture": "20260207042745",
+      "bytes": 82271,
+      "kind": "page",
+      "path": "/purificadores-de-aire",
+      "title": "Purificadores de aire filtro hepa, ¿sirve para los virus? - sabis.pro",
+      "description": "Informate aquí del purificadores de aire con filtro hepa, ventajas, efectividad, como funciona y decide cual te interesa.",
+      "h1": [],
+      "headings": [
+        "¿Qué es el filtro hepa?",
+        "Purificadores de aire con filtro hepa y luz uv",
+        "Compra purificadores con filtro hepa y luz uv"
+      ],
+      "text_file": "textos/purificadores-de-aire.md"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/sobre-nosotros/",
+      "capture": "20260207033751",
+      "bytes": 54582,
+      "kind": "page",
+      "path": "/sobre-nosotros",
+      "title": "Sobre nosotros - localización y reparación de averías en tuberías de agua",
+      "description": "",
+      "h1": [],
+      "headings": [],
+      "text_file": "textos/sobre-nosotros.md"
+    }
+  ],
+  "images": [
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2020/09/splashing-165192_1280-100x100.jpg",
+      "capture": "20240329233606",
+      "file": "imagenes/2020/09/splashing-165192_1280-100x100.jpg",
+      "bytes": 3696,
+      "kind": "image",
+      "path": "/wp-content/uploads/2020/09/splashing-165192_1280-100x100.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2020/09/splashing-165192_1280-300x300.jpg",
+      "capture": "20240329233436",
+      "file": "imagenes/2020/09/splashing-165192_1280-300x300.jpg",
+      "bytes": 20476,
+      "kind": "image",
+      "path": "/wp-content/uploads/2020/09/splashing-165192_1280-300x300.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254573-edited-2-1024x769.jpg",
+      "capture": "20240329233411",
+      "file": "imagenes/2024/01/1704981254573-edited-2-1024x769.jpg",
+      "bytes": 81007,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254573-edited-2-1024x769.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254573-edited-2-1536x1153.jpg",
+      "capture": "20240329233513",
+      "file": "imagenes/2024/01/1704981254573-edited-2-1536x1153.jpg",
+      "bytes": 148819,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254573-edited-2-1536x1153.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254573-edited-2-2048x1538.jpg",
+      "capture": "20240329233620",
+      "file": "imagenes/2024/01/1704981254573-edited-2-2048x1538.jpg",
+      "bytes": 229080,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254573-edited-2-2048x1538.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254573-edited-2-300x225.jpg",
+      "capture": "20240329233512",
+      "file": "imagenes/2024/01/1704981254573-edited-2-300x225.jpg",
+      "bytes": 13203,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254573-edited-2-300x225.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254573-edited-2-400x300.jpg",
+      "capture": "20240329233448",
+      "file": "imagenes/2024/01/1704981254573-edited-2-400x300.jpg",
+      "bytes": 19810,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254573-edited-2-400x300.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254573-edited-2-600x450.jpg",
+      "capture": "20240329233522",
+      "file": "imagenes/2024/01/1704981254573-edited-2-600x450.jpg",
+      "bytes": 36288,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254573-edited-2-600x450.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254573-edited-2-666x500.jpg",
+      "capture": "20240329233428",
+      "file": "imagenes/2024/01/1704981254573-edited-2-666x500.jpg",
+      "bytes": 42585,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254573-edited-2-666x500.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254573-edited-2-768x577.jpg",
+      "capture": "20240329233457",
+      "file": "imagenes/2024/01/1704981254573-edited-2-768x577.jpg",
+      "bytes": 52550,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254573-edited-2-768x577.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254573-edited-2-scaled.jpg",
+      "capture": "20240329233412",
+      "file": "imagenes/2024/01/1704981254573-edited-2-scaled.jpg",
+      "bytes": 321604,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254573-edited-2-scaled.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254620-edited-1024x576.jpg",
+      "capture": "20240329233553",
+      "file": "imagenes/2024/01/1704981254620-edited-1024x576.jpg",
+      "bytes": 51945,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254620-edited-1024x576.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254620-edited-1536x865.jpg",
+      "capture": "20240329233558",
+      "file": "imagenes/2024/01/1704981254620-edited-1536x865.jpg",
+      "bytes": 100794,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254620-edited-1536x865.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254620-edited-2048x1153.jpg",
+      "capture": "20240329233416",
+      "file": "imagenes/2024/01/1704981254620-edited-2048x1153.jpg",
+      "bytes": 169628,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254620-edited-2048x1153.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254620-edited-300x169.jpg",
+      "capture": "20240329233415",
+      "file": "imagenes/2024/01/1704981254620-edited-300x169.jpg",
+      "bytes": 9983,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254620-edited-300x169.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254620-edited-533x300.jpg",
+      "capture": "20240329233532",
+      "file": "imagenes/2024/01/1704981254620-edited-533x300.jpg",
+      "bytes": 21062,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254620-edited-533x300.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254620-edited-600x338.jpg",
+      "capture": "20240329233529",
+      "file": "imagenes/2024/01/1704981254620-edited-600x338.jpg",
+      "bytes": 24683,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254620-edited-600x338.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254620-edited-768x432.jpg",
+      "capture": "20240329233536",
+      "file": "imagenes/2024/01/1704981254620-edited-768x432.jpg",
+      "bytes": 34321,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254620-edited-768x432.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254620-edited-840x473.jpg",
+      "capture": "20240329233622",
+      "file": "imagenes/2024/01/1704981254620-edited-840x473.jpg",
+      "bytes": 39306,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254620-edited-840x473.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1704981254620-edited-scaled.jpg",
+      "capture": "20240329233613",
+      "file": "imagenes/2024/01/1704981254620-edited-scaled.jpg",
+      "bytes": 257088,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1704981254620-edited-scaled.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784827-1024x576.jpg",
+      "capture": "20240329233442",
+      "file": "imagenes/2024/01/1705606784827-1024x576.jpg",
+      "bytes": 80571,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784827-1024x576.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784827-1536x863.jpg",
+      "capture": "20240329233449",
+      "file": "imagenes/2024/01/1705606784827-1536x863.jpg",
+      "bytes": 151193,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784827-1536x863.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784827-2048x1151.jpg",
+      "capture": "20240329233600",
+      "file": "imagenes/2024/01/1705606784827-2048x1151.jpg",
+      "bytes": 236400,
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784827-2048x1151.jpg"
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784827-300x169.jpg",
+      "capture": "20240329233505",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 180 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784827-300x169.jpg",
+      "file": "imagenes/2024/01/1705606784827-300x169.jpg",
+      "bytes": 12435
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784827-534x300.jpg",
+      "capture": "20240329233450",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 158 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784827-534x300.jpg",
+      "file": "imagenes/2024/01/1705606784827-534x300.jpg",
+      "bytes": 29716
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784827-600x337.jpg",
+      "capture": "20240329233440",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 159 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784827-600x337.jpg",
+      "file": "imagenes/2024/01/1705606784827-600x337.jpg",
+      "bytes": 35774
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784827-768x432.jpg",
+      "capture": "20240329233417",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 156 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784827-768x432.jpg",
+      "file": "imagenes/2024/01/1705606784827-768x432.jpg",
+      "bytes": 51486
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784827-840x472.jpg",
+      "capture": "20240329233541",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 159 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784827-840x472.jpg",
+      "file": "imagenes/2024/01/1705606784827-840x472.jpg",
+      "bytes": 59327
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784849-edited-1024x640.jpg",
+      "capture": "20240329233422",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 160 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784849-edited-1024x640.jpg",
+      "file": "imagenes/2024/01/1705606784849-edited-1024x640.jpg",
+      "bytes": 64426
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784849-edited-1536x960.jpg",
+      "capture": "20240329233618",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 162 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784849-edited-1536x960.jpg",
+      "file": "imagenes/2024/01/1705606784849-edited-1536x960.jpg",
+      "bytes": 117384
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784849-edited-2048x1280.jpg",
+      "capture": "20240329233426",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 162 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784849-edited-2048x1280.jpg",
+      "file": "imagenes/2024/01/1705606784849-edited-2048x1280.jpg",
+      "bytes": 179893
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784849-edited-300x188.jpg",
+      "capture": "20240329233431",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 164 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784849-edited-300x188.jpg",
+      "file": "imagenes/2024/01/1705606784849-edited-300x188.jpg",
+      "bytes": 10978
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784849-edited-480x300.jpg",
+      "capture": "20240329233509",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 162 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784849-edited-480x300.jpg",
+      "file": "imagenes/2024/01/1705606784849-edited-480x300.jpg",
+      "bytes": 21507
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784849-edited-600x375.jpg",
+      "capture": "20240329233541",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 166 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784849-edited-600x375.jpg",
+      "file": "imagenes/2024/01/1705606784849-edited-600x375.jpg",
+      "bytes": 29758
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784849-edited-768x480.jpg",
+      "capture": "20240329233629",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 158 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784849-edited-768x480.jpg",
+      "file": "imagenes/2024/01/1705606784849-edited-768x480.jpg",
+      "bytes": 42248
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784849-edited-800x500.jpg",
+      "capture": "20240329233537",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 165 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784849-edited-800x500.jpg",
+      "file": "imagenes/2024/01/1705606784849-edited-800x500.jpg",
+      "bytes": 45186
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784849-edited-scaled.jpg",
+      "capture": "20240329233412",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 163 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784849-edited-scaled.jpg",
+      "file": "imagenes/2024/01/1705606784849-edited-scaled.jpg",
+      "bytes": 252010
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/1705606784863-edited-1-scaled.jpg",
+      "capture": "20240329233440",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 162 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/1705606784863-edited-1-scaled.jpg",
+      "file": "imagenes/2024/01/1705606784863-edited-1-scaled.jpg",
+      "bytes": 782341
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1-1024x242.png",
+      "capture": "20240329233421",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 163 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1-1024x242.png",
+      "file": "imagenes/2024/01/cropped-Facebook-Cover-Image-1-1024x242.png",
+      "bytes": 23638
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1-1536x363.png",
+      "capture": "20240329233940",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 159 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1-1536x363.png",
+      "file": "imagenes/2024/01/cropped-Facebook-Cover-Image-1-1536x363.png",
+      "bytes": 40228
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1-300x71.png",
+      "capture": "20240329233539",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 161 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1-300x71.png",
+      "file": "imagenes/2024/01/cropped-Facebook-Cover-Image-1-300x71.png",
+      "bytes": 5559
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1-600x142.png",
+      "capture": "20240329233412",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1-600x142.png",
+      "file": "imagenes/2024/01/cropped-Facebook-Cover-Image-1-600x142.png",
+      "bytes": 12269
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1-768x181.png",
+      "capture": "20240329233503",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1-768x181.png",
+      "file": "imagenes/2024/01/cropped-Facebook-Cover-Image-1-768x181.png",
+      "bytes": 16722
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1-840x198.png",
+      "capture": "20240329233503",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1-840x198.png",
+      "file": "imagenes/2024/01/cropped-Facebook-Cover-Image-1-840x198.png",
+      "bytes": 18571
+    },
+    {
+      "ok": true,
+      "url": "https://sabis.pro/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1.png",
+      "capture": "20240329233413",
+      "error": "curl: (7) Failed to connect to web.archive.org port 80 after 162 ms: Couldn't connect to server",
+      "kind": "image",
+      "path": "/wp-content/uploads/2024/01/cropped-Facebook-Cover-Image-1.png",
+      "file": "imagenes/2024/01/cropped-Facebook-Cover-Image-1.png",
+      "bytes": 36456
+    }
+  ],
+  "failures": []
+}

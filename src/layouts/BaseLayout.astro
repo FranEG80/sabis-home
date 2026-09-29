@@ -1,0 +1,56 @@
+---
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = site.launchReady ? new URL(Astro.url.pathname, site.url).toString() : undefined;
+const organization = site.launchReady
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: site.name,
+      url: site.url,
+      areaServed: ['Costa de Granada', 'Alpujarra granadina'],
+      ...(site.phone ? { telephone: site.phone } : {}),
+      ...(site.email ? { email: site.email } : {}),
+    }
+  : undefined;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={site.launchReady ? 'index,follow' : 'noindex,nofollow'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/png" href="/brand/one-ink-light.png" />
+    <title>{title}</title>
+    {organization && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
+  </head>
+  <body>
+    <a href="#contenido">Saltar al contenido</a>
+    { !site.launchReady && (
+      <p role="status">
+        Web en preparación. Los datos de contacto y la información legal deben confirmarse antes de publicar.
+      </p>
+    ) }
+    <SiteHeader />
+    <main id="contenido">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

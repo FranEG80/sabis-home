@@ -1,0 +1,19 @@
+---
+import ContactPrompt from '../components/ContactPrompt.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Reparación de averías de agua en siniestros | Sabis Home';
+const description = 'Información sobre los trabajos de Sabis Home relacionados con siniestros de agua gestionados por MAPFRE.';
+---
+
+<BaseLayout title={title} description={description}>
+  <h1>Averías de agua relacionadas con siniestros</h1>
+  <p>Sabis Home realiza trabajos relacionados con siniestros gestionados por MAPFRE.</p>
+  <p>
+    Si tu consulta está vinculada a un siniestro, indica la localidad, describe la avería y señala que se trata de
+    un expediente de MAPFRE. El alcance del trabajo y la documentación disponible se confirmarán para cada encargo.
+  </p>
+  <p>Esta información no implica que una póliza cubra una reparación ni que exista un servicio oficial de MAPFRE.</p>
+  <p><a href="/servicios/">Conocer el proceso de reparación</a></p>
+  <ContactPrompt />
+</BaseLayout>

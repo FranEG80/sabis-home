@@ -1,0 +1,11 @@
+# Permanent redirects for providers that support the _redirects format.
+/pagina-de-inicio / 301
+/pagina-de-inicio/ / 301
+/fontanero-24h /servicios/ 301
+/fontanero-24h/ /servicios/ 301
+/fontanero-en-motril /zonas-de-servicio/ 301
+/fontanero-en-motril/ /zonas-de-servicio/ 301
+/fontanero-en-almunecar-24-horas /zonas-de-servicio/ 301
+/fontanero-en-almunecar-24-horas/ /zonas-de-servicio/ 301
+/localizacion-de-averias-con-gas-trazador /servicios/ 301
+/localizacion-de-averias-con-gas-trazador/ /servicios/ 301

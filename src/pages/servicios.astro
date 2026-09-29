@@ -1,0 +1,34 @@
+---
+import ContactPrompt from '../components/ContactPrompt.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Localización, diagnóstico y reparación de fugas | Sabis Home';
+const description = 'Conoce el proceso de Sabis Home para evaluar una avería de agua, localizar su origen, repararla y documentar el trabajo cuando procede.';
+---
+
+<BaseLayout title={title} description={description}>
+  <h1>Localización y reparación de averías de agua</h1>
+  <p>
+    El servicio cubre el proceso desde la búsqueda del origen hasta la reparación. El método de diagnóstico se
+    determina según la avería y la instalación.
+  </p>
+
+  <section aria-labelledby="como-trabajamos">
+    <h2 id="como-trabajamos">Cómo se aborda una avería</h2>
+    <ol>
+      <li><strong>Información inicial:</strong> describe qué ocurre, desde cuándo y dónde está el inmueble.</li>
+      <li><strong>Localización y diagnóstico:</strong> se evalúa la instalación y se identifica el origen de la incidencia.</li>
+      <li><strong>Reparación:</strong> Sabis Home realiza la reparación de la avería de agua.</li>
+      <li><strong>Documentación:</strong> se documenta el trabajo cuando corresponde.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="casos">
+    <h2 id="casos">¿Qué información ayuda al consultar?</h2>
+    <p>La localidad, el tipo de inmueble, los síntomas observados y cualquier aviso previo sobre la instalación ayudan a valorar la consulta.</p>
+    <p>La cobertura y el servicio concreto se confirman para cada caso antes de coordinar el trabajo.</p>
+  </section>
+
+  <p><a href="/zonas-de-servicio/">Comprobar zona de servicio</a></p>
+  <ContactPrompt />
+</BaseLayout>
