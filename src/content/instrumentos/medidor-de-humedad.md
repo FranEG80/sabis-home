@@ -23,7 +23,7 @@ faq:
 orden: 5
 ---
 
-El medidor de humedad es un aparato pequeño que se apoya en una pared o en un suelo y lee cuánta agua hay dentro del material. Basta con apoyarlo: no hace falta picar ni taladrar. Parece poca cosa, pero es muchas veces el primer instrumento que sacamos, porque una mancha de humedad casi nunca está donde está la fuga: el agua corre por dentro del muro o del forjado y sale a la vista donde encuentra camino.
+El medidor de humedad es un aparato pequeño que se apoya en una pared o en un suelo y lee cuánta agua hay dentro del material. Basta con apoyarlo: no hace falta picar ni taladrar. Parece poca cosa, pero es muchas veces el primer instrumento que sacamos, porque una mancha de humedad muchas veces no está donde está la fuga: el agua corre por dentro del muro o del forjado y sale a la vista donde encuentra camino.
 
 ## Cómo funciona
 

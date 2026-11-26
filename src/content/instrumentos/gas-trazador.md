@@ -13,7 +13,7 @@ cuandoSeUsa:
 foto: gas-trazador.jpg
 faq:
   - pregunta: ¿El gas trazador es peligroso?
-    respuesta: No. Es una mezcla de nitrógeno con una pequeña parte de hidrógeno que se usa precisamente para buscar fugas. No es tóxica, no es inflamable en esa mezcla y se dispersa en el aire sin dejar rastro.
+    respuesta: No. Es una mezcla de nitrógeno con una pequeña parte de hidrógeno que se usa precisamente para buscar fugas. Es una mezcla pensada para este trabajo, segura para usarla dentro de casa, y se dispersa en el aire sin dejar rastro.
   - pregunta: ¿Me quedo sin agua mientras lo usáis?
     respuesta: Sí, durante un rato. Para meter el gas hay que cerrar el agua y vaciar el tramo que vamos a revisar. Al terminar volvemos a llenar la instalación y la dejamos funcionando.
   - pregunta: ¿Sirve para buscar fugas en desagües?
@@ -23,7 +23,7 @@ faq:
 orden: 1
 ---
 
-El gas trazador es una mezcla de nitrógeno con una pequeña parte de hidrógeno. No es tóxico ni inflamable en esa proporción, y tiene una propiedad muy útil para buscar fugas: el hidrógeno es la molécula más pequeña que existe, así que sale por cualquier grieta, por fina que sea, y atraviesa la tierra, el mortero y las juntas hasta llegar a la superficie. Allí lo detectamos con un sensor.
+El gas trazador es una mezcla de nitrógeno con una pequeña parte de hidrógeno. Es una mezcla pensada para este trabajo, segura para usarla dentro de casa, y tiene una propiedad muy útil para buscar fugas: el hidrógeno es muy pequeño y sale por donde sale el agua. Encuentra la grieta y atraviesa la tierra, el mortero y las juntas hasta llegar a la superficie. Allí lo detectamos con un sensor.
 
 ## Cómo funciona
 

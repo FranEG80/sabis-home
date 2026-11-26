@@ -57,8 +57,8 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
         <Image
           src={portada.src}
           alt={portada.alt}
-          widths={[480, 800, 1200]}
-          sizes="(min-width: 1440px) 750px, (min-width: 900px) 53vw, 100vw"
+          widths={[480, 800, 1200, 1536]}
+          sizes="(min-width: 1440px) 900px, (min-width: 900px) 62vw, 100vw"
           loading="eager"
           fetchpriority="high"
           class:list={['absolute inset-0 size-full object-cover', portada.encuadre]}
@@ -97,8 +97,8 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
 <section id="usos" aria-labelledby="usos-titulo" class="grid scroll-mt-4 gap-2">
   <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
     <div class="grid gap-3.5">
-      <span class={etiqueta}>Cuándo lo usamos</span>
-      <h2 id="usos-titulo" class={h2}>En qué <span class="text-rojo">averías</span></h2>
+      <span class={etiqueta}>Casos</span>
+      <h2 id="usos-titulo" class={h2}>Cuándo lo <span class="text-rojo">usamos</span></h2>
     </div>
     <p class="text-gris max-w-[36ch] text-[19px] leading-[1.45] ancho:text-[21px]">{instrumento.paraQue}</p>
   </Celda>

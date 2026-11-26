@@ -4,7 +4,7 @@ nombre: Cámara de arquetas
 titulo: Cámara de arquetas para inspeccionar desagües y saneamiento
 descripcion: Recorremos con una cámara el saneamiento, bajantes, desagües y arquetas, y marcamos el punto desde fuera con un localizador inalámbrico.
 entradilla: Metemos una cámara por la arqueta o el desagüe, vemos la tubería por dentro y marcamos desde fuera, con un localizador inalámbrico, dónde está el problema.
-paraQue: La usamos para ver el saneamiento por dentro y saber exactamente dónde está la rotura o el atasco.
+paraQue: La usamos para ver el saneamiento por dentro y saber dónde está la rotura o el atasco.
 cuandoSeUsa:
   - Un desagüe que se atasca una y otra vez, o que traga despacio aunque se haya desatascado.
   - Malos olores en un baño, un patio o un local sin causa a la vista.
@@ -13,7 +13,7 @@ cuandoSeUsa:
 foto: maletin-camara-inspeccion.jpg
 faq:
   - pregunta: ¿Para qué sirve el localizador inalámbrico?
-    respuesta: La cabeza de la cámara lleva un pequeño emisor. Con el localizador inalámbrico recogemos su señal desde fuera, caminando por encima, y así marcamos en el suelo el punto exacto donde está la cámara, aunque la tubería vaya enterrada bajo una solera o un jardín.
+    respuesta: La cabeza de la cámara lleva un pequeño emisor. Con el localizador inalámbrico recogemos su señal desde fuera, caminando por encima, y así marcamos en el suelo el punto donde está la cámara, aunque la tubería vaya enterrada bajo una solera o un jardín.
   - pregunta: ¿Por dónde se mete la cámara?
     respuesta: Por una arqueta, un registro, la boca de una bajante o un desagüe desmontado. No hace falta abrir el suelo para entrar; usamos los accesos que ya tiene el saneamiento.
   - pregunta: ¿Me podéis dar las imágenes?
@@ -29,7 +29,7 @@ La cámara de arquetas es una cámara pequeña y resistente montada en la punta 
 
 Abrimos el acceso más cercano y avanzamos con la cámara. La cabeza lleva luz propia, así que vemos las paredes de la tubería, las juntas y los codos. Cuando aparece algo, una rotura, una junta abierta, raíces que han entrado, un tramo hundido donde se queda el agua o un tapón de grasa y restos, nos paramos ahí.
 
-Entonces entra en juego el localizador inalámbrico. La cabeza de la cámara lleva un emisor, y con el localizador recogemos su señal desde la superficie. Caminamos por encima hasta encontrar el punto donde la señal es más clara y lo marcamos en el suelo. Ese es el sitio exacto del problema, aunque la tubería vaya enterrada bajo una solera, un patio o un jardín. Grabamos el recorrido para que puedas verlo tú también.
+Entonces entra en juego el localizador inalámbrico. La cabeza de la cámara lleva un emisor, y con el localizador recogemos su señal desde la superficie. Caminamos por encima hasta encontrar el punto donde la señal es más clara y lo marcamos en el suelo. Ahí está el problema, aunque la tubería vaya enterrada bajo una solera, un patio o un jardín. Grabamos el recorrido para que puedas verlo tú también.
 
 ## En qué averías la usamos
 
