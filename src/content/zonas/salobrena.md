@@ -5,7 +5,7 @@ comarca: Costa Tropical
 titulo: Fontanero en Salobreña · Localización de fugas
 descripcion: Fontanero en Salobreña. En el casco antiguo, con instalaciones viejas, localizamos la fuga con instrumentos para abrir lo mínimo y reparar bien.
 entradilla: En el casco antiguo de Salobreña, abrir un suelo o una pared cuesta más de lo que parece. Por eso primero localizamos la fuga con instrumentos y luego abrimos solo ese punto.
-enfoque: Casco antiguo con instalaciones viejas, donde abrir lo mínimo importa.
+enfoque: En las casas antiguas de Salobreña, abrir lo mínimo es lo que más importa.
 publico: particulares
 sede: motril
 sintomas:
@@ -28,7 +28,7 @@ faq:
   - pregunta: ¿Cómo distinguís una fuga de la humedad que sube del terreno?
     respuesta: Con el medidor de humedad vemos cómo se reparte en el muro. Si además escuchamos agua con el geófono o el contador gira, es una fuga. Si no, el problema es otro y te lo decimos.
   - pregunta: ¿Podéis trabajar en calles estrechas del casco antiguo?
-    respuesta: Sí. Nuestros equipos de localización caben en un maletín y los llevamos a mano hasta la puerta.
+    respuesta: Sí. Trabajamos con equipos de localización portátiles, que se llevan a mano hasta la puerta.
   - pregunta: Después de abrir, ¿quién deja el suelo como estaba?
     respuesta: Nosotros. Cerramos el hueco y, si hace falta albañilería o pintura, también lo hacemos.
 cercanas:

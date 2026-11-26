@@ -24,7 +24,7 @@ describe('plumberLd', () => {
     expect(m.address.postalCode).toBe('18600')
     expect(m.telephone).toBe('+34744475415')
     expect(m.sameAs).toContain('https://maps.app.goo.gl/PMg7VPBw5P3FF7v37')
-    expect(m.areaServed.map((x: { name: string }) => x.name)).toEqual(['Motril', 'Salobreña', 'Alpujarra'])
+    expect(m.areaServed.map((x: { name: string }) => x.name)).toEqual(['Motril', 'Salobreña', 'Castell de Ferro', 'Alpujarra'])
     expect(m.parentOrganization).toEqual({ '@id': 'https://sabis.pro/#organizacion' })
     expect(m.openingHoursSpecification[0].dayOfWeek).toEqual([
       'Monday',
@@ -39,7 +39,6 @@ describe('plumberLd', () => {
     expect(a.areaServed.map((x: { name: string }) => x.name)).toEqual([
       'Almuñécar',
       'La Herradura',
-      'Castell de Ferro',
     ])
   })
 

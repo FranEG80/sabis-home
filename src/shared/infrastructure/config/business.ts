@@ -20,7 +20,7 @@ export const business: Business = {
       pais: 'ES',
       mapsUrl: 'https://maps.app.goo.gl/PMg7VPBw5P3FF7v37',
       geo: { lat: 36.7451, lng: -3.5196 },
-      zonasAtendidas: ['motril', 'salobrena', 'alpujarra'],
+      zonasAtendidas: ['motril', 'salobrena', 'castell-de-ferro', 'alpujarra'],
     },
     {
       id: 'almunecar',
@@ -32,7 +32,7 @@ export const business: Business = {
       pais: 'ES',
       mapsUrl: 'https://maps.app.goo.gl/KBWZY1pgyDef3cB2A',
       geo: { lat: 36.7317, lng: -3.6905 },
-      zonasAtendidas: ['almunecar', 'la-herradura', 'castell-de-ferro'],
+      zonasAtendidas: ['almunecar', 'la-herradura'],
     },
   ],
   horario: [{ dias: 'Lunes a viernes', abre: '08:00', cierra: '18:00' }],

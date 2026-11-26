@@ -144,7 +144,10 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
 <section aria-label={`Fontanería en ${zona.locativo}`} class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
   <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
     <span class={etiqueta}>Tu fontanero en {zona.locativo}</span>
-    <div class="prosa mt-6" set:html={zona.html} />
+    <p class="font-archivo text-marino mt-4 max-w-[30ch] text-[30px] leading-[1.1] font-semibold [font-stretch:84%] text-balance ancho:text-[36px]">
+      {zona.enfoque}
+    </p>
+    <div class="prosa mt-8" set:html={zona.html} />
   </Celda>
   <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
     <ZonaSede sede={zona.sede} actual={zona.slug} />

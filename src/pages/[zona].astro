@@ -16,7 +16,8 @@ export async function getStaticPaths() {
 const { slug } = Astro.props as { slug: ZonaSlug }
 const zona = await getZonasModule().queries.obtener(slug)
 if (!zona) throw new Error(`Zona sin contenido: ${slug}`)
-const sede = business.sedes.find((s) => s.id === zona.sede.id) ?? business.sedes[0]
+const sede = business.sedes.find((s) => s.id === zona.sede.id)
+if (!sede) throw new Error(`Sede desconocida: ${zona.sede.id}`)
 const site = Astro.site?.origin ?? 'https://sabis.pro'
 const migas = [
   { nombre: 'Inicio', href: '/' },

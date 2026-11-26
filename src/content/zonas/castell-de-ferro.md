@@ -5,9 +5,9 @@ comarca: Costa Tropical
 titulo: Fontanero en Castell de Ferro · Localización de fugas
 descripcion: Fontanero en Castell de Ferro. Fugas en casas de pueblo y urbanizaciones de costa, localizadas con instrumentos para abrir solo el punto exacto.
 entradilla: Entre las casas del pueblo y las urbanizaciones que miran al mar, Castell de Ferro tiene instalaciones de todas las épocas. Localizamos la fuga antes de abrir, sea cual sea la tuya.
-enfoque: Casas de pueblo y urbanizaciones de costa, con instalaciones expuestas al aire del mar.
+enfoque: Casas de pueblo y urbanizaciones junto al mar, con tuberías que sufren el aire salino.
 publico: particulares
-sede: almunecar
+sede: motril
 sintomas:
   - Tuberías vistas con óxido o verdín en la terraza
   - Humedad en la pared que da al patio o a la calle
@@ -56,4 +56,4 @@ En las casas con parcela, la tubería que va del contador a la vivienda puede te
 
 Cuando encontramos la fuga, la [reparamos](/servicios/reparaciones/) y dejamos el hueco cerrado. Si hay que rehacer un trozo de fachada, impermeabilizar una terraza o pintar, lo hacemos nosotros; lo tienes en [otros servicios](/servicios/otros-servicios/). Y si tu casa pasa temporadas vacía, un [mantenimiento](/servicios/mantenimiento/) de vez en cuando te ahorra sorpresas al volver.
 
-Desde nuestra sede de Almuñécar trabajamos en Castell de Ferro y en el resto de la costa. Escríbenos por WhatsApp con la zona y lo que notas, y lo vemos.
+Desde nuestra sede de C. Ancha, en Motril, trabajamos en Castell de Ferro y en el resto de la costa hacia levante. Escríbenos por WhatsApp con la zona y lo que notas, y lo vemos.

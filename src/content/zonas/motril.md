@@ -5,7 +5,7 @@ comarca: Costa Tropical
 titulo: Fontanero en Motril · Localización de fugas
 descripcion: Fontanero en Motril con sede en C. Ancha. Localizamos fugas en pisos, casas y locales con instrumentos antes de romper y reparamos lo justo.
 entradilla: Estamos en C. Ancha, en el centro de Motril. Si en tu piso, tu casa o tu local hay una fuga, la buscamos con instrumentos y levantamos solo donde está.
-enfoque: Sede y página principal. Pisos, casas y locales de Motril, del centro a la playa.
+enfoque: Pisos, casas y locales de Motril, del centro a la playa, con la sede a mano.
 publico: particulares
 sede: motril
 sintomas:

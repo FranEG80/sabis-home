@@ -5,12 +5,12 @@ type Props = {
   sede: SedeDTO
   /** Zona de la página: no se enlaza a sí misma. */
   actual?: string
-  /** `h2` en el índice de zonas; `h3` dentro de una página de zona. */
-  nivel?: 'h2' | 'h3'
+  /** `h3` bajo el H2 «Nuestras sedes»; `p` (rótulo, sin encabezado) dentro de una página de zona. */
+  nivel?: 'h3' | 'p'
   etiqueta?: string
 }
 
-const { sede, actual, nivel: Titulo = 'h3', etiqueta = 'Trabajamos desde' } = Astro.props
+const { sede, actual, nivel: Titulo = 'p', etiqueta = 'Trabajamos desde' } = Astro.props
 const otras = sede.zonas.filter((z) => z.slug !== actual)
 ---
 

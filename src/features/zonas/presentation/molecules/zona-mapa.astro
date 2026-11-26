@@ -6,10 +6,10 @@ const { zonas, class: clase } = Astro.props
 
 // Esquema propio, no a escala: posiciones aproximadas por longitud y latitud.
 // `ancla` coloca la etiqueta respecto al punto.
-type Punto = { x: number; y: number; ancla: 'arriba' | 'abajo' | 'izquierda' | 'derecha' }
+type Punto = { x: number; y: number; ancla: 'arriba' | 'arriba-izquierda' | 'abajo' | 'izquierda' | 'derecha' }
 const PUNTOS: Record<string, Punto> = {
   'la-herradura': { x: 100, y: 312, ancla: 'abajo' },
-  almunecar: { x: 150, y: 314, ancla: 'arriba' },
+  almunecar: { x: 150, y: 314, ancla: 'arriba-izquierda' },
   salobrena: { x: 243, y: 302, ancla: 'arriba' },
   motril: { x: 308, y: 302, ancla: 'abajo' },
   'castell-de-ferro': { x: 455, y: 322, ancla: 'arriba' },
@@ -19,7 +19,8 @@ const puntos = zonas.flatMap((z) => (PUNTOS[z.slug] ? [{ ...PUNTOS[z.slug], nomb
 const etiqueta = (p: Punto) =>
   ({
     arriba: { x: p.x, y: p.y - 22, anchor: 'middle' },
-    abajo: { x: p.x, y: p.y + 38, anchor: 'middle' },
+    'arriba-izquierda': { x: p.x + 12, y: p.y - 22, anchor: 'end' },
+    abajo: { x: p.x, y: p.y + 42, anchor: 'middle' },
     izquierda: { x: p.x - 22, y: p.y + 8, anchor: 'end' },
     derecha: { x: p.x + 22, y: p.y + 8, anchor: 'start' },
   })[p.ancla]
@@ -56,6 +57,7 @@ const costa =
             font-family="var(--font-archivo)"
             font-size="22"
             font-weight="800"
+            class="text-[28px] ancho:text-[22px]"
             style="font-stretch: 72%"
           >
             {p.nombre}

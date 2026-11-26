@@ -5,7 +5,7 @@ comarca: Costa Tropical
 titulo: Fontanero en Almuñécar · Localización de fugas
 descripcion: Fontanero en Almuñécar con sede en Av. Costa del Sol. Fugas en apartamentos y segundas residencias, también cuando el piso está cerrado.
 entradilla: Tu apartamento en Almuñécar lleva semanas cerrado y el vecino de abajo te avisa de una mancha. Desde nuestra sede en Av. Costa del Sol vamos, localizamos la fuga y te contamos lo que vemos.
-enfoque: Edificios de apartamentos y segundas residencias, con fugas que aparecen mientras el piso está cerrado.
+enfoque: "Apartamentos y segundas residencias: fugas que aparecen mientras el piso está cerrado."
 publico: particulares
 sede: almunecar
 sintomas:
@@ -26,7 +26,7 @@ faq:
   - pregunta: No vivo en Almuñécar todo el año. ¿Podéis entrar sin que yo esté?
     respuesta: Sí, si alguien de tu confianza nos abre, como un vecino, un familiar o la persona que te lleva el piso. Lo organizamos por WhatsApp y te contamos lo que vamos encontrando con fotos.
   - pregunta: ¿Dónde está vuestra oficina en Almuñécar?
-    respuesta: En Av. Costa del Sol, 18690 Almuñécar. Desde allí salimos también a La Herradura y a Castell de Ferro.
+    respuesta: En Av. Costa del Sol, 18690 Almuñécar. Desde allí salimos también a La Herradura.
   - pregunta: ¿Qué puedo hacer para que no me pase con el piso cerrado?
     respuesta: Cerrar la llave de paso general cuando te vas es lo más eficaz. Si además quieres que alguien revise la instalación de vez en cuando, hacemos mantenimiento.
   - pregunta: La mancha está en el piso de abajo. ¿Tenéis que entrar en los dos?

@@ -5,7 +5,7 @@ comarca: Costa Tropical
 titulo: Fontanero en La Herradura · Localización de fugas
 descripcion: Fontanería para comunidades y urbanizaciones de La Herradura. Redes comunitarias, arquetas y saneamiento, con la avería localizada antes de abrir.
 entradilla: En las urbanizaciones de La Herradura, una fuga en la red común la pagan todos los vecinos. Trabajamos con comunidades y administradores para encontrarla con instrumentos y abrir solo donde está.
-enfoque: Comunidades, urbanizaciones, redes comunitarias y arquetas, para presidentes y administradores de fincas.
+enfoque: Redes comunitarias, arquetas y saneamiento para comunidades, presidentes y administradores de fincas.
 publico: comunidades
 sede: almunecar
 sintomas:
@@ -25,7 +25,7 @@ faq:
   - pregunta: Soy administrador de fincas. ¿Podéis trabajar para varias comunidades?
     respuesta: Sí. Trabajamos con administradores y presidentes de comunidad en La Herradura y en el resto de la costa. Nos coordinamos contigo por WhatsApp para el acceso a zonas comunes.
   - pregunta: ¿Cómo sabemos si la fuga es de la comunidad o de un vecino?
-    respuesta: Localizamos el punto exacto. Si está en la red común antes de los contadores, es de la comunidad. Si está después del contador de una vivienda, es de ese vecino. Te lo dejamos claro para que lo traslades a la junta.
+    respuesta: Localizamos el punto exacto. Normalmente, si está en la red común antes de los contadores, es de la comunidad, y si está después del contador de una vivienda, es de ese vecino; lo que diga cada caso depende también de los estatutos de la comunidad. Te lo dejamos claro para que lo traslades a la junta.
   - pregunta: ¿Revisáis las arquetas y el saneamiento de la urbanización?
     respuesta: Sí. Con la cámara de arquetas recorremos las tuberías por dentro, vemos roturas, raíces o tramos hundidos y marcamos el punto en superficie.
   - pregunta: ¿Hacéis mantenimiento periódico para comunidades?
