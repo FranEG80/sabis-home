@@ -125,6 +125,18 @@ for (const file of paginas) {
   }
 }
 
+// Ficheros de texto publicados que no son HTML: también sin términos prohibidos ni direcciones.
+const textos = walk(dist).filter((f) => /^(llms\.txt|robots\.txt|sitemap[^/]*\.xml)$/.test(relative(dist, f)))
+for (const nombre of ['llms.txt', 'robots.txt']) {
+  if (!existsSync(join(dist, nombre))) errores.push(`falta dist/${nombre}`)
+}
+if (!textos.some((f) => /^sitemap[^/]*\.xml$/.test(relative(dist, f)))) errores.push('falta dist/sitemap*.xml')
+for (const file of textos) {
+  for (const termino of buscarProhibidos(readFileSync(file, 'utf8'))) {
+    errores.push(`${relative(dist, file)}: contiene un término prohibido: ${termino}`)
+  }
+}
+
 const duplicados = (mapa, que) => {
   for (const [valor, rutas] of mapa) if (rutas.length > 1) errores.push(`${que} repetido en ${rutas.join(', ')}: «${valor}»`)
 }
@@ -136,4 +148,4 @@ if (errores.length > 0) {
   console.error(`check-dist: ${errores.length} problema(s)\n` + errores.join('\n'))
   process.exit(1)
 }
-console.log(`check-dist: ${paginas.length} páginas HTML revisadas, sin problemas.`)
+console.log(`check-dist: ${paginas.length} páginas HTML y ${textos.length} ficheros de texto revisados, sin problemas.`)

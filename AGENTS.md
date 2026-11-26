@@ -32,18 +32,22 @@ pnpm lint      # eslint . — linter y fronteras
 pnpm check     # astro check
 pnpm test      # vitest run
 pnpm build     # astro build
-pnpm verify    # todo lo anterior + scripts/check-dist.mjs + pnpm test:uc (modo en construcción)
+pnpm verify    # check, lint, modo en construcción, build, tests y scripts/check-dist.mjs
 ```
 
 `pnpm verify` es la puerta antes de cada commit:
-`astro check && eslint . && vitest run && astro build && node scripts/check-dist.mjs && pnpm test:uc`.
+`astro check && eslint . && pnpm test:uc && astro build && vitest run && node scripts/check-dist.mjs`.
+El modo en construcción va antes del build normal para que los tests que comparan con `dist/` y
+`check-dist` vean la web completa, y para que `dist/` quede con ella al terminar.
 
 - `scripts/check-dist.mjs` revisa el HTML de `dist/`: un `<h1>`, `lang="es"`,
   canónica absoluta con barra final, `<title>` y descripción únicos, `alt` en
   toda `<img>`, enlaces internos existentes, sin `tel:`, `mailto:` solo en
-  las páginas legales y sin términos prohibidos.
-- `src/contenido-prohibido.test.ts` recorre el Markdown y las plantillas
-  `.astro` con la lista de `src/shared/domain/contenido-prohibido.ts`.
+  las páginas legales y sin términos prohibidos (también en `llms.txt`,
+  `robots.txt` y `sitemap*.xml`). `check-under-construction.mjs` revisa
+  además la portada del modo en construcción.
+- `src/contenido-prohibido.test.ts` recorre el Markdown, las plantillas
+  `.astro`, `business.ts` y `seo/llms.ts` con la lista de `src/shared/domain/contenido-prohibido.ts`.
 
 ## Qué va en cada capa
 

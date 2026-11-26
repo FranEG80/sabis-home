@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
+import { buscarProhibidos } from '../src/shared/domain/contenido-prohibido.ts'
 
 const dist = join(process.cwd(), 'dist')
 const errors = []
@@ -27,6 +28,11 @@ const robots = join(dist, 'robots.txt')
 if (!existsSync(robots) || !readFileSync(robots, 'utf8').includes('Disallow: /')) {
   errors.push('robots.txt ausente o sin "Disallow: /"')
 }
+
+const index = join(dist, 'index.html')
+if (!existsSync(index)) errors.push('index.html ausente')
+else for (const termino of buscarProhibidos(readFileSync(index, 'utf8'))) errors.push(`index.html contiene un término prohibido: ${termino}`)
+if (existsSync(robots)) for (const termino of buscarProhibidos(readFileSync(robots, 'utf8'))) errors.push(`robots.txt contiene un término prohibido: ${termino}`)
 
 if (errors.length > 0) {
   console.error(errors.join('\n'))

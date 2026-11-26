@@ -21,7 +21,10 @@ const enAlcance = (r: string) =>
     (r.startsWith('components/') && r.endsWith('.astro')) ||
     (/^features\/[^/]+\/presentation\//.test(r) && r.endsWith('.astro')))
 
-const ficheros = walk(SRC).filter((f) => enAlcance(rel(f)))
+/** Fuentes de texto publicado fuera de las plantillas: datos del negocio y llms.txt. */
+const FUENTES_DE_DATOS = ['shared/infrastructure/config/business.ts', 'shared/infrastructure/seo/llms.ts']
+
+const ficheros = walk(SRC).filter((f) => enAlcance(rel(f)) || FUENTES_DE_DATOS.includes(rel(f)))
 
 describe('buscarProhibidos', () => {
   it('detecta términos prohibidos sin distinguir mayúsculas ni tildes', () => {
@@ -34,6 +37,10 @@ describe('buscarProhibidos', () => {
 
   it('no confunde palabras que contienen un término', () => {
     expect(buscarProhibidos('Podemos ir hoy; atendemos en toda la costa.')).toEqual([])
+  })
+
+  it('no confunde el domicilio social con una dirección de base', () => {
+    expect(buscarProhibidos('Calle Gabriela Mistral, 14, 18600 Motril (Granada)')).toEqual([])
   })
 
   it('detecta direcciones de calle de las bases', () => {
@@ -50,8 +57,9 @@ describe('buscarProhibidos', () => {
 })
 
 describe('contenido publicado', () => {
-  it('hay ficheros que revisar', () => {
+  it('hay ficheros que revisar, incluidos los datos del negocio y llms.txt', () => {
     expect(ficheros.length).toBeGreaterThan(20)
+    expect(ficheros.map(rel)).toEqual(expect.arrayContaining(FUENTES_DE_DATOS))
   })
 
   it.each(ficheros.map((f) => [rel(f), f]))('%s no contiene términos prohibidos', (_, fichero) => {

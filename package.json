@@ -15,7 +15,7 @@
     "test": "vitest run",
     "test:uc": "UNDER_CONSTRUCTION=true astro build && node scripts/check-under-construction.mjs",
     "check:dist": "node scripts/check-dist.mjs",
-    "verify": "astro check && eslint . && vitest run && astro build && node scripts/check-dist.mjs && pnpm test:uc"
+    "verify": "astro check && eslint . && pnpm test:uc && astro build && vitest run && node scripts/check-dist.mjs"
   },
   "dependencies": {
     "astro": "^7.4.13"
