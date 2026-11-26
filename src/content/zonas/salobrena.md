@@ -42,7 +42,7 @@ Las casas del casco antiguo de Salobreña, las que suben hacia el castillo por c
 
 ## Por qué aquí importa tanto abrir lo mínimo
 
-En una casa antigua, cada baldosa que se rompe es difícil de reponer y cada pared que se abre puede descubrir otro problema. Por eso nuestro trabajo empieza antes de coger el martillo. Medimos la humedad del muro o del suelo con el [medidor de humedad](/instrumentos/medidor-de-humedad/) para saber hasta dónde llega. Después escuchamos la tubería con el [geófono](/instrumentos/geofono/) y, cuando el ruido de la calle o del agua de otros pisos no deja oír bien, usamos [gas trazador](/instrumentos/gas-trazador/): metemos un gas inofensivo en la tubería vacía y lo detectamos en el punto exacto por donde sale.
+En una casa antigua, cada baldosa que se rompe es difícil de reponer y cada pared que se abre puede descubrir otro problema. Por eso nuestro trabajo empieza antes de coger el martillo. Medimos la humedad del muro o del suelo con el [medidor de humedad](/instrumentos/medidor-de-humedad) para saber hasta dónde llega. Después escuchamos la tubería con el [geófono](/instrumentos/geofono) y, cuando el ruido de la calle o del agua de otros pisos no deja oír bien, usamos [gas trazador](/instrumentos/gas-trazador): metemos un gas inofensivo en la tubería vacía y lo detectamos en el punto exacto por donde sale.
 
 Con eso marcamos el sitio y abrimos ahí. Es la diferencia entre levantar una baldosa y levantar un pasillo.
 
@@ -56,6 +56,6 @@ Fuera del casco antiguo trabajamos igual en los pisos de la zona de la playa, en
 
 ## Reparar y, si hace falta, renovar
 
-Cuando encontramos la fuga, la [reparamos](/servicios/reparaciones/) y cerramos el hueco. Si la instalación está muy deteriorada, te proponemos una [instalación nueva de fontanería](/servicios/instalaciones-de-fontaneria/) por fases, empezando por lo que más falla. Y si después hay que rematar con albañilería o pintura, lo hacemos nosotros: está en [otros servicios](/servicios/otros-servicios/).
+Cuando encontramos la fuga, la [reparamos](/servicios/reparaciones) y cerramos el hueco. Si la instalación está muy deteriorada, te proponemos una [instalación nueva de fontanería](/servicios/instalaciones-de-fontaneria) por fases, empezando por lo que más falla. Y si después hay que rematar con albañilería o pintura, lo hacemos nosotros: está en [otros servicios](/servicios/otros-servicios).
 
 Escríbenos por WhatsApp, dinos en qué parte de Salobreña está la casa y qué notas, y te decimos cómo lo vemos.

@@ -9,7 +9,7 @@ function montar() {
         <ul>
           <li>
             <button type="button" aria-controls="sub-servicios" data-desplegable>Servicios</button>
-            <ul id="sub-servicios"><li><a href="/servicios/reparaciones/">Reparaciones</a></li></ul>
+            <ul id="sub-servicios"><li><a href="/servicios/reparaciones">Reparaciones</a></li></ul>
           </li>
         </ul>
       </nav>
@@ -77,7 +77,7 @@ describe('initMenu: botón «Menú» en móvil', () => {
     document.body.innerHTML = `
       <header data-menu>
         <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-principal">Menú</button>
-        <nav id="menu-principal"><a href="/nosotros/">Nosotros</a></nav>
+        <nav id="menu-principal"><a href="/nosotros">Nosotros</a></nav>
       </header>`
     const root = document.querySelector('[data-menu]') as HTMLElement
     initMenu(root)

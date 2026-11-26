@@ -44,7 +44,7 @@ Almuñécar está llena de edificios de apartamentos frente al mar y de pisos qu
 
 El aviso suele llegar por teléfono o por un mensaje del vecino: tiene una mancha en el techo, o una gotera en el falso techo del baño. Tú estás lejos y no sabes por dónde empezar. Nosotros trabajamos desde nuestra base en Almuñécar y vamos con quien tenga tus llaves. Lo coordinamos por WhatsApp y te vamos mandando fotos de lo que encontramos.
 
-Primero miramos el piso de abajo con el [medidor de humedad](/instrumentos/medidor-de-humedad/) para ver hasta dónde llega el agua. Luego subimos a tu apartamento y buscamos la tubería que pierde. Si es de agua caliente, la [cámara termográfica](/instrumentos/termografia/) enseña el recorrido; si es de fría o está bajo el suelo, la escuchamos con el [geófono](/instrumentos/geofono/). En edificios con mucho ruido de fondo usamos [gas trazador](/instrumentos/gas-trazador/), que marca el punto exacto sin depender del oído.
+Primero miramos el piso de abajo con el [medidor de humedad](/instrumentos/medidor-de-humedad) para ver hasta dónde llega el agua. Luego subimos a tu apartamento y buscamos la tubería que pierde. Si es de agua caliente, la [cámara termográfica](/instrumentos/termografia) enseña el recorrido; si es de fría o está bajo el suelo, la escuchamos con el [geófono](/instrumentos/geofono). En edificios con mucho ruido de fondo usamos [gas trazador](/instrumentos/gas-trazador), que marca el punto exacto sin depender del oído.
 
 ## Edificios de apartamentos: lo común y lo privado
 
@@ -56,6 +56,6 @@ Otra situación típica en Almuñécar: llegas en verano, abres el piso y huele 
 
 ## Reparar y dejarlo vigilado
 
-Cuando encontramos la fuga, la [reparamos](/servicios/reparaciones/) abriendo solo el punto marcado y cerramos el hueco. Si tu piso pasa mucho tiempo vacío, te hacemos un [mantenimiento](/servicios/mantenimiento/) para revisar llaves, latiguillos y calentador antes de que den un susto. Y todo lo hablamos contigo por WhatsApp, estés donde estés.
+Cuando encontramos la fuga, la [reparamos](/servicios/reparaciones) abriendo solo el punto marcado y cerramos el hueco. Si tu piso pasa mucho tiempo vacío, te hacemos un [mantenimiento](/servicios/mantenimiento) para revisar llaves, latiguillos y calentador antes de que den un susto. Y todo lo hablamos contigo por WhatsApp, estés donde estés.
 
 Escríbenos con la dirección del apartamento y lo que te han contado, y te decimos cómo lo hacemos.

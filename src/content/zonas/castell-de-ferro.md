@@ -42,7 +42,7 @@ Castell de Ferro mezcla dos tipos de vivienda muy distintos. Por un lado, las ca
 
 ## Casas del pueblo: reformas sobre reformas
 
-En una casa que se ha ido arreglando poco a poco es normal encontrar tuberías de varias épocas: un tramo de cobre, otro de plástico, empalmes por medio. Las uniones entre materiales distintos son puntos débiles. Cuando aparece humedad en una pared que da al patio o a la calle, medimos con el [medidor de humedad](/instrumentos/medidor-de-humedad/) para ver su forma y escuchamos la tubería con el [geófono](/instrumentos/geofono/) hasta dar con el punto. Si la tubería es de agua caliente, la [cámara termográfica](/instrumentos/termografia/) nos muestra su recorrido por dentro del muro.
+En una casa que se ha ido arreglando poco a poco es normal encontrar tuberías de varias épocas: un tramo de cobre, otro de plástico, empalmes por medio. Las uniones entre materiales distintos son puntos débiles. Cuando aparece humedad en una pared que da al patio o a la calle, medimos con el [medidor de humedad](/instrumentos/medidor-de-humedad) para ver su forma y escuchamos la tubería con el [geófono](/instrumentos/geofono) hasta dar con el punto. Si la tubería es de agua caliente, la [cámara termográfica](/instrumentos/termografia) nos muestra su recorrido por dentro del muro.
 
 ## Junto al mar, el metal sufre
 
@@ -54,6 +54,6 @@ En las casas con parcela, la tubería que va del contador a la vivienda puede te
 
 ## Reparar y rematar
 
-Cuando encontramos la fuga, la [reparamos](/servicios/reparaciones/) y dejamos el hueco cerrado. Si hay que rehacer un trozo de fachada, impermeabilizar una terraza o pintar, lo hacemos nosotros; lo tienes en [otros servicios](/servicios/otros-servicios/). Y si tu casa pasa temporadas vacía, un [mantenimiento](/servicios/mantenimiento/) de vez en cuando te ahorra sorpresas al volver.
+Cuando encontramos la fuga, la [reparamos](/servicios/reparaciones) y dejamos el hueco cerrado. Si hay que rehacer un trozo de fachada, impermeabilizar una terraza o pintar, lo hacemos nosotros; lo tienes en [otros servicios](/servicios/otros-servicios). Y si tu casa pasa temporadas vacía, un [mantenimiento](/servicios/mantenimiento) de vez en cuando te ahorra sorpresas al volver.
 
 Desde nuestra base en Motril trabajamos en Castell de Ferro y en el resto de la costa hacia levante. Escríbenos por WhatsApp con la zona y lo que notas, y lo vemos.

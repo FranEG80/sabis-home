@@ -32,9 +32,9 @@ export const GET: APIRoute = async ({ site }) => {
     {
       titulo: 'Empresa',
       enlaces: [
-        { nombre: 'Nosotros', url: `${origen}/nosotros/`, descripcion: 'Quiénes somos y cómo trabajamos.' },
-        { nombre: 'Comunidades y empresas', url: `${origen}/comunidades-y-empresas/`, descripcion: 'Atención a comunidades de vecinos y empresas.' },
-        { nombre: 'Contacto', url: `${origen}/contacto/`, descripcion: 'Escríbenos por WhatsApp.' },
+        { nombre: 'Nosotros', url: `${origen}/nosotros`, descripcion: 'Quiénes somos y cómo trabajamos.' },
+        { nombre: 'Comunidades y empresas', url: `${origen}/comunidades-y-empresas`, descripcion: 'Atención a comunidades de vecinos y empresas.' },
+        { nombre: 'Contacto', url: `${origen}/contacto`, descripcion: 'Escríbenos por WhatsApp.' },
       ],
     },
   ])

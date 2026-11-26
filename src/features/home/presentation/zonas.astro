@@ -21,11 +21,12 @@ const otras = zonas.filter((z) => !z.principal)
   </ZonaMapa>
   {
     otras.length > 0 && (
-      <p class="text-gris flex flex-1 flex-wrap items-center gap-x-2 px-5 py-3 text-[17px] ancho:px-10 ancho:text-[19px]">
+      <p class="text-gris flex flex-1 flex-wrap items-center gap-x-4 px-5 py-3 ancho:gap-x-2 text-[17px] ancho:px-10 ancho:text-[19px]">
         <span>Otras zonas:</span>
         {otras.map((z, i) => (
           <span class="inline-flex items-center gap-x-2 whitespace-nowrap">
-            {i > 0 && <span aria-hidden="true">·</span>}
+            {/* El separador solo en escritorio: al envolver en móvil, un «·» no puede abrir línea. */}
+            {i > 0 && <span class="hidden ancho:inline" aria-hidden="true">·</span>}
             <a
               href={z.href}
               class:list={[ARCHIVO, 'text-marino hover:text-rojo inline-flex min-h-11 items-center text-[19px] font-semibold no-underline transition-colors ancho:text-[20px]']}

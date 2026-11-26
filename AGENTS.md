@@ -41,8 +41,8 @@ El modo en construcción va antes del build normal para que los tests que compar
 `check-dist` vean la web completa, y para que `dist/` quede con ella al terminar.
 
 - `scripts/check-dist.mjs` revisa el HTML de `dist/`: un `<h1>`, `lang="es"`,
-  canónica absoluta con barra final, `<title>` y descripción únicos, `alt` en
-  toda `<img>`, enlaces internos existentes, sin `tel:`, `mailto:` solo en
+  canónica absoluta sin barra final (salvo `/`), enlaces internos sin barra final, `<title>` y descripción únicos, `alt` en
+  toda `<img>`, enlaces internos existentes (resueltos contra `dist/x.html`), sin `tel:`, `mailto:` solo en
   las páginas legales y sin términos prohibidos (también en `llms.txt`,
   `robots.txt` y `sitemap*.xml`). `check-under-construction.mjs` revisa
   además la portada del modo en construcción.
@@ -304,3 +304,13 @@ UI del sitio es `src/components/site/`; ver «Desviaciones».)
    `src/shared/domain/contenido-prohibido.ts` (TypeScript puro sin imports)
    para que la usen tanto Vitest como `scripts/check-dist.mjs` (Node la
    carga con su soporte nativo de tipos).
+9. **URLs sin barra final** (decisión del cliente, spec §4):
+   `trailingSlash: 'never'` y `build.format: 'file'`. La salida es
+   `dist/fontanero-motril.html`, `dist/servicios/localizacion-de-fugas.html`,
+   `dist/index.html` y `dist/404.html`; canonical, sitemap, `llms.txt`,
+   JSON-LD y enlaces internos van sin barra (`/fontanero-motril`); la
+   portada es `/`. `check-dist` lo exige. **Despliegue:** el hosting debe
+   servir `/x` desde `x.html` (Netlify, Cloudflare Pages y Vercel lo hacen
+   por defecto; Apache necesita una regla de reescritura, p. ej.
+   `RewriteCond %{REQUEST_FILENAME}.html -f` + `RewriteRule ^(.+)$ $1.html [L]`,
+   y redirigir `/x/` a `/x`).

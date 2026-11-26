@@ -11,14 +11,14 @@ const instrumentos = await getInstrumentosModule().queries.listar()
 const site = Astro.site?.origin ?? 'https://sabis.pro'
 const migas = [
   { nombre: 'Inicio', href: '/' },
-  { nombre: 'Cómo localizamos', href: '/instrumentos/' },
+  { nombre: 'Cómo localizamos', href: '/instrumentos' },
 ]
 ---
 
 <BaseLayout
   title={pageTitle('Cómo localizamos la fuga antes de abrir')}
   description="Geófono, gas trazador, termografía, cámara de arquetas y medidor de humedad: así localizamos la fuga antes de abrir en la Costa Tropical."
-  canonicalPath="/instrumentos/"
+  canonicalPath="/instrumentos"
   migas={migas}
   jsonLd={[breadcrumbLd(migas, site)]}
 >

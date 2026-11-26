@@ -63,8 +63,8 @@ describe('contenido de los servicios', () => {
   it('localización de fugas enlaza a los 5 instrumentos, también a la cámara de arquetas', () => {
     const { data, cuerpo } = porSlug('localizacion-de-fugas')
     expect([...(data.instrumentos as string[])].sort()).toEqual([...INSTRUMENTOS].sort())
-    for (const slug of INSTRUMENTOS) expect(cuerpo, slug).toContain(`](/instrumentos/${slug}/)`)
-    expect(cuerpo).toContain('](/instrumentos/camara-de-arquetas/)')
+    for (const slug of INSTRUMENTOS) expect(cuerpo, slug).toContain(`](/instrumentos/${slug})`)
+    expect(cuerpo).toContain('](/instrumentos/camara-de-arquetas)')
   })
 
   it('otros servicios menciona albañilería, electricidad, pintura, climatización e impermeabilizaciones', () => {

@@ -31,10 +31,10 @@ Medimos en muchos puntos alrededor de la mancha y más allá, hasta donde la par
 
 ## En qué averías lo usamos
 
-En manchas de humedad en paredes, techos y suelos, en salitre y pintura que se levanta en casas antiguas, en techos con marcas bajo un baño o una terraza, y en suelos que se abomban. Antes de [impermeabilizar o pintar](/servicios/otros-servicios/) comprobamos que la humedad no viene de una tubería, porque tapar una fuga activa solo esconde el problema. Y después de una [reparación](/servicios/reparaciones/) volvemos a medir para seguir cómo se seca la pared antes de cerrar y pintar.
+En manchas de humedad en paredes, techos y suelos, en salitre y pintura que se levanta en casas antiguas, en techos con marcas bajo un baño o una terraza, y en suelos que se abomban. Antes de [impermeabilizar o pintar](/servicios/otros-servicios) comprobamos que la humedad no viene de una tubería, porque tapar una fuga activa solo esconde el problema. Y después de una [reparación](/servicios/reparaciones) volvemos a medir para seguir cómo se seca la pared antes de cerrar y pintar.
 
 ## Qué evita romper
 
 Abrir donde está la mancha es la forma más común de romper de más: se pica la pared mojada, la tubería está sana, y hay que seguir buscando. Con el medidor de humedad sabemos de qué lado viene el agua y acotamos la zona antes de usar el resto de instrumentos. Así el punto que marcamos al final es el bueno, y la obra se queda en lo justo.
 
-Forma parte de nuestro servicio de [localización de fugas](/servicios/localizacion-de-fugas/), casi siempre junto a la [termografía](/instrumentos/termografia/).
+Forma parte de nuestro servicio de [localización de fugas](/servicios/localizacion-de-fugas), casi siempre junto a la [termografía](/instrumentos/termografia).

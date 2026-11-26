@@ -16,16 +16,16 @@ const cargar = async () => {
 }
 
 describe('rutasPublicas', () => {
-  it('devuelve las 26 rutas públicas con barra final y sin 404', async () => {
+  it('devuelve las 26 rutas públicas sin barra final (salvo la portada) y sin 404', async () => {
     const rutas = await cargar()
     expect(rutas).toHaveLength(26)
     expect(new Set(rutas).size).toBe(26)
     expect(rutas).toContain('/')
-    expect(rutas).toContain('/fontanero-la-herradura/')
-    expect(rutas).toContain('/zonas/')
-    expect(rutas).toContain('/servicios/')
-    expect(rutas).toContain('/instrumentos/')
-    expect(rutas.every((r) => r.startsWith('/') && r.endsWith('/'))).toBe(true)
+    expect(rutas).toContain('/fontanero-la-herradura')
+    expect(rutas).toContain('/zonas')
+    expect(rutas).toContain('/servicios')
+    expect(rutas).toContain('/instrumentos')
+    expect(rutas.every((r) => r.startsWith('/') && (r === '/' || !r.endsWith('/')))).toBe(true)
     expect(rutas.some((r) => r.includes('404'))).toBe(false)
   })
 
@@ -36,9 +36,9 @@ describe('rutasPublicas', () => {
       readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]))
     const construidas = walk(dist)
       .map((f) => relative(dist, f).split('\\').join('/'))
-      .filter((f) => f.endsWith('index.html'))
-      .map((f) => '/' + f.replace(/index\.html$/, ''))
-      .filter((r) => r !== '/404/')
+      .filter((f) => f.endsWith('.html'))
+      .map((f) => '/' + f.replace(/\.html$/, '').replace(/^index$/, ''))
+      .filter((r) => r !== '/404')
       .sort()
     expect(construidas).toEqual([...(await cargar())].sort())
   })

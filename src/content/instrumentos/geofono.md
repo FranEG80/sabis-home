@@ -33,10 +33,10 @@ Para escuchar bien hace falta silencio. Por eso pedimos que no se use agua mient
 
 ## En qué averías lo usamos
 
-En fugas de tuberías de agua fría o caliente empotradas en suelos y paredes, en la acometida enterrada que va del contador a la vivienda y en redes de comunidades, urbanizaciones y cortijos con tramos largos bajo patios, caminos o jardines. Es el instrumento con el que empezamos muchas búsquedas de [localización de fugas](/servicios/localizacion-de-fugas/), porque nos da una primera respuesta rápida. Cuando la fuga es tan pequeña que no hace ruido suficiente, lo combinamos con el [gas trazador](/instrumentos/gas-trazador/).
+En fugas de tuberías de agua fría o caliente empotradas en suelos y paredes, en la acometida enterrada que va del contador a la vivienda y en redes de comunidades, urbanizaciones y cortijos con tramos largos bajo patios, caminos o jardines. Es el instrumento con el que empezamos muchas búsquedas de [localización de fugas](/servicios/localizacion-de-fugas), porque nos da una primera respuesta rápida. Cuando la fuga es tan pequeña que no hace ruido suficiente, lo combinamos con el [gas trazador](/instrumentos/gas-trazador).
 
 ## Qué evita romper
 
 Sin geófono, encontrar una fuga en una tubería enterrada suele significar abrir zanjas o levantar el suelo por tramos hasta dar con ella. Con el geófono acotamos el punto desde fuera y abrimos solo ahí. En una vivienda eso suele ser el hueco de una o dos baldosas; en un patio o un camino, una cata pequeña en lugar de una zanja.
 
-Después, si quieres, nos encargamos de la [reparación](/servicios/reparaciones/): cambiamos el tramo dañado y cerramos.
+Después, si quieres, nos encargamos de la [reparación](/servicios/reparaciones): cambiamos el tramo dañado y cerramos.

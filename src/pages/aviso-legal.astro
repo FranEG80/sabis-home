@@ -8,21 +8,21 @@ import { pageTitle } from '@/shared/infrastructure/seo/meta'
 const site = Astro.site?.origin ?? 'https://sabis.pro'
 const migas = [
   { nombre: 'Inicio', href: '/' },
-  { nombre: 'Aviso legal', href: '/aviso-legal/' },
+  { nombre: 'Aviso legal', href: '/aviso-legal' },
 ]
 ---
 
 <BaseLayout
   title={pageTitle('Aviso legal')}
   description={`Aviso legal de ${business.nombreComercial}: datos identificativos de ${business.razonSocial}, condiciones de uso del sitio, propiedad intelectual y legislación aplicable.`}
-  canonicalPath="/aviso-legal/"
+  canonicalPath="/aviso-legal"
   migas={migas}
   jsonLd={[breadcrumbLd(migas, site)]}
 >
   <TextoLegal
     titulo="Aviso legal"
     entradilla={`Quién está detrás de ${business.nombreComercial} y en qué condiciones puedes usar este sitio web.`}
-    href="/aviso-legal/"
+    href="/aviso-legal"
   >
     <p>
       Este aviso legal regula el uso del sitio web de {business.nombreComercial}. Navegar por él implica que conoces y aceptas estas
@@ -88,8 +88,8 @@ const migas = [
 
     <h2>Protección de datos y cookies</h2>
     <p>
-      Cómo tratamos los datos que nos facilitas por WhatsApp se explica en la <a href="/politica-de-privacidad/">política de privacidad</a>.
-      Este sitio no utiliza cookies; los detalles están en la <a href="/politica-de-cookies/">política de cookies</a>.
+      Cómo tratamos los datos que nos facilitas por WhatsApp se explica en la <a href="/politica-de-privacidad">política de privacidad</a>.
+      Este sitio no utiliza cookies; los detalles están en la <a href="/politica-de-cookies">política de cookies</a>.
     </p>
 
     <h2>Legislación aplicable y jurisdicción</h2>

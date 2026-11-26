@@ -7,7 +7,7 @@ import { breadcrumbLd, faqLd, serviceLd } from '@/shared/infrastructure/seo/json
 import { pageTitle } from '@/shared/infrastructure/seo/meta'
 
 const site = Astro.site?.origin ?? 'https://sabis.pro'
-const href = '/comunidades-y-empresas/'
+const href = '/comunidades-y-empresas'
 const migas = [
   { nombre: 'Inicio', href: '/' },
   { nombre: 'Comunidades y empresas', href },
@@ -67,7 +67,7 @@ const jsonLd = [
       gasTrazador: hrefInstrumento('gas-trazador'),
       mantenimiento: hrefServicio('mantenimiento'),
       reparaciones: hrefServicio('reparaciones'),
-      zonas: '/zonas/',
+      zonas: '/zonas',
     }}
   />
 </BaseLayout>

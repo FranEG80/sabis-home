@@ -11,14 +11,14 @@ const sedes = await getZonasModule().queries.sedes()
 const site = Astro.site?.origin ?? 'https://sabis.pro'
 const migas = [
   { nombre: 'Inicio', href: '/' },
-  { nombre: 'Nosotros', href: '/nosotros/' },
+  { nombre: 'Nosotros', href: '/nosotros' },
 ]
 ---
 
 <BaseLayout
   title={pageTitle('Nosotros · Fontaneros de la costa de Granada')}
   description={`Sabis Home: ${experienciaEnTexto(business.experienciaAnios)} de fontanería y localización de fugas en la Costa Tropical y la Alpujarra, con bases en Motril y Almuñécar. Primero localizamos, después abrimos.`}
-  canonicalPath="/nosotros/"
+  canonicalPath="/nosotros"
   migas={migas}
   jsonLd={[breadcrumbLd(migas, site)]}
 >
@@ -26,7 +26,7 @@ const migas = [
     sedes={sedes}
     anios={business.experienciaAnios}
     razonSocial={business.razonSocial}
-    hrefInstrumentos="/instrumentos/"
-    hrefZonas="/zonas/"
+    hrefInstrumentos="/instrumentos"
+    hrefZonas="/zonas"
   />
 </BaseLayout>

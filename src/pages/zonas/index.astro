@@ -10,14 +10,14 @@ const [zonas, sedes] = await Promise.all([queries.listar(), queries.sedes()])
 const site = Astro.site?.origin ?? 'https://sabis.pro'
 const migas = [
   { nombre: 'Inicio', href: '/' },
-  { nombre: 'Zonas', href: '/zonas/' },
+  { nombre: 'Zonas', href: '/zonas' },
 ]
 ---
 
 <BaseLayout
   title={pageTitle('Zonas donde trabajamos · Fontanero en la Costa Tropical y la Alpujarra')}
   description="Fontanero y localización de fugas en Motril, Salobreña, Almuñécar, La Herradura, Castell de Ferro y la Alpujarra, con bases en Motril y Almuñécar."
-  canonicalPath="/zonas/"
+  canonicalPath="/zonas"
   migas={migas}
   jsonLd={[breadcrumbLd(migas, site)]}
 >

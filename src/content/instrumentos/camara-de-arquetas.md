@@ -33,12 +33,12 @@ Entonces entra en juego el localizador inalámbrico. La cabeza de la cámara lle
 
 ## En qué averías la usamos
 
-En desagües que se atascan una y otra vez, en malos olores sin causa a la vista, en humedades o hundimientos cerca de bajantes y arquetas, y en saneamientos antiguos de casas y comunidades que nadie ha revisado en años. Es una pieza clave del [mantenimiento](/servicios/mantenimiento/) de comunidades y locales, y también la usamos antes de las [instalaciones de fontanería](/servicios/instalaciones-de-fontaneria/) para decidir qué tramos se aprovechan y cuáles conviene cambiar.
+En desagües que se atascan una y otra vez, en malos olores sin causa a la vista, en humedades o hundimientos cerca de bajantes y arquetas, y en saneamientos antiguos de casas y comunidades que nadie ha revisado en años. Es una pieza clave del [mantenimiento](/servicios/mantenimiento) de comunidades y locales, y también la usamos antes de las [instalaciones de fontanería](/servicios/instalaciones-de-fontaneria) para decidir qué tramos se aprovechan y cuáles conviene cambiar.
 
 Los desagües no trabajan a presión, así que ni el geófono ni el gas trazador sirven aquí. Para el saneamiento, la cámara es el instrumento.
 
 ## Qué evita romper
 
-Sin cámara, una avería en el saneamiento enterrado se busca abriendo zanjas a lo largo del recorrido hasta dar con ella. Con la cámara y el localizador inalámbrico sabemos qué pasa y dónde antes de levantar nada, y abrimos solo el punto marcado para la [reparación](/servicios/reparaciones/). Muchas veces, además, descubrimos que no hace falta abrir: un atasco se limpia desde la arqueta.
+Sin cámara, una avería en el saneamiento enterrado se busca abriendo zanjas a lo largo del recorrido hasta dar con ella. Con la cámara y el localizador inalámbrico sabemos qué pasa y dónde antes de levantar nada, y abrimos solo el punto marcado para la [reparación](/servicios/reparaciones). Muchas veces, además, descubrimos que no hace falta abrir: un atasco se limpia desde la arqueta.
 
-Es uno de los cinco instrumentos de nuestro servicio de [localización de fugas](/servicios/localizacion-de-fugas/).
+Es uno de los cinco instrumentos de nuestro servicio de [localización de fugas](/servicios/localizacion-de-fugas).

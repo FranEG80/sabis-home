@@ -30,16 +30,16 @@ Redes de agua fría y caliente, desde el contador hasta el último grifo. Instal
 
 No hace falta cambiarlo todo de golpe. Si el presupuesto o la vida en casa no lo permiten, renovamos por tramos: primero lo que más falla y después el resto. Antes de empezar estudiamos el trazado actual, te explicamos qué conviene cambiar y en qué orden, y planificamos cada fase para que la casa siga funcionando.
 
-Cuando tenemos dudas sobre el saneamiento existente, lo recorremos por dentro con la [cámara de arquetas](/instrumentos/camara-de-arquetas/) antes de decidir si se aprovecha. En casas con suelo radiante o con tuberías de agua caliente que no sabemos por dónde van, la [termografía](/instrumentos/termografia/) nos ayuda a ver su recorrido sin abrir.
+Cuando tenemos dudas sobre el saneamiento existente, lo recorremos por dentro con la [cámara de arquetas](/instrumentos/camara-de-arquetas) antes de decidir si se aprovecha. En casas con suelo radiante o con tuberías de agua caliente que no sabemos por dónde van, la [termografía](/instrumentos/termografia) nos ayuda a ver su recorrido sin abrir.
 
 ## Pensada para repararse
 
-Una buena instalación no es solo la que funciona el primer día. Es la que se puede revisar y reparar sin levantar media casa. Por eso colocamos llaves de corte accesibles, evitamos empalmes escondidos donde no hacen falta y te dejamos explicado por dónde va cada tubería. Si algún día hay una avería, encontrarla será mucho más fácil, y si no la vemos, sabemos [localizarla](/servicios/localizacion-de-fugas/) antes de romper.
+Una buena instalación no es solo la que funciona el primer día. Es la que se puede revisar y reparar sin levantar media casa. Por eso colocamos llaves de corte accesibles, evitamos empalmes escondidos donde no hacen falta y te dejamos explicado por dónde va cada tubería. Si algún día hay una avería, encontrarla será mucho más fácil, y si no la vemos, sabemos [localizarla](/servicios/localizacion-de-fugas) antes de romper.
 
 ## Lo que va alrededor
 
-La fontanería suele ir acompañada de albañilería, alicatado o pintura. Si lo necesitas, te contamos en [otros servicios](/servicios/otros-servicios/) qué trabajos complementarios hacemos, para que la obra la coordine una sola persona.
+La fontanería suele ir acompañada de albañilería, alicatado o pintura. Si lo necesitas, te contamos en [otros servicios](/servicios/otros-servicios) qué trabajos complementarios hacemos, para que la obra la coordine una sola persona.
 
-Al terminar probamos la instalación, comprobamos que no hay pérdidas y te explicamos cómo queda. Si más adelante quieres tenerla controlada, también hacemos [mantenimiento](/servicios/mantenimiento/).
+Al terminar probamos la instalación, comprobamos que no hay pérdidas y te explicamos cómo queda. Si más adelante quieres tenerla controlada, también hacemos [mantenimiento](/servicios/mantenimiento).
 
 Llevamos más de 20 años de experiencia en fontanería en la Costa Tropical y la Alpujarra. Escríbenos por WhatsApp con tu pueblo y lo que quieres renovar, y te contamos cómo lo haríamos.

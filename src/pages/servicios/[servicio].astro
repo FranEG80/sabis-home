@@ -19,7 +19,7 @@ if (!servicio) throw new Error(`Servicio sin contenido: ${slug}`)
 const site = Astro.site?.origin ?? 'https://sabis.pro'
 const migas = [
   { nombre: 'Inicio', href: '/' },
-  { nombre: 'Servicios', href: '/servicios/' },
+  { nombre: 'Servicios', href: '/servicios' },
   { nombre: servicio.nombre, href: servicio.href },
 ]
 const jsonLd = [

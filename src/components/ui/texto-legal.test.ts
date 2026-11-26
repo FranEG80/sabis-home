@@ -20,9 +20,9 @@ const render = async (pagina: Parameters<AstroContainer['renderToString']>[0]) =
 }
 
 const PAGINAS = [
-  { nombre: 'aviso legal', pagina: AvisoLegal, ruta: '/aviso-legal/' },
-  { nombre: 'privacidad', pagina: PoliticaDePrivacidad, ruta: '/politica-de-privacidad/' },
-  { nombre: 'cookies', pagina: PoliticaDeCookies, ruta: '/politica-de-cookies/' },
+  { nombre: 'aviso legal', pagina: AvisoLegal, ruta: '/aviso-legal' },
+  { nombre: 'privacidad', pagina: PoliticaDePrivacidad, ruta: '/politica-de-privacidad' },
+  { nombre: 'cookies', pagina: PoliticaDeCookies, ruta: '/politica-de-cookies' },
 ]
 
 describe('páginas legales', () => {

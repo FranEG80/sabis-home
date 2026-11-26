@@ -11,14 +11,14 @@ const [servicios, bases] = await Promise.all([queries.listar(), queries.bases()]
 const site = Astro.site?.origin ?? 'https://sabis.pro'
 const migas = [
   { nombre: 'Inicio', href: '/' },
-  { nombre: 'Servicios', href: '/servicios/' },
+  { nombre: 'Servicios', href: '/servicios' },
 ]
 ---
 
 <BaseLayout
   title={pageTitle('Servicios de fontanería en la Costa Tropical')}
   description="Localización de fugas, reparaciones, mantenimiento e instalaciones de fontanería en la Costa Tropical y la Alpujarra. Escríbenos por WhatsApp."
-  canonicalPath="/servicios/"
+  canonicalPath="/servicios"
   migas={migas}
   jsonLd={[breadcrumbLd(migas, site)]}
 >

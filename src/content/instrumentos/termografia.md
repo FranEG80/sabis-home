@@ -33,10 +33,10 @@ La cámara mide la superficie, no el interior. Por eso, cuando la tubería va mu
 
 ## En qué averías la usamos
 
-En fugas de la instalación de agua caliente empotrada, en suelos radiantes que pierden presión o calientan mal, y en humedades cuyo origen no está claro. También sirve para algo tan práctico como saber por dónde van las tuberías antes de abrir una roza, colgar un mueble o cambiar un tramo, y por eso la usamos en el [mantenimiento](/servicios/mantenimiento/) y antes de las [instalaciones de fontanería](/servicios/instalaciones-de-fontaneria/).
+En fugas de la instalación de agua caliente empotrada, en suelos radiantes que pierden presión o calientan mal, y en humedades cuyo origen no está claro. También sirve para algo tan práctico como saber por dónde van las tuberías antes de abrir una roza, colgar un mueble o cambiar un tramo, y por eso la usamos en el [mantenimiento](/servicios/mantenimiento) y antes de las [instalaciones de fontanería](/servicios/instalaciones-de-fontaneria).
 
 ## Qué evita romper
 
 Sin saber por dónde va la tubería, la reparación de una fuga empotrada empieza abriendo una roza larga para encontrarla. Con la termografía vemos el trazado y la fuga desde fuera, y abrimos solo el trozo de pared o de suelo donde está el problema. En un suelo radiante es la diferencia entre levantar una habitación entera o unas pocas baldosas.
 
-La termografía forma parte de nuestro servicio de [localización de fugas](/servicios/localizacion-de-fugas/), junto con el [medidor de humedad](/instrumentos/medidor-de-humedad/) cuando hay manchas en la pared.
+La termografía forma parte de nuestro servicio de [localización de fugas](/servicios/localizacion-de-fugas), junto con el [medidor de humedad](/instrumentos/medidor-de-humedad) cuando hay manchas en la pared.

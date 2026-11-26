@@ -15,10 +15,10 @@ const hijosDe = (href: string) => NAV.find((item) => item.href === href)?.hijos 
 // El pie lista los servicios concretos: «Todos los servicios» solo tiene sentido en el desplegable.
 const OMITIR_EN_PIE = new Set(['Todos los servicios'])
 const servicios = [
-  ...hijosDe('/servicios/').filter((h) => !OMITIR_EN_PIE.has(h.label)),
-  { label: 'Comunidades y empresas', href: '/comunidades-y-empresas/' },
+  ...hijosDe('/servicios').filter((h) => !OMITIR_EN_PIE.has(h.label)),
+  { label: 'Comunidades y empresas', href: '/comunidades-y-empresas' },
 ]
-const zonas = segmentosDe(hijosDe('/zonas/'))
+const zonas = segmentosDe(hijosDe('/zonas'))
 
 // Cenefa del lienzo: cuatro baldosas que se repiten; en móvil, solo la primera fila de ocho.
 const cenefa = Array.from({ length: 16 }, (_, i) => [florAzul, estrellaOxblood, estrellaVerde, florVerdeMostaza][i % 4])
@@ -28,9 +28,9 @@ const etiqueta = 'text-gris text-[13px] font-semibold tracking-[.2em] uppercase'
 const enlacePie =
   'font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center text-[17px] leading-normal font-semibold no-underline [font-stretch:84%] ancho:min-h-7'
 const legal = [
-  { label: 'Aviso legal', href: '/aviso-legal/' },
-  { label: 'Privacidad', href: '/politica-de-privacidad/' },
-  { label: 'Cookies', href: '/politica-de-cookies/' },
+  { label: 'Aviso legal', href: '/aviso-legal' },
+  { label: 'Privacidad', href: '/politica-de-privacidad' },
+  { label: 'Cookies', href: '/politica-de-cookies' },
 ]
 ---
 

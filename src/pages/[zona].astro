@@ -21,7 +21,7 @@ if (!sede) throw new Error(`Sede desconocida: ${zona.sede.id}`)
 const site = Astro.site?.origin ?? 'https://sabis.pro'
 const migas = [
   { nombre: 'Inicio', href: '/' },
-  { nombre: 'Zonas', href: '/zonas/' },
+  { nombre: 'Zonas', href: '/zonas' },
   { nombre: `Fontanero en ${zona.locativo}`, href: zona.href },
 ]
 const jsonLd = [plumberLd(business, sede, site, NOMBRE_ZONA), breadcrumbLd(migas, site), faqLd(zona.faq)]

@@ -21,7 +21,8 @@ type Props = {
 
 const { title, description, canonicalPath, migas, jsonLd = [], localidad, noindex = false } = Astro.props
 
-const ruta = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`
+// URLs sin barra final (decisión del cliente); la portada es `/`.
+const ruta = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '')
 const canonical = new URL(ruta, Astro.site ?? 'https://sabis.pro').href
 // El script inline de <head> marca `html.js` antes del primer pintado: el CSS
 // pliega el menú solo si hay JS, sin parpadeo ni salto de maquetación.

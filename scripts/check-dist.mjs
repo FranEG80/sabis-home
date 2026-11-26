@@ -7,8 +7,8 @@ import { buscarProhibidos } from '../src/shared/domain/contenido-prohibido.ts'
 const SITE = 'https://sabis.pro'
 const dist = join(process.cwd(), 'dist')
 /** Únicas páginas donde se admite un enlace mailto: (la LSSI exige mostrar un correo). */
-const MAILTO_PERMITIDO = new Set(['/aviso-legal/', '/politica-de-privacidad/'])
-const PAGINA_404 = '/404/'
+const MAILTO_PERMITIDO = new Set(['/aviso-legal', '/politica-de-privacidad'])
+const PAGINA_404 = '/404'
 
 if (!existsSync(join(dist, 'index.html'))) {
   console.error('dist/index.html no existe: ejecuta `astro build` antes.')
@@ -20,12 +20,11 @@ const walk = (dir) =>
     e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
   )
 
-/** `dist/x/index.html` → `/x/`; `dist/404.html` → `/404/`. */
+/** Formato `file`: `dist/x.html` → `/x`; `dist/a/b.html` → `/a/b`; `dist/index.html` → `/`. */
 const rutaDe = (file) => {
   const rel = relative(dist, file).split('\\').join('/')
   if (rel === 'index.html') return '/'
-  if (rel.endsWith('/index.html')) return '/' + rel.slice(0, -'index.html'.length)
-  return '/' + rel.replace(/\.html$/, '/')
+  return '/' + rel.replace(/\.html$/, '')
 }
 
 const decodificar = (s) =>
@@ -58,11 +57,11 @@ const textoLegible = (html) => {
 /** Resuelve un enlace interno a un fichero de dist/, o devuelve null si no existe. */
 const existeEnDist = (ruta) => {
   const limpia = decodeURI(ruta.split('#')[0].split('?')[0])
-  if (limpia === '') return true
+  if (limpia === '' || limpia === '/') return existsSync(join(dist, 'index.html'))
   const destino = join(dist, limpia)
-  if (limpia.endsWith('/')) return existsSync(join(destino, 'index.html'))
+  // Fichero estático (`/favicon.svg`) o página en formato `file` (`/x` → `dist/x.html`).
   if (existsSync(destino) && statSync(destino).isFile()) return true
-  return existsSync(join(destino, 'index.html'))
+  return !limpia.endsWith('/') && existsSync(`${destino}.html`)
 }
 
 const errores = []
@@ -95,7 +94,7 @@ for (const file of paginas) {
   if (canonTags.length !== 1) fallo(`tiene ${canonTags.length} <link rel="canonical"> (debe haber 1)`)
   else {
     const canonica = atributo(canonTags[0], 'href') ?? ''
-    if (!canonica.startsWith(`${SITE}/`) || !canonica.endsWith('/')) fallo(`canónica no absoluta o sin barra final: ${canonica}`)
+    if (!canonica.startsWith(`${SITE}/`) || (canonica !== `${SITE}/` && canonica.endsWith('/'))) fallo(`canónica no absoluta o con barra final: ${canonica}`)
     // La 404 no es una URL publicable: su canónica no tiene que existir ni ser única.
     else if (ruta !== PAGINA_404) {
       canonicas.set(canonica, [...(canonicas.get(canonica) ?? []), ruta])
@@ -119,8 +118,8 @@ for (const file of paginas) {
       const interno = valor.startsWith(`${SITE}/`) ? valor.slice(SITE.length) : valor.startsWith('/') && !valor.startsWith('//') ? valor : null
       if (interno === null) continue
       if (!existeEnDist(interno)) fallo(`enlace interno roto: ${valor}`)
-      const sinExtension = !/\.[a-z0-9]+$/i.test(interno.split(/[?#]/)[0])
-      if (tag.startsWith('<a') && sinExtension && !interno.split(/[?#]/)[0].endsWith('/')) fallo(`enlace interno sin barra final: ${valor}`)
+      const camino = interno.split(/[?#]/)[0]
+      if (tag.startsWith('<a') && camino !== '/' && camino.endsWith('/')) fallo(`enlace interno con barra final: ${valor}`)
     }
   }
 }
@@ -132,7 +131,11 @@ for (const nombre of ['llms.txt', 'robots.txt']) {
 }
 if (!textos.some((f) => /^sitemap[^/]*\.xml$/.test(relative(dist, f)))) errores.push('falta dist/sitemap*.xml')
 for (const file of textos) {
-  for (const termino of buscarProhibidos(readFileSync(file, 'utf8'))) {
+  const texto = readFileSync(file, 'utf8')
+  for (const [url] of texto.matchAll(new RegExp(`${SITE}/[^\\s<>)"']*/(?=[\\s<>)"']|$)`, 'g'))) {
+    errores.push(`${relative(dist, file)}: URL con barra final: ${url}`)
+  }
+  for (const termino of buscarProhibidos(texto)) {
     errores.push(`${relative(dist, file)}: contiene un término prohibido: ${termino}`)
   }
 }

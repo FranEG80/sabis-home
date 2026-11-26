@@ -68,7 +68,7 @@ describe('contenido de los instrumentos', () => {
   })
 
   it.each(SLUGS)('%s enlaza a localización de fugas', (slug) => {
-    expect(porSlug(slug).cuerpo).toContain('](/servicios/localizacion-de-fugas/)')
+    expect(porSlug(slug).cuerpo).toContain('](/servicios/localizacion-de-fugas)')
   })
 
   it('entradillas, descripciones, títulos y preguntas distintos entre instrumentos', () => {

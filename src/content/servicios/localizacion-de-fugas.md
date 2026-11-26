@@ -33,15 +33,15 @@ Llevamos más de 20 años de experiencia en fontanería y localización de fugas
 
 ## Los cinco instrumentos que usamos
 
-Con el [geófono](/instrumentos/geofono/) escuchamos la tubería a través del suelo. El agua que sale a presión por una grieta hace un ruido que el oído no capta, pero el geófono lo amplifica. Recorremos el trazado hasta encontrar el punto donde suena más fuerte.
+Con el [geófono](/instrumentos/geofono) escuchamos la tubería a través del suelo. El agua que sale a presión por una grieta hace un ruido que el oído no capta, pero el geófono lo amplifica. Recorremos el trazado hasta encontrar el punto donde suena más fuerte.
 
-El [gas trazador](/instrumentos/gas-trazador/) sirve para tuberías de presión, también enterradas o muy largas. Vaciamos el tramo, introducimos un gas inocuo y lo detectamos en superficie con un sensor allí donde escapa. Es muy útil cuando la fuga es pequeña y apenas hace ruido.
+El [gas trazador](/instrumentos/gas-trazador) sirve para tuberías de presión, también enterradas o muy largas. Vaciamos el tramo, introducimos un gas inocuo y lo detectamos en superficie con un sensor allí donde escapa. Es muy útil cuando la fuga es pequeña y apenas hace ruido.
 
-La [termografía](/instrumentos/termografia/) nos enseña la temperatura de paredes y suelos. Si la fuga es de agua caliente, la cámara térmica dibuja el recorrido de la tubería y la mancha de calor donde se pierde el agua.
+La [termografía](/instrumentos/termografia) nos enseña la temperatura de paredes y suelos. Si la fuga es de agua caliente, la cámara térmica dibuja el recorrido de la tubería y la mancha de calor donde se pierde el agua.
 
-Con la [cámara de arquetas](/instrumentos/camara-de-arquetas/) entramos en el saneamiento: bajantes, desagües y arquetas. Vemos por dentro si hay roturas, raíces, juntas abiertas o tramos hundidos, y marcamos el punto desde fuera con un localizador inalámbrico.
+Con la [cámara de arquetas](/instrumentos/camara-de-arquetas) entramos en el saneamiento: bajantes, desagües y arquetas. Vemos por dentro si hay roturas, raíces, juntas abiertas o tramos hundidos, y marcamos el punto desde fuera con un localizador inalámbrico.
 
-El [medidor de humedad](/instrumentos/medidor-de-humedad/) nos dice hasta dónde llega el agua en una pared o un suelo, y si una mancha está activa o es antigua. Nos ayuda a saber de qué lado viene la fuga antes de usar el resto.
+El [medidor de humedad](/instrumentos/medidor-de-humedad) nos dice hasta dónde llega el agua en una pared o un suelo, y si una mancha está activa o es antigua. Nos ayuda a saber de qué lado viene la fuga antes de usar el resto.
 
 ## Qué fugas buscamos
 
@@ -49,6 +49,6 @@ Fugas en tuberías empotradas de agua fría y caliente, en suelos radiantes, en 
 
 ## Después de encontrarla
 
-Cuando el punto está marcado, abrimos, cambiamos el tramo dañado y cerramos. Si quieres, nos encargamos también de la [reparación](/servicios/reparaciones/) completa. Al terminar te explicamos qué ha pasado y qué conviene vigilar.
+Cuando el punto está marcado, abrimos, cambiamos el tramo dañado y cerramos. Si quieres, nos encargamos también de la [reparación](/servicios/reparaciones) completa. Al terminar te explicamos qué ha pasado y qué conviene vigilar.
 
 Si en tu casa el contador gira con todo cerrado o ves una mancha que crece, escríbenos por WhatsApp con tu pueblo y lo que notas. Te decimos cómo lo buscaríamos.

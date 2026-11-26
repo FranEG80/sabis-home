@@ -89,13 +89,13 @@ describe('otros', () => {
     const ld = j(breadcrumbLd(
       [
         { nombre: 'Inicio', href: '/' },
-        { nombre: 'Servicios', href: '/servicios/' },
-        { nombre: 'Fugas', href: '/servicios/fugas/' },
+        { nombre: 'Servicios', href: '/servicios' },
+        { nombre: 'Fugas', href: '/servicios/fugas' },
       ],
       site,
     ))
     expect(ld.itemListElement[2].position).toBe(3)
-    expect(ld.itemListElement[2].item).toBe('https://sabis.pro/servicios/fugas/')
+    expect(ld.itemListElement[2].item).toBe('https://sabis.pro/servicios/fugas')
   })
   it('serviceLd', () => {
     const ld = j(serviceLd({ nombre: 'X', descripcion: 'Y', url: '/x/' }, site, NOMBRE_ZONA))

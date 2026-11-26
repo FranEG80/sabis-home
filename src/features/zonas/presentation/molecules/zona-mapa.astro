@@ -44,6 +44,8 @@ const diana = {
   derecha: 'bottom-0 left-[30%] -translate-x-1/2 translate-y-1/2',
   abajo: 'top-0 left-[35%] -translate-x-1/2 -translate-y-1/2',
 }
+// Tamaño de la etiqueta (`text-[max(19px,3.25cqw)]` + `font-extrabold`): debe seguir siendo ≥19px en negrita
+// (texto grande WCAG) para cumplir el contraste AA sobre el mapa. No bajarlo.
 const texto = {
   oscura: 'text-marino [text-shadow:0_1px_0_rgb(242_240_235/.7),0_0_6px_rgb(242_240_235/.55)]',
   clara: 'text-[#f4f1e8] [text-shadow:0_1px_2px_rgb(8_20_36/.6)]',

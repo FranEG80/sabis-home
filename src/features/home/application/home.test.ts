@@ -10,9 +10,9 @@ const instrumento = (slug: InstrumentoSlug): InstrumentoResumenDTO => ({
   lema: '',
   entradilla: '',
   foto: `${slug}.jpg`,
-  href: `/instrumentos/${slug}/`,
+  href: `/instrumentos/${slug}`,
 })
-const servicio = (slug: ServicioSlug): ServicioResumenDTO => ({ slug, nombre: slug, entradilla: '', destacado: false, href: `/servicios/${slug}/` })
+const servicio = (slug: ServicioSlug): ServicioResumenDTO => ({ slug, nombre: slug, entradilla: '', destacado: false, href: `/servicios/${slug}` })
 
 const todos = (['gas-trazador', 'geofono', 'termografia', 'camara-de-arquetas', 'medidor-de-humedad'] as const).map((s) => instrumento(s))
 

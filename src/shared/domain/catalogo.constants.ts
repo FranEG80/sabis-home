@@ -42,6 +42,6 @@ export const LEMA_INSTRUMENTO = {
   'medidor-de-humedad': 'Medimos hasta dónde llega la humedad.',
 } as const satisfies Record<InstrumentoSlug, string>
 
-export const hrefServicio = (slug: ServicioSlug) => `/servicios/${slug}/`
-export const hrefInstrumento = (slug: InstrumentoSlug) => `/instrumentos/${slug}/`
-export const hrefZona = (slug: string) => `/fontanero-${slug}/`
+export const hrefServicio = (slug: ServicioSlug) => `/servicios/${slug}`
+export const hrefInstrumento = (slug: InstrumentoSlug) => `/instrumentos/${slug}`
+export const hrefZona = (slug: string) => `/fontanero-${slug}`

@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Idioma único: español. `<html lang="es">`.
-- `site: 'https://sabis.pro'`, `output: 'static'`, `trailingSlash: 'always'`.
+- `site: 'https://sabis.pro'`, `output: 'static'`, `trailingSlash: 'never'`, `build: { format: 'file' }`.
 - Única conversión: WhatsApp `https://wa.me/34744475415`. Ningún botón ni texto «Llamar», «Llámanos», teléfono visible o correo como canal de contacto.
 - Prohibido en cualquier contenido o HTML generado (sin distinguir mayúsculas ni tildes): `24 h`, `24h`, `24 horas`, `urgencia`, `urgencias`, `mapfre`, `aseguradora`, `siniestro`, `demo`, `lorem`, `pendiente`, `[`…`]` como marcador.
 - Prohibido inventar testimonios, reseñas, valoraciones, cifras de casos, precios o certificaciones.
@@ -84,7 +84,7 @@ git commit -m "chore: archivar app anterior en old_app e instalar Astro desde ce
 - Produces: `v` (builder Zod), `validate<S>(schema, raw): ValidationResult<Infer<S>>`, tipos `Schema`, `Infer`, `ValidationResult`, `FieldErrors` (forma exacta en `ARCHITECTURE.astro.v2.md` Parte 3 «Wrapper de validación»). Variable de entorno `UNDER_CONSTRUCTION` (boolean, `context: 'server'`, `access: 'public'`, `default: false`). Variables CSS de fuentes `--font-archivo`, `--font-figtree`. Clases de tema Tailwind: `bg-junta`, `bg-celda`, `bg-celda-2`, `text-marino`, `bg-marino-boton`, `text-rojo`, `bg-rojo`, `text-tinta`, `text-azul`, `text-gris`, `text-gris-claro`, `font-archivo`, `font-figtree`.
 - Scripts: `dev`, `build`, `preview`, `check` (`astro check`), `lint` (`eslint .`), `test` (`vitest run`).
 
-- [ ] **Step 1:** `astro.config.mjs`: `site`, `output: 'static'`, `trailingSlash: 'always'`, `vite.plugins: [tailwindcss()]`, `env.schema.UNDER_CONSTRUCTION`, `fonts` con dos familias del proveedor Google (`Archivo` pesos `500 900`, estilos normal, `cssVariable: '--font-archivo'`, incluir eje de anchura si el proveedor lo admite; `Figtree` pesos `400 500 600 800`, `cssVariable: '--font-figtree'`), subset `latin`.
+- [ ] **Step 1:** `astro.config.mjs`: `site`, `output: 'static'`, `trailingSlash: 'never'`, `build: { format: 'file' }`, `vite.plugins: [tailwindcss()]`, `env.schema.UNDER_CONSTRUCTION`, `fonts` con dos familias del proveedor Google (`Archivo` pesos `500 900`, estilos normal, `cssVariable: '--font-archivo'`, incluir eje de anchura si el proveedor lo admite; `Figtree` pesos `400 500 600 800`, `cssVariable: '--font-figtree'`), subset `latin`.
 - [ ] **Step 2:** Dependencias: `pnpm add -D tailwindcss @tailwindcss/vite vitest eslint eslint-plugin-astro typescript-eslint @astrojs/check typescript`.
 - [ ] **Step 3:** `tsconfig.json`: `compilerOptions.baseUrl: "."`, `paths: { "@/*": ["src/*"] }`.
 - [ ] **Step 4:** `src/styles/global.css`: `@import "tailwindcss";` y `@theme` con los tokens de Global Constraints (nombres del bloque Produces), `--font-archivo`/`--font-figtree` mapeados a `font-archivo`/`font-figtree`; base: `body` fondo junta, color tinta, Figtree; `:focus-visible { outline: 2px solid #B8352A; outline-offset: 3px }`; `@media (prefers-reduced-motion: reduce)` desactiva animaciones y transiciones.
@@ -227,7 +227,7 @@ describe('WhatsApp', () => {
 **Interfaces:**
 - Consumes: `business`, `buildWhatsAppUrl`, `mensajeWhatsApp` (Task 3); assets (Task 4).
 - Produces:
-  - `BaseLayout` props: `{ title: string; description: string; canonicalPath: string; migas?: Miga[]; jsonLd?: object[]; localidad?: string; noindex?: boolean }`. Incluye `<Font>` de ambas familias, meta OG básicas, canonical absoluto con barra final, `<a href="#contenido">Saltar al contenido</a>`, cabecera, `<main id="contenido">`, pie, `WhatsAppFijo` (solo < 900 px), `<script type="application/ld+json">` por cada objeto de `jsonLd`.
+  - `BaseLayout` props: `{ title: string; description: string; canonicalPath: string; migas?: Miga[]; jsonLd?: object[]; localidad?: string; noindex?: boolean }`. Incluye `<Font>` de ambas familias, meta OG básicas, canonical absoluto sin barra final (la portada es `/`), `<a href="#contenido">Saltar al contenido</a>`, cabecera, `<main id="contenido">`, pie, `WhatsAppFijo` (solo < 900 px), `<script type="application/ld+json">` por cada objeto de `jsonLd`.
   - `Miga` se importa de `@/shared/application/dto/miga.type` (Task 3).
   - `type NavItem = { label: string; href: string; hijos?: { label: string; href: string }[] }`; `export const NAV: NavItem[]` = Servicios ▾ (los 5 servicios), Zonas ▾ (las 6 localidades + «Todas las zonas»), Cómo localizamos ▾ (5 instrumentos), Comunidades y empresas, Nosotros.
   - `Boton` props: `{ href: string; variante: 'marino' | 'rojo' | 'contorno'; icono?: 'whatsapp' }`.
@@ -268,7 +268,7 @@ describe('WhatsApp', () => {
   - Sede Almuñécar: `areaServed` `['Almuñécar', 'La Herradura']`.
   - NAP: para cada sede, `plumberLd(...).address` coincide campo a campo con `business.sedes[i]`.
   - `JSON.stringify(organizationLd(...)).toLowerCase()` no contiene `mapfre` ni `aseguradora`.
-  - `breadcrumbLd` con 3 migas: `itemListElement[2].position === 3` e `item` absoluto con barra final.
+  - `breadcrumbLd` con 3 migas: `itemListElement[2].position === 3` e `item` absoluto sin barra final (la portada es `/`).
   - `meta.test.ts`: `pageTitle('Fontanero en Salobreña · Localización de fugas') === 'Fontanero en Salobreña · Localización de fugas | Sabis Home'`.
 - [ ] **Step 2:** `pnpm test` → FAIL.
 - [ ] **Step 3:** Implementar.
@@ -391,7 +391,7 @@ El schema vive en `src/features/zonas/application/schemas/zona-schema.ts` (const
 - Create: `src/pages/sitemap.xml.ts`, `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts`, `src/shared/infrastructure/seo/rutas.ts`, `src/shared/infrastructure/seo/rutas.test.ts`, `src/shared/infrastructure/seo/llms.ts`, `src/shared/infrastructure/seo/llms.test.ts`
 
 **Interfaces:**
-- Produces: `rutasPublicas(zonas: ZonaResumenDTO[], servicios: ServicioResumenDTO[], instrumentos: InstrumentoResumenDTO[]): string[]` (paths con barra final, sin 404); `buildLlmsTxt(b: Business, secciones: { titulo: string; enlaces: { nombre: string; url: string; descripcion: string }[] }[]): string`.
+- Produces: `rutasPublicas(zonas: ZonaResumenDTO[], servicios: ServicioResumenDTO[], instrumentos: InstrumentoResumenDTO[]): string[]` (paths sin barra final salvo `/`, sin 404); `buildLlmsTxt(b: Business, secciones: { titulo: string; enlaces: { nombre: string; url: string; descripcion: string }[] }[]): string`.
 
 - [ ] **Step 1: Failing tests**: `rutasPublicas` devuelve 26 rutas (home, nosotros, comunidades, contacto, 3 legales, zonas + 6, servicios + 5, instrumentos + 5) y contiene `/fontanero-la-herradura/`; `buildLlmsTxt` empieza por `# Sabis Home`, incluye una línea `> ` de resumen, las dos bases (Motril y Almuñécar) con sus zonas, sin dirección postal, `https://wa.me/34744475415` y una sección por bloque con enlaces absolutos; no contiene `mapfre`.
 - [ ] **Step 2:** `pnpm test` → FAIL.
@@ -408,7 +408,7 @@ El schema vive en `src/features/zonas/application/schemas/zona-schema.ts` (const
 - Modify: `docs/datos-a-confirmar.md`, `package.json` (script `verify`)
 
 - [ ] **Step 1: Failing test** `contenido-prohibido.test.ts`: recorre `src/content/**/*.md` y `src/pages/**/*.astro`, normaliza (minúsculas, sin tildes) y falla si encuentra alguna palabra de la lista prohibida de Global Constraints o el texto `llamar`/`llamanos`. Probarlo añadiendo temporalmente «atendemos urgencias» a `motril.md` → FAIL; quitarlo → PASS.
-- [ ] **Step 2:** `scripts/check-dist.mjs`: tras `astro build`, para cada `.html` de `dist/`: exactamente un `<h1>`, `<html lang="es">`, `<link rel="canonical">` absoluto con barra final, `<title>` y `meta description` no vacíos y únicos, todas las `<img>` con atributo `alt`, ningún término prohibido, y todos los enlaces internos apuntan a ficheros existentes. Exit 1 si falla.
+- [ ] **Step 2:** `scripts/check-dist.mjs`: tras `astro build`, para cada `.html` de `dist/`: exactamente un `<h1>`, `<html lang="es">`, `<link rel="canonical">` absoluto sin barra final (la portada es `/`), `<title>` y `meta description` no vacíos y únicos, todas las `<img>` con atributo `alt`, ningún término prohibido, y todos los enlaces internos apuntan a ficheros existentes. Exit 1 si falla.
 - [ ] **Step 3:** Script `verify` = `astro check && eslint . && vitest run && astro build && node scripts/check-dist.mjs && pnpm test:uc`. `pnpm verify` → todo PASS.
 - [ ] **Step 4:** Revisión de accesibilidad con el skill `design:accessibility-review` sobre home, una zona, un servicio y contacto a 375 px y 1440 px (contraste, teclado, foco, objetivos táctiles). Corregir lo que salga.
 - [ ] **Step 5:** `AGENTS.md` desde la plantilla del apéndice B de `ARCHITECTURE.astro.v2.md` (ruta en el spec) con las decisiones de spec §8, comandos (`pnpm verify`) y sección «Desviaciones» (topología D reducida; fuentes por API de Astro o `woff2`; modo construcción por integración de build). Copiar `ARCHITECTURE.astro.v2.md` a `docs/architecture.md`.

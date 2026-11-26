@@ -41,7 +41,7 @@ Subir a la Alpujarra es otro mundo para un fontanero. Aquí no hablamos de pisos
 
 ## Tramos largos: no se puede cavar a ciegas
 
-Cuando un depósito se vacía antes de tiempo o la casa se queda sin presión, la fuga puede estar en cualquier punto del recorrido. Abrir zanja a lo largo de todo el tramo es caro, lento y destroza el terreno. Por eso la localizamos antes. Vaciamos la tubería, la llenamos de [gas trazador](/instrumentos/gas-trazador/) y recorremos el trazado con el detector: el gas sale por la rotura y sube a la superficie, y ahí marcamos. Cuando la tubería tiene agua y presión, también la escuchamos con el [geófono](/instrumentos/geofono/).
+Cuando un depósito se vacía antes de tiempo o la casa se queda sin presión, la fuga puede estar en cualquier punto del recorrido. Abrir zanja a lo largo de todo el tramo es caro, lento y destroza el terreno. Por eso la localizamos antes. Vaciamos la tubería, la llenamos de [gas trazador](/instrumentos/gas-trazador) y recorremos el trazado con el detector: el gas sale por la rotura y sube a la superficie, y ahí marcamos. Cuando la tubería tiene agua y presión, también la escuchamos con el [geófono](/instrumentos/geofono).
 
 Así, en vez de una zanja de cien metros, se abre un hoyo.
 
@@ -55,6 +55,6 @@ En los pueblos altos el invierno es duro. Una tubería poco enterrada o que va p
 
 ## Casas rurales y casas de pueblo
 
-En las casas de pueblo de muros gruesos, la humedad es habitual y no siempre es una fuga. Con el [medidor de humedad](/instrumentos/medidor-de-humedad/) vemos cómo se reparte y te decimos si hay que buscar una tubería o si el origen es otro. Cuando hay fuga, la [reparamos](/servicios/reparaciones/); y si la instalación ya no da más, te ayudamos con una [instalación nueva de fontanería](/servicios/instalaciones-de-fontaneria/) pensada para la casa y su abastecimiento.
+En las casas de pueblo de muros gruesos, la humedad es habitual y no siempre es una fuga. Con el [medidor de humedad](/instrumentos/medidor-de-humedad) vemos cómo se reparte y te decimos si hay que buscar una tubería o si el origen es otro. Cuando hay fuga, la [reparamos](/servicios/reparaciones); y si la instalación ya no da más, te ayudamos con una [instalación nueva de fontanería](/servicios/instalaciones-de-fontaneria) pensada para la casa y su abastecimiento.
 
 Trabajamos en la Alpujarra desde nuestra base en Motril. Escríbenos por WhatsApp con el pueblo o la ubicación del cortijo y cuéntanos qué notas.

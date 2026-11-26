@@ -5,11 +5,11 @@ describe('filesToRemove', () => {
   const built = [
     'index.html', '404.html', 'robots.txt', 'favicon.svg', 'brand/logo.png',
     '_astro/index.abc.css', '_astro/fonts/archivo.woff2',
-    'fontanero-motril/index.html', 'servicios/index.html', 'sitemap.xml', 'llms.txt',
+    'fontanero-motril.html', 'servicios/localizacion-de-fugas.html', 'servicios.html', 'sitemap.xml', 'llms.txt',
   ]
   it('conserva solo portada, 404, robots y recursos estáticos', () => {
     expect(filesToRemove(built)).toEqual([
-      'fontanero-motril/index.html', 'servicios/index.html', 'sitemap.xml', 'llms.txt',
+      'fontanero-motril.html', 'servicios/localizacion-de-fugas.html', 'servicios.html', 'sitemap.xml', 'llms.txt',
     ])
   })
 })

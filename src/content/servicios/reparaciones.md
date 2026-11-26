@@ -25,7 +25,7 @@ La mayoría de los avisos que recibimos acaban en una reparación: una tubería 
 
 ## Primero, saber dónde está la avería
 
-Cuando la avería se ve, como un grifo que gotea o un latiguillo roto bajo el fregadero, vamos directos a ella. Cuando no se ve, la buscamos antes de abrir. Si la tubería va empotrada, usamos el [geófono](/instrumentos/geofono/) para oír el punto exacto donde se escapa el agua y el [medidor de humedad](/instrumentos/medidor-de-humedad/) para saber hasta dónde ha llegado. Si el problema está en el saneamiento, la [cámara de arquetas](/instrumentos/camara-de-arquetas/) nos enseña el desagüe por dentro. Así la reparación empieza en el sitio correcto y no se rompe más de lo necesario. Si quieres saber más sobre cómo buscamos, lo contamos en [localización de fugas](/servicios/localizacion-de-fugas/).
+Cuando la avería se ve, como un grifo que gotea o un latiguillo roto bajo el fregadero, vamos directos a ella. Cuando no se ve, la buscamos antes de abrir. Si la tubería va empotrada, usamos el [geófono](/instrumentos/geofono) para oír el punto exacto donde se escapa el agua y el [medidor de humedad](/instrumentos/medidor-de-humedad) para saber hasta dónde ha llegado. Si el problema está en el saneamiento, la [cámara de arquetas](/instrumentos/camara-de-arquetas) nos enseña el desagüe por dentro. Así la reparación empieza en el sitio correcto y no se rompe más de lo necesario. Si quieres saber más sobre cómo buscamos, lo contamos en [localización de fugas](/servicios/localizacion-de-fugas).
 
 ## Qué reparamos
 
@@ -39,6 +39,6 @@ Te explicamos lo que hemos visto antes de empezar. Protegemos el suelo y los mue
 
 ## Si la instalación ya está muy castigada
 
-Cuando una casa acumula averías en la misma red, reparar punto a punto deja de tener sentido. En esos casos te proponemos una [instalación nueva de fontanería](/servicios/instalaciones-de-fontaneria/), por tramos si lo prefieres, para que no tengas la casa patas arriba. Y si quieres adelantarte a la próxima avería, también hacemos [mantenimiento](/servicios/mantenimiento/) periódico.
+Cuando una casa acumula averías en la misma red, reparar punto a punto deja de tener sentido. En esos casos te proponemos una [instalación nueva de fontanería](/servicios/instalaciones-de-fontaneria), por tramos si lo prefieres, para que no tengas la casa patas arriba. Y si quieres adelantarte a la próxima avería, también hacemos [mantenimiento](/servicios/mantenimiento) periódico.
 
 Llevamos más de 20 años reparando instalaciones en la Costa Tropical y la Alpujarra. Escríbenos por WhatsApp con tu pueblo, una foto si puedes y lo que notas, y lo miramos.

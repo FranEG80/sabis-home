@@ -11,7 +11,8 @@ const underConstruction =
 export default defineConfig({
   site: 'https://sabis.pro',
   output: 'static',
-  trailingSlash: 'always',
+  trailingSlash: 'never',
+  build: { format: 'file' },
   integrations: [underConstructionIntegration(underConstruction)],
   vite: {
     plugins: [tailwindcss()],

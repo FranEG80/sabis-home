@@ -8,21 +8,21 @@ import { pageTitle } from '@/shared/infrastructure/seo/meta'
 const site = Astro.site?.origin ?? 'https://sabis.pro'
 const migas = [
   { nombre: 'Inicio', href: '/' },
-  { nombre: 'Política de cookies', href: '/politica-de-cookies/' },
+  { nombre: 'Política de cookies', href: '/politica-de-cookies' },
 ]
 ---
 
 <BaseLayout
   title={pageTitle('Política de cookies')}
   description={`El sitio web de ${business.nombreComercial} no utiliza cookies propias ni de terceros: sin analítica, sin publicidad y sin contenidos incrustados.`}
-  canonicalPath="/politica-de-cookies/"
+  canonicalPath="/politica-de-cookies"
   migas={migas}
   jsonLd={[breadcrumbLd(migas, site)]}
 >
   <TextoLegal
     titulo="Política de cookies"
     entradilla="Este sitio web no utiliza cookies. Aquí te explicamos qué significa y qué pasa cuando sales de él."
-    href="/politica-de-cookies/"
+    href="/politica-de-cookies"
   >
     <p>
       {business.nombreComercial} no utiliza cookies propias ni de terceros en este sitio web. Por eso no te mostramos ningún aviso ni te
@@ -62,7 +62,7 @@ const migas = [
     </p>
     <p>
       Para cualquier duda sobre esta política puedes escribirnos a {business.email}. Tienes más información sobre el uso de tus datos en
-      la <a href="/politica-de-privacidad/">política de privacidad</a>.
+      la <a href="/politica-de-privacidad">política de privacidad</a>.
     </p>
   </TextoLegal>
 </BaseLayout>

@@ -78,7 +78,7 @@ describe('contenido de las zonas', () => {
   it('La Herradura se dirige a comunidades y enlaza a /comunidades-y-empresas/', () => {
     const zona = porSlug('la-herradura')
     expect(zona.data.publico).toBe('comunidades')
-    expect(zona.cuerpo).toContain('](/comunidades-y-empresas/)')
+    expect(zona.cuerpo).toContain('](/comunidades-y-empresas)')
   })
 
   it('Motril y Almuñécar hablan de su base', () => {

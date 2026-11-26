@@ -52,7 +52,7 @@ describe('buscarProhibidos', () => {
   it('detecta marcadores sin redactar', () => {
     expect(buscarProhibidos('Hola [NOMBRE]')).toContain('marcador […]')
     expect(buscarProhibidos('Texto […] más')).toContain('marcador […]')
-    expect(buscarProhibidos('[Motril](/fontanero-motril/)')).toEqual([])
+    expect(buscarProhibidos('[Motril](/fontanero-motril)')).toEqual([])
   })
 })
 

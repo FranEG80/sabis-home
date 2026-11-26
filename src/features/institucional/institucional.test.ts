@@ -14,7 +14,7 @@ const zona = (slug: SedeDTO['zonas'][number]['slug'], nombre: string) => ({
   locativo: nombre,
   comarca: 'Costa Tropical' as const,
   principal: true,
-  href: `/fontanero-${slug}/`,
+  href: `/fontanero-${slug}`,
 })
 const SEDES: SedeDTO[] = [
   { id: 'motril', localidad: 'Motril', mapsUrl: business.sedes[0].mapsUrl, zonas: [zona('motril', 'Motril'), zona('salobrena', 'Salobreña')] },
@@ -32,13 +32,13 @@ const render = async (componente: Parameters<AstroContainer['renderToString']>[0
 }
 
 const ENLACES = {
-  laHerradura: '/fontanero-la-herradura/',
-  camaraDeArquetas: '/instrumentos/camara-de-arquetas/',
-  geofono: '/instrumentos/geofono/',
-  gasTrazador: '/instrumentos/gas-trazador/',
-  mantenimiento: '/servicios/mantenimiento/',
-  reparaciones: '/servicios/reparaciones/',
-  zonas: '/zonas/',
+  laHerradura: '/fontanero-la-herradura',
+  camaraDeArquetas: '/instrumentos/camara-de-arquetas',
+  geofono: '/instrumentos/geofono',
+  gasTrazador: '/instrumentos/gas-trazador',
+  mantenimiento: '/servicios/mantenimiento',
+  reparaciones: '/servicios/reparaciones',
+  zonas: '/zonas',
 }
 const FAQ = [{ pregunta: '¿Una?', respuesta: 'Sí.' }]
 
@@ -60,8 +60,8 @@ describe('páginas institucionales', () => {
       sedes: SEDES,
       anios: 20,
       razonSocial: business.razonSocial,
-      hrefInstrumentos: '/instrumentos/',
-      hrefZonas: '/zonas/',
+      hrefInstrumentos: '/instrumentos',
+      hrefZonas: '/zonas',
     })
     expect(html).toContain('Somos de aquí y')
     expect(html).toContain('+20 años')
@@ -75,8 +75,8 @@ describe('páginas institucionales', () => {
 
   it('comunidades: enlaza a La Herradura y a la cámara de arquetas', async () => {
     const html = await render(ComunidadesTemplate, { faq: FAQ, anios: 20, enlaces: ENLACES })
-    expect(html).toContain('href="/fontanero-la-herradura/"')
-    expect(html).toContain('href="/instrumentos/camara-de-arquetas/"')
+    expect(html).toContain('href="/fontanero-la-herradura"')
+    expect(html).toContain('href="/instrumentos/camara-de-arquetas"')
     expect(html).toContain('Arquetas sin localizar')
     expect(html).toContain('+20 años')
     expect(html).not.toMatch(/tel:|mailto:/)
@@ -86,7 +86,7 @@ describe('páginas institucionales', () => {
   it('404: enlaza a inicio, servicios, zonas y WhatsApp', async () => {
     const html = await render(NoEncontradaTemplate)
     expect(html).toContain('Esta página')
-    for (const href of ['href="/"', 'href="/servicios/"', 'href="/zonas/"', 'https://wa.me/34744475415']) expect(html).toContain(href)
+    for (const href of ['href="/"', 'href="/servicios"', 'href="/zonas"', 'https://wa.me/34744475415']) expect(html).toContain(href)
   })
 
   it('404: la página no se indexa', async () => {

@@ -43,7 +43,7 @@ En Motril trabajamos desde nuestra base en Motril y vamos a casa del cliente; aq
 
 ## Pisos: la fuga que ve el vecino de abajo
 
-En un bloque de pisos, lo normal es que la fuga no la veas tú, sino el vecino de abajo. Aparece una mancha en su techo, justo debajo de tu baño o tu cocina, y empieza la duda: ¿es mi tubería, la bajante del edificio o el piso de arriba? Antes de levantar azulejos, comprobamos con el [medidor de humedad](/instrumentos/medidor-de-humedad/) hasta dónde llega la mancha y escuchamos las tuberías con el [geófono](/instrumentos/geofono/). Si el agua que se escapa es caliente, la [cámara termográfica](/instrumentos/termografia/) nos enseña el recorrido de la tubería por la pared o el suelo.
+En un bloque de pisos, lo normal es que la fuga no la veas tú, sino el vecino de abajo. Aparece una mancha en su techo, justo debajo de tu baño o tu cocina, y empieza la duda: ¿es mi tubería, la bajante del edificio o el piso de arriba? Antes de levantar azulejos, comprobamos con el [medidor de humedad](/instrumentos/medidor-de-humedad) hasta dónde llega la mancha y escuchamos las tuberías con el [geófono](/instrumentos/geofono). Si el agua que se escapa es caliente, la [cámara termográfica](/instrumentos/termografia) nos enseña el recorrido de la tubería por la pared o el suelo.
 
 ## Casas: tuberías empotradas y contadores que no paran
 
@@ -51,10 +51,10 @@ En las casas de Motril, sobre todo en las de hace unas décadas, las tuberías v
 
 ## Locales: el saneamiento manda
 
-En los locales del centro, de Playa Granada o del Varadero, muchos problemas vienen del saneamiento: malos olores, atascos que vuelven o humedad en una pared que da a la arqueta. Con la [cámara de arquetas](/instrumentos/camara-de-arquetas/) recorremos la tubería por dentro y vemos si hay una rotura, raíces o un tramo hundido. Así decidimos qué reparar sin abrir la acera ni cerrar el local días enteros.
+En los locales del centro, de Playa Granada o del Varadero, muchos problemas vienen del saneamiento: malos olores, atascos que vuelven o humedad en una pared que da a la arqueta. Con la [cámara de arquetas](/instrumentos/camara-de-arquetas) recorremos la tubería por dentro y vemos si hay una rotura, raíces o un tramo hundido. Así decidimos qué reparar sin abrir la acera ni cerrar el local días enteros.
 
 ## Lo que hacemos después
 
-Encontrar la fuga es la mitad. Luego la [reparamos](/servicios/reparaciones/), dejamos el hueco lo más pequeño posible y te explicamos qué ha pasado y qué conviene vigilar. Si la instalación está muy castigada, te contamos las opciones para renovarla con una [instalación nueva de fontanería](/servicios/instalaciones-de-fontaneria/), por tramos y sin prisas. Y si tienes una casa o un local que quieres tener controlado, también hacemos [mantenimiento](/servicios/mantenimiento/).
+Encontrar la fuga es la mitad. Luego la [reparamos](/servicios/reparaciones), dejamos el hueco lo más pequeño posible y te explicamos qué ha pasado y qué conviene vigilar. Si la instalación está muy castigada, te contamos las opciones para renovarla con una [instalación nueva de fontanería](/servicios/instalaciones-de-fontaneria), por tramos y sin prisas. Y si tienes una casa o un local que quieres tener controlado, también hacemos [mantenimiento](/servicios/mantenimiento).
 
 Llevamos más de 20 años de experiencia en fontanería y localización de fugas. Si estás en Motril y notas algo raro, escríbenos por WhatsApp, cuéntanos tu barrio y qué notas, y lo miramos.

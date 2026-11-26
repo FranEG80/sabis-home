@@ -33,12 +33,12 @@ Al terminar soltamos el gas y ventilamos, volvemos a llenar la tubería y compro
 
 ## En qué averías lo usamos
 
-En tuberías de presión: agua fría y caliente, acometidas enterradas, suelo radiante y circuitos de calefacción. Es especialmente útil cuando la fuga es pequeña y apenas hace ruido, porque entonces el [geófono](/instrumentos/geofono/) no tiene nada que escuchar. También en tuberías enterradas bajo jardines, patios o tierra suelta, donde el sonido se amortigua, y en tramos largos de comunidades, urbanizaciones y cortijos.
+En tuberías de presión: agua fría y caliente, acometidas enterradas, suelo radiante y circuitos de calefacción. Es especialmente útil cuando la fuga es pequeña y apenas hace ruido, porque entonces el [geófono](/instrumentos/geofono) no tiene nada que escuchar. También en tuberías enterradas bajo jardines, patios o tierra suelta, donde el sonido se amortigua, y en tramos largos de comunidades, urbanizaciones y cortijos.
 
-No sirve para desagües, que no trabajan a presión. Para el saneamiento usamos la [cámara de arquetas](/instrumentos/camara-de-arquetas/).
+No sirve para desagües, que no trabajan a presión. Para el saneamiento usamos la [cámara de arquetas](/instrumentos/camara-de-arquetas).
 
 ## Qué evita romper
 
 Una fuga pequeña en una tubería enterrada puede tardar meses en dar la cara, y cuando lo hace la mancha o el charco aparecen lejos del punto real. Sin una forma de seguir el agua, la única opción es abrir por tramos. Con el gas trazador encontramos el punto desde la superficie y abrimos solo ahí, aunque la tubería pase bajo una solera de hormigón o un suelo de baldosa hidráulica que no quieres perder.
 
-Es una de las herramientas que usamos en el servicio de [localización de fugas](/servicios/localizacion-de-fugas/), muchas veces para confirmar lo que ya apuntaba otro instrumento.
+Es una de las herramientas que usamos en el servicio de [localización de fugas](/servicios/localizacion-de-fugas), muchas veces para confirmar lo que ya apuntaba otro instrumento.

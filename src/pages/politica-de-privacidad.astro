@@ -8,21 +8,21 @@ import { pageTitle } from '@/shared/infrastructure/seo/meta'
 const site = Astro.site?.origin ?? 'https://sabis.pro'
 const migas = [
   { nombre: 'Inicio', href: '/' },
-  { nombre: 'Política de privacidad', href: '/politica-de-privacidad/' },
+  { nombre: 'Política de privacidad', href: '/politica-de-privacidad' },
 ]
 ---
 
 <BaseLayout
   title={pageTitle('Política de privacidad')}
   description={`Cómo trata ${business.razonSocial} los datos que nos envías por WhatsApp: finalidades, bases jurídicas, conservación, destinatarios y tus derechos.`}
-  canonicalPath="/politica-de-privacidad/"
+  canonicalPath="/politica-de-privacidad"
   migas={migas}
   jsonLd={[breadcrumbLd(migas, site)]}
 >
   <TextoLegal
     titulo="Política de privacidad"
     entradilla="Qué datos tratamos cuando nos escribes por WhatsApp, para qué los usamos y cómo puedes ejercer tus derechos."
-    href="/politica-de-privacidad/"
+    href="/politica-de-privacidad"
   >
     <p>
       Esta política explica cómo tratamos tus datos personales conforme al Reglamento (UE) 2016/679, General de Protección de Datos

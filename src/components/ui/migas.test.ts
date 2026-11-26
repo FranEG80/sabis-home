@@ -10,8 +10,8 @@ describe('Migas', () => {
       props: {
         migas: [
           { nombre: 'Inicio', href: '/' },
-          { nombre: 'Zonas', href: '/zonas/' },
-          { nombre: 'Fontanero en Salobreña', href: '/fontanero-salobrena/' },
+          { nombre: 'Zonas', href: '/zonas' },
+          { nombre: 'Fontanero en Salobreña', href: '/fontanero-salobrena' },
         ],
       },
     })
