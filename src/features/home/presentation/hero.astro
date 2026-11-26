@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets'
+import Boton from '@/components/ui/boton.astro'
+import Celda from '@/components/ui/celda.astro'
+import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
+import baldosaLevantada from '@/assets/fotos/baldosa-levantada-tuberia.jpg'
+
+type Props = { zonas: string[] }
+const { zonas } = Astro.props
+
+const listaZonas = new Intl.ListFormat('es', { type: 'conjunction' }).format(zonas)
+---
+
+<section aria-labelledby="hero-titulo" class="grid gap-2 ancho:min-h-[642px] ancho:grid-cols-[.87fr_1fr]">
+  <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:gap-8 ancho:py-16 ancho:pr-7 ancho:pl-13">
+    <h1
+      id="hero-titulo"
+      class="text-marino text-[clamp(2.75rem,6.1vw,5.4rem)] leading-[.93] font-extrabold tracking-[-0.035em] whitespace-nowrap"
+    >
+      <span class="block">Levantamos</span>
+      <span class="block">lo mínimo.</span>
+      <span class="text-rojo block text-[.9em]">No todo el suelo.</span>
+    </h1>
+    <p class="max-w-[36ch] text-[20px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">
+      Tu fontanero en la Costa Tropical. Damos servicio en {listaZonas}. ¿Estás en otra zona? Escríbenos por WhatsApp.
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <WhatsAppBoton />
+      <Boton href="#como" variante="contorno">Cómo trabajamos →</Boton>
+    </div>
+  </Celda>
+  <Celda secundaria class="min-h-[320px] ancho:min-h-[420px]">
+    <Image
+      src={baldosaLevantada}
+      alt="Suelo de baldosas hidráulicas con una baldosa levantada que deja ver una tubería de cobre sobre arena"
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 1440px) 760px, (min-width: 900px) 53vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 size-full object-cover"
+    />
+    {/* Diana sobre la baldosa levantada: el punto exacto donde abrimos. */}
+    <svg
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+      class="absolute top-[54.5%] left-[41%] size-[110px] -translate-1/2 overflow-visible ancho:size-[150px]"
+    >
+      <circle
+        cx="50"
+        cy="50"
+        r="24"
+        fill="none"
+        stroke="#a8322a"
+        stroke-width="2"
+        class="origin-center animate-diana motion-reduce:opacity-0"></circle>
+      <circle cx="50" cy="50" r="24" fill="none" stroke="#a8322a" stroke-width="3.5"></circle>
+      <path d="M50 4v28M50 68v28M4 50h28M68 50h28" stroke="#a8322a" stroke-width="3.5" stroke-linecap="round"></path>
+      <circle cx="50" cy="50" r="2.4" fill="#a8322a"></circle>
+    </svg>
+  </Celda>
+</section>

@@ -1,0 +1,41 @@
+---
+import { getImage } from 'astro:assets'
+import { ARCHIVO } from '@/features/home/presentation/estilos'
+import lisoAzul from '@/assets/baldosas/liso-azul.jpg'
+
+const PASOS = ['Nos escribes por WhatsApp', 'Vamos y localizamos la fuga', 'La reparamos', 'Te explicamos lo que hemos hecho']
+
+const fondo = (await getImage({ src: lisoAzul, width: 600 })).src
+const celda = 'bg-[#4e626d] bg-cover bg-center'
+---
+
+<section
+  id="como"
+  aria-labelledby="proceso-titulo"
+  class="grid scroll-mt-4 gap-2 ancho:min-h-[290px] ancho:grid-cols-[minmax(0,1.42fr)_minmax(0,4.26fr)]"
+>
+  <div class:list={[celda, 'grid content-center gap-4 px-6 py-10 ancho:px-9']} style={`background-image:url(${fondo})`}>
+    <span class="text-[15px] font-semibold tracking-[.2em] text-[#e4e9ec] uppercase">Proceso</span>
+    <h2
+      id="proceso-titulo"
+      class="font-archivo text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] text-[#f3eee3] [font-stretch:68%] ancho:text-[clamp(52px,4.4vw,64px)]"
+    >
+      Cómo trabajamos
+    </h2>
+  </div>
+  <ol class="grid grid-cols-2 gap-2 ancho:grid-cols-[1fr_1.08fr_1.06fr_1.1fr]">
+    {
+      PASOS.map((paso, i) => (
+        <li class:list={[celda, 'grid min-w-0 content-start gap-4 px-5 py-8 ancho:px-7.5 ancho:py-11']} style={`background-image:url(${fondo})`}>
+          <span
+            aria-hidden="true"
+            class="font-archivo text-[84px] leading-[.8] font-extrabold tracking-[-0.012em] text-[#f3eee3] [font-stretch:68%] ancho:text-[clamp(96px,8.6vw,124px)]"
+          >
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <span class:list={[ARCHIVO, 'text-[20px] leading-tight font-medium text-[#e4e9ec] ancho:text-[23px]']}>{paso}</span>
+        </li>
+      ))
+    }
+  </ol>
+</section>

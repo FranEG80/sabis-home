@@ -1,0 +1,33 @@
+---
+import type { ZonaResumenDTO } from '@/features/zonas/application/dto/zona-dto.type'
+import Celda from '@/components/ui/celda.astro'
+import ZonaMapa from '@/features/zonas/presentation/molecules/zona-mapa.astro'
+import { ARCHIVO, ETIQUETA } from '@/features/home/presentation/estilos'
+
+type Props = { zonas: ZonaResumenDTO[]; class?: string }
+const { zonas, class: clase } = Astro.props
+---
+
+<Celda class:list={['grid content-start gap-6 px-5 pt-9 pb-8 ancho:px-10 ancho:pt-9 ancho:pb-10', clase]}>
+  <div class="grid gap-3 ancho:pl-2">
+    <span class={ETIQUETA}>Zonas</span>
+    <h3 class="font-archivo text-marino text-[40px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[clamp(48px,4.3vw,62px)] text-balance">
+      Motril, toda la Costa Tropical <span class="text-rojo">y la Alpujarra.</span>
+    </h3>
+  </div>
+  <ZonaMapa zonas={zonas} />
+  <ul class="grid grid-cols-1 gap-x-6 min-[420px]:grid-cols-2 ancho:grid-cols-3 ancho:pl-2">
+    {
+      zonas.map((z) => (
+        <li>
+          <a
+            href={z.href}
+            class:list={[ARCHIVO, 'text-marino hover:text-rojo inline-flex min-h-11 items-center text-[20px] font-semibold no-underline transition-colors']}
+          >
+            {z.nombre}&nbsp;→
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Celda>

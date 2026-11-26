@@ -1,0 +1,41 @@
+---
+import type { ServiciosHomeDTO } from '@/features/home/application/dto/home-dto.type'
+import Celda from '@/components/ui/celda.astro'
+import { ARCHIVO, ETIQUETA } from '@/features/home/presentation/estilos'
+
+type Props = { servicios: ServiciosHomeDTO; class?: string }
+const { servicios, class: clase } = Astro.props
+const { principales, otros } = servicios
+---
+
+<Celda class:list={['grid content-center gap-3 px-6 py-8 ancho:px-7.5', clase]}>
+  <h3 class={ETIQUETA}>Servicios</h3>
+  <ul>
+    {
+      principales.map((s) => (
+        <li>
+          <a
+            href={s.href}
+            class:list={[
+              ARCHIVO,
+              'text-marino hover:text-rojo inline-flex min-h-11 items-center text-[23px] leading-tight font-semibold no-underline transition-colors ancho:min-h-10 ancho:text-[clamp(21px,1.75vw,25px)]',
+            ]}
+          >
+            {s.nombre}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    otros && (
+      <p class="text-gris text-[17px] leading-[1.4]">
+        Y también{' '}
+        <a href={otros.href} class="text-marino hover:text-rojo underline decoration-1 underline-offset-[.25em]">
+          albañilería, electricidad, pintura, climatización e impermeabilizaciones
+        </a>
+        .
+      </p>
+    )
+  }
+</Celda>

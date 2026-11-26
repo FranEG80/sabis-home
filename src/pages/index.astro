@@ -1,26 +1,51 @@
 ---
-import '@/styles/global.css'
-import { Font } from 'astro:assets'
 import { UNDER_CONSTRUCTION } from 'astro:env/server'
 import UnderConstructionPage from '@/features/under-construction/presentation/under-construction-page.astro'
+import BaseLayout from '@/layouts/base-layout.astro'
+import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
+import Comunidades from '@/features/home/presentation/comunidades.astro'
+import Hero from '@/features/home/presentation/hero.astro'
+import Proceso from '@/features/home/presentation/proceso.astro'
+import QuienesSomos from '@/features/home/presentation/quienes-somos.astro'
+import Sintomas from '@/features/home/presentation/sintomas.astro'
+import Tecnicas from '@/features/home/presentation/tecnicas.astro'
+import { repartirServicios, repartirTecnicas } from '@/features/home/application/home'
+import { getInstrumentosModule } from '@/features/instrumentos/infrastructure/di/instrumentos-container'
+import { getServiciosModule } from '@/features/servicios/infrastructure/di/servicios-container'
+import { getZonasModule } from '@/features/zonas/infrastructure/di/zonas-container'
+import { NOMBRE_ZONA } from '@/shared/domain/catalogo.constants'
+import { business } from '@/shared/infrastructure/config/business'
+import { organizationLd, plumberLd } from '@/shared/infrastructure/seo/json-ld'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+
+const [zonas, servicios, instrumentos] = UNDER_CONSTRUCTION
+  ? [[], [], []]
+  : await Promise.all([
+      getZonasModule().queries.listar(),
+      getServiciosModule().queries.listar(),
+      getInstrumentosModule().queries.listar(),
+    ])
+const site = Astro.site?.origin ?? 'https://sabis.pro'
+const jsonLd = [organizationLd(business, site), ...business.sedes.map((s) => plumberLd(business, s, site, NOMBRE_ZONA))]
 ---
 
 {
   UNDER_CONSTRUCTION ? (
     <UnderConstructionPage />
   ) : (
-    <html lang="es">
-      <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
-        <meta name="generator" content={Astro.generator} />
-        <title>Sabis Home</title>
-        <Font cssVariable="--font-archivo" />
-        <Font cssVariable="--font-figtree" />
-      </head>
-      <body>
-        <h1>Sabis Home</h1>
-      </body>
-    </html>
+    <BaseLayout
+      title={pageTitle('Fontanero en Motril y la Costa Tropical · Localización de fugas')}
+      description="Fontanero en Motril, Salobreña, Almuñécar, La Herradura, Castell de Ferro y la Alpujarra. Localizamos la fuga con geófono, gas trazador, termografía y cámara antes de abrir."
+      canonicalPath="/"
+      jsonLd={jsonLd}
+    >
+      <Hero zonas={zonas.map((z) => z.locativo)} />
+      <Sintomas />
+      <Comunidades href="/comunidades-y-empresas/" />
+      <Proceso />
+      <Tecnicas tecnicas={repartirTecnicas(instrumentos)} />
+      <QuienesSomos servicios={repartirServicios(servicios)} zonas={zonas} anios={business.experienciaAnios} />
+      <CierreWhatsApp />
+    </BaseLayout>
   )
 }

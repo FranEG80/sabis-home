@@ -1,0 +1,35 @@
+---
+import { getImage } from 'astro:assets'
+import Baldosa from '@/components/ui/baldosa.astro'
+import florAzul from '@/assets/baldosas/flor-azul.jpg'
+import lisoAzul from '@/assets/baldosas/liso-azul.jpg'
+
+type Props = { href: string }
+const { href } = Astro.props
+
+const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
+---
+
+<section aria-labelledby="comunidades-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,470px)_minmax(0,1fr)]">
+  <Baldosa baldosa={florAzul} ancho={470} sizes="(min-width: 900px) 470px, 0px" class="hidden aspect-square w-full ancho:block" />
+  <div
+    class="grid content-center gap-5.5 bg-[#4e626d] bg-cover bg-center px-6 py-12 ancho:py-11 ancho:pr-[clamp(32px,8vw,116px)] ancho:pl-16"
+    style={`background-image:url(${fondo})`}
+  >
+    <h2
+      id="comunidades-titulo"
+      class="font-archivo text-[44px] leading-[.95] font-extrabold tracking-[-0.012em] text-[#f3eee3] [font-stretch:68%] ancho:text-[clamp(60px,5.7vw,82px)]"
+    >
+      ¿Llevas una comunidad o un negocio?
+    </h2>
+    <p class="max-w-[50ch] text-[20px] leading-[1.45] text-[#e4e9ec] ancho:text-[25px]">
+      Redes comunitarias, arquetas y saneamiento. Mantenimiento y reparaciones para comunidades y empresas en La Herradura y toda la costa.
+    </p>
+    <a
+      href={href}
+      class="font-archivo inline-flex min-h-11 items-center self-start text-[21px] font-bold text-[#f3eee3] underline decoration-1 underline-offset-[.25em] [font-stretch:84%] hover:text-white ancho:text-[22px]"
+    >
+      Ver servicio para comunidades →
+    </a>
+  </div>
+</section>

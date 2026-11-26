@@ -1,0 +1,110 @@
+---
+import Baldosa from '@/components/ui/baldosa.astro'
+import Celda from '@/components/ui/celda.astro'
+import { ARCHIVO, CABECERA, ETIQUETA, FRASE, H2 } from '@/features/home/presentation/estilos'
+import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
+import estrellaVerde from '@/assets/baldosas/estrella-verde.jpg'
+import florRojaAzul from '@/assets/baldosas/flor-roja-azul.jpg'
+
+// Retícula del lienzo: 6 columnas × 3 filas en escritorio; en móvil, 2 columnas
+// en el orden del DOM (síntomas en orden de lectura, baldosas intercaladas).
+type Sintoma = { texto: string; viewBox: string; icono: string; clase: string; texto_clase: string }
+const SINTOMAS: Sintoma[] = [
+  {
+    texto: 'Una mancha de humedad que no se va',
+    viewBox: '4.5 2.5 15 17.5',
+    icono: '<path d="M12 3.5c3 3.6 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.4 5.5-10Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+    clase: 'col-span-2 ancho:col-start-2 ancho:row-start-1',
+    texto_clase: 'text-[30px] ancho:text-[clamp(28px,2.5vw,36px)]',
+  },
+  {
+    texto: 'Oyes correr agua y no sabes de dónde viene',
+    viewBox: '3 3.5 18 17',
+    icono: '<path d="M4 9v6h3l5 4V5L7 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+    clase: 'ancho:col-span-2 ancho:col-start-5 ancho:row-start-1',
+    texto_clase: 'text-[22px] ancho:text-[clamp(28px,2.5vw,36px)]',
+  },
+  {
+    texto: 'Una factura de agua más alta de lo normal',
+    viewBox: '3 2 18 19',
+    icono: '<path d="M4 20h16"/><path d="M6 17v-4h2v4ZM10 17V9h2v8ZM14 17V6h2v11ZM18 17V3h2v14Z" fill="currentColor"/>',
+    clase: 'ancho:col-start-2 ancho:row-start-2',
+    texto_clase: 'text-[22px] ancho:text-[clamp(22px,1.8vw,26px)]',
+  },
+  {
+    texto: 'El contador gira con los grifos cerrados',
+    viewBox: '2.5 2.5 19 19',
+    icono: '<circle cx="12" cy="12" r="8.5"/><path d="M12 12l4-3"/><path d="M7.5 15.5h9"/><path d="M12 3.5v2M3.5 12h2M18.5 12h2"/>',
+    clase: 'ancho:col-start-3 ancho:row-start-2',
+    texto_clase: 'text-[22px] ancho:text-[clamp(22px,1.8vw,26px)]',
+  },
+  {
+    texto: 'Atascos o malos olores en el saneamiento',
+    viewBox: '3 2 18 19',
+    icono: '<path d="M4 12h16l-2 4H6Z"/><path d="M10 16v4h4v-4"/><path d="M9 3c0 2 2 2 2 4M13 3c0 2 2 2 2 4"/>',
+    clase: 'col-span-2 ancho:col-span-3 ancho:col-start-4 ancho:row-start-2',
+    texto_clase: 'text-[28px] ancho:text-[clamp(28px,2.4vw,34px)]',
+  },
+  {
+    texto: 'Pintura que se levanta o salitre en la pared',
+    viewBox: '3 3 18 18',
+    icono: '<path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v6M14 10v10"/><path d="M7 14.5c.6.8.6 1.7 0 2.5M17.5 13.5c.6.8.6 1.7 0 2.5"/>',
+    clase: 'col-span-2 ancho:col-span-3 ancho:col-start-1 ancho:row-start-3',
+    texto_clase: 'text-[28px] ancho:text-[clamp(28px,2.25vw,32px)]',
+  },
+  {
+    texto: 'Ha bajado la presión del agua',
+    viewBox: '4.5 2.5 15 17.5',
+    icono: '<path d="M12 3.5c3 3.6 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.4 5.5-10Z"/><path d="M12 9v6M9.5 12.5 12 15l2.5-2.5"/>',
+    clase: 'col-span-2 ancho:col-span-2 ancho:col-start-4 ancho:row-start-3',
+    texto_clase: 'text-[28px] ancho:text-[clamp(26px,2.1vw,30px)]',
+  },
+]
+
+// Baldosas: [baldosa, posición en escritorio, índice tras el que van en móvil].
+const BALDOSAS = [
+  { baldosa: florRojaAzul, clase: 'ancho:col-start-4 ancho:row-start-1', tras: 0 },
+  { baldosa: estrellaVerde, clase: 'ancho:col-start-1 ancho:row-start-1 ancho:row-span-2', tras: 4 },
+  { baldosa: estrellaOxblood, clase: 'ancho:col-start-6 ancho:row-start-3', tras: 4 },
+]
+const sizes = '(min-width: 900px) 17vw, 50vw'
+---
+
+<section aria-labelledby="sintomas-titulo" class="grid gap-2">
+  <Celda class={CABECERA}>
+    <div class="grid gap-3.5">
+      <span class={ETIQUETA}>Síntomas</span>
+      <h2 id="sintomas-titulo" class={H2}>¿Qué te está <span class="text-rojo">pasando?</span></h2>
+    </div>
+    <p class={FRASE}>Si te suena alguno, escríbenos y lo miramos.</p>
+  </Celda>
+  <ul class="grid grid-cols-2 gap-2 ancho:grid-cols-6 ancho:grid-rows-[250px_230px_230px]">
+    {
+      SINTOMAS.map((s, i) => (
+        <>
+          <Celda as="li" class:list={['flex min-h-[190px] flex-col justify-between gap-5 px-5 py-7 ancho:px-8 ancho:py-8.5', s.clase]}>
+            <svg
+              viewBox={s.viewBox}
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="text-rojo size-11 shrink-0 ancho:size-14"
+              set:html={s.icono}
+            />
+            <p class:list={[ARCHIVO, 'text-marino max-w-[18ch] leading-[1.12] font-semibold', s.texto_clase, i >= 4 && 'ancho:max-w-[26ch]']}>
+              {s.texto}
+            </p>
+          </Celda>
+          {BALDOSAS.filter((b) => b.tras === i).map((b) => (
+            <li aria-hidden="true" class:list={['min-h-[190px]', b.clase]}>
+              <Baldosa baldosa={b.baldosa} ancho={240} sizes={sizes} class="size-full" />
+            </li>
+          ))}
+        </>
+      ))
+    }
+  </ul>
+</section>
