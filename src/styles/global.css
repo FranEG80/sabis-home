@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-junta: #d9d4c9;
+  --color-celda: #f2f0eb;
+  --color-celda-2: #e7e3da;
+  --color-marino: #0f2c4f;
+  --color-marino-boton: #173e6b;
+  --color-rojo: #a8322a;
+  --color-rojo-hover: #86261f;
+  --color-tinta: #1c1b1a;
+  --color-azul: #1e3550;
+  --color-gris: #5a5853;
+  --color-gris-claro: #77736b;
+  --color-foco: #b8352a;
+  --radius-boton: 2px;
+}
+
+/* Astro define --font-archivo y --font-figtree (con fallbacks); `inline` evita la referencia circular. */
+@theme inline {
+  --font-archivo: var(--font-archivo);
+  --font-figtree: var(--font-figtree);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-junta);
+    color: var(--color-tinta);
+    font-family: var(--font-figtree);
+  }
+
+  :focus-visible {
+    outline: 2px solid #b8352a;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
