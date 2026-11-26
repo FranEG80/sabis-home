@@ -1,0 +1,18 @@
+---
+import { buildWhatsAppUrl, mensajeWhatsApp } from '@/shared/application/contact/whatsapp'
+import { business } from '@/shared/infrastructure/config/business'
+import Boton from '@/shared/presentation/ui/boton.astro'
+
+type Props = {
+  localidad?: string
+  texto?: string
+  variante?: 'rojo' | 'marino'
+  tamano?: 'grande' | 'compacto'
+  class?: string
+}
+
+const { localidad, texto = 'Escríbenos por WhatsApp', variante = 'rojo', tamano, class: clase } = Astro.props
+const href = buildWhatsAppUrl(business.whatsapp.e164, mensajeWhatsApp(localidad))
+---
+
+<Boton href={href} variante={variante} icono="whatsapp" tamano={tamano} class={clase}>{texto}</Boton>

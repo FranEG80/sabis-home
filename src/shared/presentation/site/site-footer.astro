@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets'
+import { business } from '@/shared/infrastructure/config/business'
+import logo from '@/assets/brand/logo-transparente.png'
+import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
+import estrellaVerde from '@/assets/baldosas/estrella-verde.jpg'
+import florAzul from '@/assets/baldosas/flor-azul.jpg'
+import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
+import { NAV } from '@/shared/presentation/site/nav'
+import Baldosa from '@/shared/presentation/ui/baldosa.astro'
+import WhatsAppBoton from '@/shared/presentation/ui/whatsapp-boton.astro'
+
+const hijosDe = (href: string) => NAV.find((item) => item.href === href)?.hijos ?? []
+const servicios = [...hijosDe('/servicios/'), { label: 'Comunidades y empresas', href: '/comunidades-y-empresas/' }]
+const zonas = hijosDe('/zonas/')
+
+// Cenefa del lienzo: cuatro baldosas que se repiten; en móvil, solo la primera fila de ocho.
+const cenefa = Array.from({ length: 16 }, (_, i) => [florAzul, estrellaOxblood, estrellaVerde, florVerdeMostaza][i % 4])
+const anio = new Date().getFullYear()
+
+const etiqueta = 'text-gris text-[13px] font-semibold tracking-[.2em] uppercase'
+const enlacePie =
+  'font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center text-[17px] leading-normal font-semibold no-underline [font-stretch:84%] ancho:min-h-0 ancho:py-px'
+const legal = [
+  { label: 'Aviso legal', href: '/aviso-legal/' },
+  { label: 'Privacidad', href: '/politica-de-privacidad/' },
+  { label: 'Cookies', href: '/politica-de-cookies/' },
+]
+---
+
+<footer class="grid gap-2">
+  <div class="grid grid-cols-8 gap-2 ancho:grid-cols-16" aria-hidden="true">
+    {
+      cenefa.map((baldosa) => (
+        <Baldosa baldosa={baldosa} ancho={90} sizes="(min-width: 900px) 90px, 12vw" class="aspect-square max-ancho:nth-[n+9]:hidden" />
+      ))
+    }
+  </div>
+
+  <div class="grid grid-cols-1 gap-2 ancho:grid-cols-[1.25fr_1fr_1fr_1.15fr]">
+    <div class="bg-celda flex min-w-0 flex-col justify-center gap-5 px-7 py-8">
+      <Image
+        src={logo}
+        alt="Sabis Home, fontanería y localización de fugas"
+        width={240}
+        widths={[240, 480]}
+        sizes="240px"
+        class="h-auto w-[200px] ancho:w-[240px]"
+      />
+      <p class="text-gris max-w-[30ch] text-[15px] leading-snug">Fontanería y localización de fugas en la costa de Granada.</p>
+    </div>
+
+    <nav aria-label="Servicios" class="bg-celda grid min-w-0 content-start gap-2 px-8 py-7">
+      <span class={etiqueta}>Servicios</span>
+      <ul class="grid">
+        {servicios.map((s) => <li><a href={s.href} class={enlacePie}>{s.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label="Zonas" class="bg-celda grid min-w-0 content-start gap-2 px-8 py-7">
+      <span class={etiqueta}>Zonas</span>
+      <ul class="grid">
+        {zonas.map((z) => <li><a href={z.href} class={enlacePie}>{z.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="bg-celda grid min-w-0 content-start gap-3.5 px-8 py-7">
+      <span class={etiqueta}>Contacto</span>
+      <p class="text-gris text-base leading-snug">Solo por WhatsApp. Cuéntanos tu pueblo y qué notas.</p>
+      {
+        business.sedes.map((sede) => (
+          <address class="text-tinta text-[15px] leading-snug not-italic">
+            <span class="font-semibold">{sede.nombre}</span>
+            <br />
+            {sede.calle}, {sede.codigoPostal} {sede.localidad} ({sede.provincia})
+            <br />
+            <a
+              href={sede.mapsUrl}
+              target="_blank"
+              rel="noopener"
+              class="text-marino hover:text-rojo inline-flex min-h-11 items-center underline decoration-1 underline-offset-[.25em]"
+            >
+              Ver en el mapa<span class="sr-only">: {sede.nombre}</span>
+            </a>
+          </address>
+        ))
+      }
+      <WhatsAppBoton texto="Escríbenos" variante="marino" tamano="compacto" class="justify-self-start" />
+    </div>
+  </div>
+
+  <div class="bg-celda flex flex-wrap items-center justify-between gap-x-7 gap-y-1 px-8 py-3.5">
+    <span class="text-gris text-[15px]">© {anio} Sabis Home</span>
+    <nav aria-label="Legal">
+      <ul class="flex flex-wrap gap-x-6">
+        {
+          legal.map((l) => (
+            <li>
+              <a href={l.href} class="font-archivo text-gris hover:text-rojo inline-flex min-h-11 items-center text-[15px] font-semibold no-underline [font-stretch:84%]">
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>

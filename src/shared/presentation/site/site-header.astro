@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets'
+import { buildWhatsAppUrl, mensajeWhatsApp } from '@/shared/application/contact/whatsapp'
+import { business } from '@/shared/infrastructure/config/business'
+import logo from '@/assets/brand/logo-transparente.png'
+import { NAV } from '@/shared/presentation/site/nav'
+import IconoWhatsApp from '@/shared/presentation/ui/icono-whatsapp.astro'
+
+type Props = { localidad?: string }
+
+const { localidad } = Astro.props
+const whatsapp = buildWhatsAppUrl(business.whatsapp.e164, mensajeWhatsApp(localidad))
+
+const idSubmenu = (label: string) =>
+  `submenu-${label
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')}`
+
+const enlaceNav =
+  'font-archivo text-marino hover:text-rojo flex min-h-12 w-full items-center gap-1.5 px-5 text-[21px] font-semibold no-underline [font-stretch:84%] ancho:min-h-11 ancho:w-auto ancho:px-0 ancho:text-[17px] xl:text-[21px]'
+---
+
+<header
+  data-menu
+  class="group grid grid-cols-[minmax(0,1fr)_auto] gap-2 ancho:min-h-25 ancho:grid-cols-[170px_minmax(0,1fr)_200px] xl:grid-cols-[200px_minmax(0,1fr)_260px]"
+>
+  <div class="bg-celda flex min-w-0 items-center px-5 py-3 ancho:justify-center">
+    <a href="/" aria-label="Sabis Home, inicio" class="leading-none">
+      <Image
+        src={logo}
+        alt="Sabis Home, fontanería y localización de fugas"
+        height={76}
+        widths={[126, 252]}
+        sizes="126px"
+        loading="eager"
+        class="h-[60px] w-auto ancho:h-[76px]"
+      />
+    </a>
+  </div>
+
+  <div class="bg-celda flex items-center px-2 ancho:hidden">
+    <button
+      type="button"
+      data-menu-toggle
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      class="font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center gap-2.5 px-3 text-[21px] font-semibold [font-stretch:84%]"
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+      Menú
+    </button>
+  </div>
+
+  <nav
+    id="menu-principal"
+    aria-label="Principal"
+    class="bg-celda col-span-2 hidden min-w-0 max-ancho:group-data-[abierto=true]:block ancho:col-span-1 ancho:flex ancho:items-center ancho:justify-center ancho:px-5 ancho:py-3"
+  >
+    <ul
+      class="divide-junta flex flex-col divide-y py-2 ancho:flex-row ancho:flex-wrap ancho:items-center ancho:justify-center ancho:gap-x-6 ancho:divide-y-0 ancho:py-0 xl:gap-x-[38px]"
+    >
+      {
+        NAV.map((item) =>
+          item.hijos?.length ? (
+            <li class="relative">
+              <button
+                type="button"
+                data-desplegable
+                aria-expanded="false"
+                aria-controls={idSubmenu(item.label)}
+                class:list={[enlaceNav, 'cursor-pointer justify-between ancho:justify-start']}
+              >
+                {item.label}
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                  class="shrink-0 transition-transform duration-250 in-aria-expanded:rotate-180"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <ul
+                id={idSubmenu(item.label)}
+                hidden
+                class="pb-3 pl-5 ancho:border-junta ancho:absolute ancho:top-full ancho:left-1/2 ancho:z-30 ancho:mt-2 ancho:w-max ancho:min-w-64 ancho:-translate-x-1/2 ancho:border-8 ancho:bg-celda ancho:py-3 ancho:pl-0 ancho:shadow-[0_18px_40px_rgb(28_27_26/0.18)]"
+              >
+                {item.hijos.map((hijo) => (
+                  <li>
+                    <a
+                      href={hijo.href}
+                      class="font-archivo text-marino hover:text-rojo flex min-h-11 items-center px-5 text-lg font-semibold no-underline [font-stretch:84%]"
+                    >
+                      {hijo.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ) : (
+            <li>
+              <a href={item.href} class={enlaceNav}>
+                {item.label}
+              </a>
+            </li>
+          ),
+        )
+      }
+    </ul>
+  </nav>
+
+  <a
+    href={whatsapp}
+    target="_blank"
+    rel="noopener"
+    class="bg-marino-boton hover:bg-marino font-archivo hidden items-center justify-center gap-3 px-6 text-[21px] font-bold text-white no-underline transition-colors duration-250 ease-[cubic-bezier(.16,1,.3,1)] [font-stretch:82%] ancho:flex"
+  >
+    <IconoWhatsApp tamano={30} />
+    WhatsApp
+  </a>
+</header>
+
+<script>
+  import { initMenu } from '@/shared/presentation/site/menu.client'
+
+  document.querySelectorAll<HTMLElement>('[data-menu]').forEach(initMenu)
+</script>

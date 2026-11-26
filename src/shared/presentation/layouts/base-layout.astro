@@ -1,0 +1,75 @@
+---
+import '@/styles/global.css'
+import { Font } from 'astro:assets'
+import type { Miga } from '@/shared/application/dto/miga.type'
+import SiteFooter from '@/shared/presentation/site/site-footer.astro'
+import SiteHeader from '@/shared/presentation/site/site-header.astro'
+import Celda from '@/shared/presentation/ui/celda.astro'
+import Migas from '@/shared/presentation/ui/migas.astro'
+import Reticula from '@/shared/presentation/ui/reticula.astro'
+import WhatsAppFijo from '@/shared/presentation/ui/whatsapp-fijo.astro'
+
+type Props = {
+  title: string
+  description: string
+  canonicalPath: string
+  migas?: Miga[]
+  jsonLd?: object[]
+  localidad?: string
+  noindex?: boolean
+}
+
+const { title, description, canonicalPath, migas, jsonLd = [], localidad, noindex = false } = Astro.props
+
+const ruta = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`
+const canonical = new URL(ruta, Astro.site ?? 'https://sabis.pro').href
+// `<` escapado para que ningún texto pueda cerrar el <script>.
+const serializar = (objeto: object) => JSON.stringify(objeto).replace(/</g, '\\u003c')
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Sabis Home" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <Font cssVariable="--font-archivo" preload />
+    <Font cssVariable="--font-figtree" preload />
+    {jsonLd.map((objeto) => <script type="application/ld+json" set:html={serializar(objeto)} />)}
+  </head>
+  <body class="bg-junta text-tinta font-figtree antialiased">
+    <a
+      href="#contenido"
+      class="bg-marino-boton font-archivo sr-only z-50 px-5 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Saltar al contenido
+    </a>
+    <Reticula class="pb-24 ancho:pb-2">
+      <SiteHeader localidad={localidad} />
+      <main id="contenido" tabindex="-1" class="grid gap-2 focus:outline-none">
+        {
+          migas && migas.length > 0 && (
+            <Celda class="px-5 py-1 ancho:px-13">
+              <Migas migas={migas} />
+            </Celda>
+          )
+        }
+        <slot />
+      </main>
+      <SiteFooter />
+    </Reticula>
+    <WhatsAppFijo localidad={localidad} />
+  </body>
+</html>

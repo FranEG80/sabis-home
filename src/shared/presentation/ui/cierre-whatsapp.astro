@@ -1,0 +1,34 @@
+---
+import { buildWhatsAppUrl, mensajeWhatsApp } from '@/shared/application/contact/whatsapp'
+import { business } from '@/shared/infrastructure/config/business'
+
+type Props = { localidad?: string }
+
+const { localidad } = Astro.props
+const href = buildWhatsAppUrl(business.whatsapp.e164, mensajeWhatsApp(localidad))
+---
+
+<section aria-labelledby="cierre-titulo" class="bg-celda min-w-0">
+  <div class="grid justify-items-center gap-5 px-4 pt-16 pb-14 text-center ancho:px-10 ancho:pt-20 ancho:pb-19">
+    <h2
+      id="cierre-titulo"
+      class="font-archivo text-marino text-[clamp(2.75rem,11vw,4.75rem)] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:whitespace-nowrap"
+    >
+      ¿Dónde está <span class="text-rojo">tu fuga?</span>
+    </h2>
+    <p class="text-marino text-[22px] ancho:text-[27px]">Cuéntanos tu pueblo y qué notas.</p>
+    <div class="mt-6 grid w-full grid-cols-1 items-center gap-10 ancho:grid-cols-[1fr_auto_1fr]">
+      <span aria-hidden="true" class="bg-gris-claro/45 hidden h-px ancho:block"></span>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener"
+        aria-label={`Escríbenos por WhatsApp al ${business.whatsapp.display}`}
+        class="font-archivo text-marino hover:text-rojo block text-[15vw] leading-[.86] font-semibold tracking-[.01em] whitespace-nowrap no-underline tabular-nums transition-colors duration-250 [font-stretch:78%] ancho:text-[150px]"
+      >
+        {business.whatsapp.display}
+      </a>
+      <span aria-hidden="true" class="bg-gris-claro/45 hidden h-px ancho:block"></span>
+    </div>
+  </div>
+</section>

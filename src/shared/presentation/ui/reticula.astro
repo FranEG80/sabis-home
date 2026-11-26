@@ -1,0 +1,12 @@
+---
+import type { HTMLTag } from 'astro/types'
+
+type Props = { as?: HTMLTag; class?: string }
+
+const { as: Etiqueta = 'div', class: clase } = Astro.props
+---
+
+<!-- Retícula del lienzo: celdas separadas por una junta de 8 px. -->
+<Etiqueta class:list={['mx-auto grid max-w-[1440px] gap-2 p-2', clase]}>
+  <slot />
+</Etiqueta>

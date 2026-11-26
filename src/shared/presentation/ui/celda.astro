@@ -1,0 +1,17 @@
+---
+import type { HTMLTag } from 'astro/types'
+
+type Props = {
+  as?: HTMLTag
+  /** Celda secundaria (`bg-celda-2`), la de los medios del lienzo. */
+  secundaria?: boolean
+  class?: string
+  [atributo: string]: unknown
+}
+
+const { as: Etiqueta = 'div', secundaria = false, class: clase, ...resto } = Astro.props
+---
+
+<Etiqueta class:list={['min-w-0', secundaria ? 'bg-celda-2 relative overflow-hidden' : 'bg-celda', clase]} {...resto}>
+  <slot />
+</Etiqueta>

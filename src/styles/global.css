@@ -14,6 +14,8 @@
   --color-gris-claro: #77736b;
   --color-foco: #b8352a;
   --radius-boton: 2px;
+  /* Corte del lienzo: por debajo de 900 px todas las filas van a una columna. */
+  --breakpoint-ancho: 900px;
 }
 
 /* Astro define --font-archivo y --font-figtree (con fallbacks); `inline` evita la referencia circular. */

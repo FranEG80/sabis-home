@@ -1,0 +1,26 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+
+type Props = {
+  baldosa: ImageMetadata
+  /** Ancho mostrado en escritorio, para elegir el tamaño servido. */
+  ancho?: number
+  sizes?: string
+  class?: string
+}
+
+const { baldosa, ancho = 240, sizes, class: clase } = Astro.props
+---
+
+<div class:list={['bg-celda-2 relative min-w-0 overflow-hidden', clase]}>
+  <Image
+    src={baldosa}
+    alt=""
+    width={ancho}
+    widths={[ancho, ancho * 2]}
+    sizes={sizes ?? `${ancho}px`}
+    loading="lazy"
+    class="absolute inset-0 size-full object-cover"
+  />
+</div>

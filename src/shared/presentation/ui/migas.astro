@@ -1,0 +1,35 @@
+---
+import type { Miga } from '@/shared/application/dto/miga.type'
+
+type Props = { migas: Miga[]; class?: string }
+
+const { migas, class: clase } = Astro.props
+---
+
+<nav aria-label="Miga de pan" class:list={['text-[15px]', clase]}>
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {
+      migas.map((miga, i) => (
+        <li class="flex items-center gap-2">
+          {i > 0 && (
+            <span aria-hidden="true" class="text-gris">
+              ›
+            </span>
+          )}
+          {i === migas.length - 1 ? (
+            <span aria-current="page" class="text-gris">
+              {miga.nombre}
+            </span>
+          ) : (
+            <a
+              href={miga.href}
+              class="text-marino hover:text-rojo inline-flex min-h-11 items-center underline decoration-1 underline-offset-[.25em]"
+            >
+              {miga.nombre}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
