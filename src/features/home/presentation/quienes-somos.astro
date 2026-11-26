@@ -27,19 +27,18 @@ const { servicios, zonas, anios } = Astro.props
     <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
       <div class="grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-2">
         <Celda class="grid content-center gap-3 px-6 py-8 ancho:px-7.5">
-          <p class="text-gris text-[19px] leading-[1.35] ancho:text-[22px]">
-            <span
-              class="font-archivo text-marino mb-3 block text-[56px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[clamp(64px,6.1vw,88px)]"
-            >
-              {anios} años
-            </span>
-            de experiencia. Nuestra experiencia nos avala.
+          <span class={ETIQUETA}>Experiencia</span>
+          <p
+            class="font-archivo text-marino text-[56px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[clamp(64px,6.1vw,88px)]"
+          >
+            {anios} años
           </p>
+          <p class="text-gris text-[19px] leading-[1.35] ancho:text-[22px]">Nuestra experiencia nos avala.</p>
         </Celda>
         <Baldosa baldosa={estrellaOxblood} ancho={260} sizes="(min-width: 900px) 18vw, 40vw" class="min-h-[200px]" />
       </div>
-      <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]">
-        <Baldosa baldosa={florVerdeMostaza} ancho={260} sizes="(min-width: 900px) 18vw, 0px" class="hidden ancho:block" />
+      <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] gap-2">
+        <Baldosa baldosa={florVerdeMostaza} ancho={260} sizes="(min-width: 900px) 18vw, 40vw" class="min-h-[200px]" />
         <ServiciosLista servicios={servicios} />
       </div>
     </div>
