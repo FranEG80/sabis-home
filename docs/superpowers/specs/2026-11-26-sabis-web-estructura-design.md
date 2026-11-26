@@ -91,7 +91,7 @@ no, ficheros `woff2` en `public/fonts/` con `@font-face`.
 
 Localidades en la raíz con la palabra que se busca. La agrupación por
 comarca vive en la navegación y la miga de pan, no en la URL.
-`trailingSlash: 'always'`.
+**URLs sin barra final** (decisión del cliente): `trailingSlash: 'never'` y `build.format: 'file'`; canonical, sitemap y enlaces internos sin barra (`/fontanero-motril`). La portada es `/`.
 
 ```text
 /                                         Home (particulares)
