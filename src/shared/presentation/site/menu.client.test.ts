@@ -65,3 +65,35 @@ describe('initMenu', () => {
     expect(sub.hidden).toBe(true)
   })
 })
+
+describe('initMenu: botón «Menú» en móvil', () => {
+  function montarMovil() {
+    document.body.innerHTML = `
+      <header data-menu>
+        <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-principal">Menú</button>
+        <nav id="menu-principal"><a href="/nosotros/">Nosotros</a></nav>
+      </header>`
+    const root = document.querySelector('[data-menu]') as HTMLElement
+    initMenu(root)
+    return { root, toggle: root.querySelector('[data-menu-toggle]') as HTMLButtonElement }
+  }
+
+  it('al iniciar marca la cabecera como cerrada', () => {
+    const { root, toggle } = montarMovil()
+    expect(root.dataset.estado).toBe('cerrado')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('abre con clic y Escape cierra devolviendo el foco al botón', () => {
+    const { root, toggle } = montarMovil()
+    toggle.click()
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    expect(root.dataset.estado).toBe('abierto')
+    const enlace = root.querySelector('nav a') as HTMLAnchorElement
+    enlace.focus()
+    tecla(enlace, 'Escape')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    expect(root.dataset.estado).toBe('cerrado')
+    expect(document.activeElement).toBe(toggle)
+  })
+})

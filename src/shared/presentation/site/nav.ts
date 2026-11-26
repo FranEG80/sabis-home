@@ -5,6 +5,7 @@ export const NAV: NavItem[] = [
     label: 'Servicios',
     href: '/servicios/',
     hijos: [
+      { label: 'Todos los servicios', href: '/servicios/' },
       { label: 'Localización de fugas', href: '/servicios/localizacion-de-fugas/' },
       { label: 'Reparaciones', href: '/servicios/reparaciones/' },
       { label: 'Mantenimiento', href: '/servicios/mantenimiento/' },
@@ -29,6 +30,7 @@ export const NAV: NavItem[] = [
     label: 'Cómo localizamos',
     href: '/instrumentos/',
     hijos: [
+      { label: 'Todos los instrumentos', href: '/instrumentos/' },
       { label: 'Gas trazador', href: '/instrumentos/gas-trazador/' },
       { label: 'Geófono', href: '/instrumentos/geofono/' },
       { label: 'Termografía', href: '/instrumentos/termografia/' },

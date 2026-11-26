@@ -1,7 +1,8 @@
 /**
  * Menú de la cabecera: desplegables (botones `[data-desplegable]` con
- * `aria-controls`) y, en móvil, el botón «Menú» (`[data-menu-toggle]`), que
- * marca la cabecera con `data-abierto`.
+ * `aria-controls`) y, en móvil, el botón «Menú» (`[data-menu-toggle]`).
+ * Marca la cabecera con `data-estado` («cerrado» | «abierto»): sin JS no hay
+ * atributo y el CSS deja la navegación visible y los submenús alcanzables.
  */
 export function initMenu(root: HTMLElement): void {
   const botones = [...root.querySelectorAll<HTMLButtonElement>('button[data-desplegable]')]
@@ -31,9 +32,10 @@ export function initMenu(root: HTMLElement): void {
   const fijarMenu = (abierto: boolean) => {
     if (!toggle) return
     toggle.setAttribute('aria-expanded', String(abierto))
-    if (abierto) root.dataset.abierto = 'true'
-    else delete root.dataset.abierto
+    root.dataset.estado = abierto ? 'abierto' : 'cerrado'
   }
+
+  fijarMenu(false)
 
   for (const boton of botones) {
     fijar(boton, false)

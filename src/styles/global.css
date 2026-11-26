@@ -16,6 +16,9 @@
   --radius-boton: 2px;
   /* Corte del lienzo: por debajo de 900 px todas las filas van a una columna. */
   --breakpoint-ancho: 900px;
+  /* La cabecera de escritorio necesita más ancho: con menos, se usa el botón «Menú». */
+  --breakpoint-cabecera: 1100px;
+  --breakpoint-cabecera-xl: 1400px;
 }
 
 /* Astro define --font-archivo y --font-figtree (con fallbacks); `inline` evita la referencia circular. */

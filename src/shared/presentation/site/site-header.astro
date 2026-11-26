@@ -14,19 +14,19 @@ const whatsapp = buildWhatsAppUrl(business.whatsapp.e164, mensajeWhatsApp(locali
 const idSubmenu = (label: string) =>
   `submenu-${label
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')}`
 
 const enlaceNav =
-  'font-archivo text-marino hover:text-rojo flex min-h-12 w-full items-center gap-1.5 px-5 text-[21px] font-semibold no-underline [font-stretch:84%] ancho:min-h-11 ancho:w-auto ancho:px-0 ancho:text-[17px] xl:text-[21px]'
+  'font-archivo text-marino hover:text-rojo flex min-h-12 w-full items-center gap-1.5 px-5 text-[21px] font-semibold no-underline [font-stretch:84%] cabecera:min-h-11 cabecera:w-auto cabecera:px-0 cabecera:text-[17px] cabecera-xl:text-[21px]'
 ---
 
 <header
   data-menu
-  class="group grid grid-cols-[minmax(0,1fr)_auto] gap-2 ancho:min-h-25 ancho:grid-cols-[170px_minmax(0,1fr)_200px] xl:grid-cols-[200px_minmax(0,1fr)_260px]"
+  class="group grid grid-cols-[minmax(0,1fr)_auto] gap-2 cabecera:min-h-25 cabecera:grid-cols-[170px_minmax(0,1fr)_200px] cabecera-xl:grid-cols-[200px_minmax(0,1fr)_260px]"
 >
-  <div class="bg-celda flex min-w-0 items-center px-5 py-3 ancho:justify-center">
+  <div class="bg-celda col-span-2 flex min-w-0 items-center px-5 py-3 group-data-[estado]:col-span-1 cabecera:col-span-1 cabecera:justify-center">
     <a href="/" aria-label="Sabis Home, inicio" class="leading-none">
       <Image
         src={logo}
@@ -35,12 +35,13 @@ const enlaceNav =
         widths={[126, 252]}
         sizes="126px"
         loading="eager"
-        class="h-[60px] w-auto ancho:h-[76px]"
+        class="h-[60px] w-auto cabecera:h-[76px]"
       />
     </a>
   </div>
 
-  <div class="bg-celda flex items-center px-2 ancho:hidden">
+  {/* Sin JS no hay botón «Menú»: la navegación se muestra abierta. */}
+  <div class="bg-celda hidden items-center px-2 max-cabecera:group-data-[estado]:flex">
     <button
       type="button"
       data-menu-toggle
@@ -68,10 +69,10 @@ const enlaceNav =
   <nav
     id="menu-principal"
     aria-label="Principal"
-    class="bg-celda col-span-2 hidden min-w-0 max-ancho:group-data-[abierto=true]:block ancho:col-span-1 ancho:flex ancho:items-center ancho:justify-center ancho:px-5 ancho:py-3"
+    class="bg-celda col-span-2 min-w-0 max-cabecera:group-data-[estado=cerrado]:hidden cabecera:col-span-1 cabecera:flex cabecera:items-center cabecera:justify-center cabecera:px-5 cabecera:py-3"
   >
     <ul
-      class="divide-junta flex flex-col divide-y py-2 ancho:flex-row ancho:flex-wrap ancho:items-center ancho:justify-center ancho:gap-x-6 ancho:divide-y-0 ancho:py-0 xl:gap-x-[38px]"
+      class="divide-junta flex flex-col divide-y py-2 cabecera:flex-row cabecera:flex-wrap cabecera:items-center cabecera:justify-center cabecera:gap-x-6 cabecera:divide-y-0 cabecera:py-0 cabecera-xl:gap-x-[38px]"
     >
       {
         NAV.map((item) =>
@@ -82,7 +83,7 @@ const enlaceNav =
                 data-desplegable
                 aria-expanded="false"
                 aria-controls={idSubmenu(item.label)}
-                class:list={[enlaceNav, 'cursor-pointer justify-between ancho:justify-start']}
+                class:list={[enlaceNav, 'cursor-pointer justify-between cabecera:justify-start']}
               >
                 {item.label}
                 <svg
@@ -103,8 +104,7 @@ const enlaceNav =
               </button>
               <ul
                 id={idSubmenu(item.label)}
-                hidden
-                class="pb-3 pl-5 ancho:border-junta ancho:absolute ancho:top-full ancho:left-1/2 ancho:z-30 ancho:mt-2 ancho:w-max ancho:min-w-64 ancho:-translate-x-1/2 ancho:border-8 ancho:bg-celda ancho:py-3 ancho:pl-0 ancho:shadow-[0_18px_40px_rgb(28_27_26/0.18)]"
+                class="pb-3 pl-5 cabecera:[header:not([data-estado])_&]:hidden cabecera:[header:not([data-estado])_li:is(:hover,:focus-within)>&]:block cabecera:border-junta cabecera:absolute cabecera:top-full cabecera:left-1/2 cabecera:z-30 cabecera:mt-2 cabecera:w-max cabecera:min-w-64 cabecera:-translate-x-1/2 cabecera:border-8 cabecera:bg-celda cabecera:py-3 cabecera:pl-0 cabecera:shadow-[0_18px_40px_rgb(28_27_26/0.18)]"
               >
                 {item.hijos.map((hijo) => (
                   <li>
@@ -134,7 +134,7 @@ const enlaceNav =
     href={whatsapp}
     target="_blank"
     rel="noopener"
-    class="bg-marino-boton hover:bg-marino font-archivo hidden items-center justify-center gap-3 px-6 text-[21px] font-bold text-white no-underline transition-colors duration-250 ease-[cubic-bezier(.16,1,.3,1)] [font-stretch:82%] ancho:flex"
+    class="bg-marino-boton hover:bg-marino font-archivo hidden items-center justify-center gap-3 px-6 text-[21px] font-bold text-white no-underline transition-colors duration-250 ease-[cubic-bezier(.16,1,.3,1)] [font-stretch:82%] cabecera:flex"
   >
     <IconoWhatsApp tamano={30} />
     WhatsApp

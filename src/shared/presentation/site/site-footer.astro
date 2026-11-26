@@ -10,7 +10,8 @@ import { NAV } from '@/shared/presentation/site/nav'
 import Baldosa from '@/shared/presentation/ui/baldosa.astro'
 import WhatsAppBoton from '@/shared/presentation/ui/whatsapp-boton.astro'
 
-const hijosDe = (href: string) => NAV.find((item) => item.href === href)?.hijos ?? []
+// Sin la entrada que repite la página índice («Todos los servicios»).
+const hijosDe = (href: string) => (NAV.find((item) => item.href === href)?.hijos ?? []).filter((h) => h.href !== href)
 const servicios = [...hijosDe('/servicios/'), { label: 'Comunidades y empresas', href: '/comunidades-y-empresas/' }]
 const zonas = hijosDe('/zonas/')
 
@@ -20,7 +21,7 @@ const anio = new Date().getFullYear()
 
 const etiqueta = 'text-gris text-[13px] font-semibold tracking-[.2em] uppercase'
 const enlacePie =
-  'font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center text-[17px] leading-normal font-semibold no-underline [font-stretch:84%] ancho:min-h-0 ancho:py-px'
+  'font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center text-[17px] leading-normal font-semibold no-underline [font-stretch:84%] ancho:min-h-7'
 const legal = [
   { label: 'Aviso legal', href: '/aviso-legal/' },
   { label: 'Privacidad', href: '/politica-de-privacidad/' },
