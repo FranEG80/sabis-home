@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import ZonaTemplate from '@/features/zonas/presentation/organisms/zona-template.astro'
+import { NOMBRE_ZONA } from '@/features/zonas/domain/zonas.constants'
+import { getZonasModule } from '@/features/zonas/infrastructure/di/zonas-container'
+import type { ZonaSlug } from '@/shared/domain/catalogo.type'
+import { business } from '@/shared/infrastructure/config/business'
+import { breadcrumbLd, faqLd, plumberLd } from '@/shared/infrastructure/seo/json-ld'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+
+export async function getStaticPaths() {
+  const zonas = await getZonasModule().queries.listar()
+  return zonas.map((z) => ({ params: { zona: `fontanero-${z.slug}` }, props: { slug: z.slug } }))
+}
+
+const { slug } = Astro.props as { slug: ZonaSlug }
+const zona = await getZonasModule().queries.obtener(slug)
+if (!zona) throw new Error(`Zona sin contenido: ${slug}`)
+const sede = business.sedes.find((s) => s.id === zona.sede.id) ?? business.sedes[0]
+const site = Astro.site?.origin ?? 'https://sabis.pro'
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Zonas', href: '/zonas/' },
+  { nombre: `Fontanero en ${zona.locativo}`, href: zona.href },
+]
+const jsonLd = [plumberLd(business, sede, site, NOMBRE_ZONA), breadcrumbLd(migas, site), faqLd(zona.faq)]
+---
+
+<BaseLayout title={pageTitle(zona.titulo)} description={zona.descripcion} canonicalPath={zona.href} migas={migas} jsonLd={jsonLd} localidad={zona.locativo}>
+  <ZonaTemplate zona={zona} />
+</BaseLayout>

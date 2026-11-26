@@ -1,0 +1,67 @@
+---
+import type { ZonaResumenDTO } from '@/features/zonas/application/dto/zona-dto.type'
+
+type Props = { zonas: ZonaResumenDTO[]; class?: string }
+const { zonas, class: clase } = Astro.props
+
+// Esquema propio, no a escala: posiciones aproximadas por longitud y latitud.
+// `ancla` coloca la etiqueta respecto al punto.
+type Punto = { x: number; y: number; ancla: 'arriba' | 'abajo' | 'izquierda' | 'derecha' }
+const PUNTOS: Record<string, Punto> = {
+  'la-herradura': { x: 100, y: 312, ancla: 'abajo' },
+  almunecar: { x: 150, y: 314, ancla: 'arriba' },
+  salobrena: { x: 243, y: 302, ancla: 'arriba' },
+  motril: { x: 308, y: 302, ancla: 'abajo' },
+  'castell-de-ferro': { x: 455, y: 322, ancla: 'arriba' },
+  alpujarra: { x: 400, y: 150, ancla: 'derecha' },
+}
+const puntos = zonas.flatMap((z) => (PUNTOS[z.slug] ? [{ ...PUNTOS[z.slug], nombre: z.nombre }] : []))
+const etiqueta = (p: Punto) =>
+  ({
+    arriba: { x: p.x, y: p.y - 22, anchor: 'middle' },
+    abajo: { x: p.x, y: p.y + 38, anchor: 'middle' },
+    izquierda: { x: p.x - 22, y: p.y + 8, anchor: 'end' },
+    derecha: { x: p.x + 22, y: p.y + 8, anchor: 'start' },
+  })[p.ancla]
+const descripcion = `Mapa de la costa de Granada y la Alpujarra con las zonas donde trabajamos: ${zonas.map((z) => z.nombre).join(', ')}.`
+
+const costa =
+  'M0 0H600V328L560 333L505 339L455 336L410 330L362 325L330 320L306 316L276 318L244 316L214 321L182 327L150 329L124 333L100 327L72 321L36 318L0 316Z'
+---
+
+<svg viewBox="0 70 600 350" role="img" aria-label={descripcion} class:list={['block h-auto w-full', clase]}>
+  <rect width="600" height="420" fill="#c9d4dc"></rect>
+  <path d={costa} fill="#e7e3da"></path>
+  <path d={costa.replace('M0 0H600V328', 'M600 328')} fill="none" stroke="#1e3550" stroke-opacity=".35" stroke-width="1.5"></path>
+  <g fill="none" stroke="#77736b" stroke-opacity=".45" stroke-width="1.2">
+    <path d="M190 120c40-30 80-40 130-30s90 0 140-20 80-10 110 5"></path>
+    <path d="M220 165c35-20 75-25 120-18s95 5 140-12 70-5 100 10"></path>
+    <path d="M170 220c50-18 100-15 150-8s100 0 150-14 80-2 110 12"></path>
+  </g>
+  <ellipse cx="420" cy="150" rx="150" ry="62" fill="none" stroke="#a8322a" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="6 6"></ellipse>
+  <text x="300" y="395" text-anchor="middle" fill="#1e3550" fill-opacity=".7" font-family="var(--font-figtree)" font-size="16" font-style="italic">Mar Mediterráneo</text>
+  <text x="32" y="102" fill="#5a5853" font-family="var(--font-figtree)" font-size="14" font-weight="600" letter-spacing="2.8">COSTA DE GRANADA</text>
+  {
+    puntos.map((p) => {
+      const e = etiqueta(p)
+      return (
+        <g>
+          <circle cx={p.x} cy={p.y} r="9" fill="#f2f0eb" stroke="#a8322a" stroke-width="3.5"></circle>
+          <circle cx={p.x} cy={p.y} r="2.6" fill="#a8322a"></circle>
+          <text
+            x={e.x}
+            y={e.y}
+            text-anchor={e.anchor}
+            fill="#0f2c4f"
+            font-family="var(--font-archivo)"
+            font-size="22"
+            font-weight="800"
+            style="font-stretch: 72%"
+          >
+            {p.nombre}
+          </text>
+        </g>
+      )
+    })
+  }
+</svg>

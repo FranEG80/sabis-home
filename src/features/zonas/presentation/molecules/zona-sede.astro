@@ -1,0 +1,47 @@
+---
+import type { SedeDTO } from '@/features/zonas/application/dto/zona-dto.type'
+
+type Props = {
+  sede: SedeDTO
+  /** Zona de la página: no se enlaza a sí misma. */
+  actual?: string
+  /** `h2` en el índice de zonas; `h3` dentro de una página de zona. */
+  nivel?: 'h2' | 'h3'
+  etiqueta?: string
+}
+
+const { sede, actual, nivel: Titulo = 'h3', etiqueta = 'Trabajamos desde' } = Astro.props
+const otras = sede.zonas.filter((z) => z.slug !== actual)
+---
+
+<div class="bg-celda grid min-w-0 content-start gap-4 px-6 py-9 ancho:px-9">
+  <span class="text-gris text-[15px] font-semibold tracking-[.2em] uppercase">{etiqueta}</span>
+  <Titulo class="font-archivo text-marino text-[44px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[52px]">
+    {sede.localidad}
+  </Titulo>
+  <p class="text-[19px] leading-snug">{sede.direccion}</p>
+  <a
+    href={sede.mapsUrl}
+    target="_blank"
+    rel="noopener"
+    class="font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center justify-self-start text-[20px] font-bold underline decoration-1 underline-offset-[.25em] [font-stretch:84%]"
+  >
+    Ver en Google Maps<span class="sr-only"> (se abre en otra pestaña)</span> ↗
+  </a>
+  {
+    otras.length > 0 && (
+      <div class="grid gap-1">
+        <p class="text-gris text-[15px]">{actual ? "Desde aquí también vamos a" : "Desde aquí vamos a"}</p>
+        <ul class="flex flex-wrap gap-x-5">
+          {otras.map((z) => (
+            <li>
+              <a href={z.href} class="font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center text-[19px] font-semibold no-underline [font-stretch:84%]">
+                {z.nombre}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</div>

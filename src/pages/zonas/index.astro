@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import ZonasIndexTemplate from '@/features/zonas/presentation/organisms/zonas-index-template.astro'
+import { getZonasModule } from '@/features/zonas/infrastructure/di/zonas-container'
+import { breadcrumbLd } from '@/shared/infrastructure/seo/json-ld'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+
+const { queries } = getZonasModule()
+const [zonas, sedes] = await Promise.all([queries.listar(), queries.sedes()])
+const site = Astro.site?.origin ?? 'https://sabis.pro'
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Zonas', href: '/zonas/' },
+]
+---
+
+<BaseLayout
+  title={pageTitle('Zonas donde trabajamos · Fontanero en la Costa Tropical y la Alpujarra')}
+  description="Fontanero y localización de fugas en Motril, Salobreña, Almuñécar, La Herradura, Castell de Ferro y la Alpujarra, con sedes en Motril y Almuñécar."
+  canonicalPath="/zonas/"
+  migas={migas}
+  jsonLd={[breadcrumbLd(migas, site)]}
+>
+  <ZonasIndexTemplate zonas={zonas} sedes={sedes} />
+</BaseLayout>

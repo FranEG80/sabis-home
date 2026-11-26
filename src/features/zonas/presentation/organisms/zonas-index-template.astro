@@ -1,0 +1,103 @@
+---
+import type { SedeDTO, ZonaResumenDTO } from '@/features/zonas/application/dto/zona-dto.type'
+import Baldosa from '@/components/ui/baldosa.astro'
+import Celda from '@/components/ui/celda.astro'
+import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
+import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
+import ZonaMapa from '@/features/zonas/presentation/molecules/zona-mapa.astro'
+import ZonaSede from '@/features/zonas/presentation/molecules/zona-sede.astro'
+import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
+import estrellaVerde from '@/assets/baldosas/estrella-verde.jpg'
+import florAzul from '@/assets/baldosas/flor-azul.jpg'
+import florRojaAzul from '@/assets/baldosas/flor-roja-azul.jpg'
+
+type Props = { zonas: ZonaResumenDTO[]; sedes: SedeDTO[] }
+const { zonas, sedes } = Astro.props
+
+const grupos = [
+  {
+    id: 'costa-tropical',
+    titulo: 'Costa Tropical',
+    texto: 'De La Herradura a Castell de Ferro: pisos, casas, apartamentos y urbanizaciones junto al mar.',
+    zonas: zonas.filter((z) => z.comarca === 'Costa Tropical'),
+    baldosas: [florRojaAzul],
+  },
+  {
+    id: 'alpujarra',
+    titulo: 'Alpujarra',
+    texto: 'Cortijos, casas rurales y pueblos de montaña, con depósitos y tramos largos de tubería.',
+    zonas: zonas.filter((z) => z.comarca === 'Alpujarra'),
+    baldosas: [estrellaVerde, estrellaOxblood],
+  },
+]
+
+const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
+const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
+---
+
+<section aria-labelledby="zonas-titulo" class="grid gap-2 ancho:grid-cols-[.87fr_1fr]">
+  <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:py-16 ancho:pr-8 ancho:pl-13">
+    <span class={etiqueta}>Zonas</span>
+    <h1 id="zonas-titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
+      Zonas donde <span class="text-rojo">trabajamos</span>
+    </h1>
+    <p class="max-w-[38ch] text-[20px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">
+      Somos fontaneros de la costa de Granada. Trabajamos en la Costa Tropical y en la Alpujarra desde nuestras sedes de Motril y
+      Almuñécar. Elige tu zona y te contamos cómo trabajamos allí.
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <WhatsAppBoton />
+    </div>
+  </Celda>
+  <Celda class="grid content-center p-4 ancho:p-8">
+    <ZonaMapa zonas={zonas} />
+  </Celda>
+</section>
+
+{
+  grupos.map((g) => (
+    <section aria-labelledby={g.id} class="grid gap-2">
+      <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
+        <div class="grid gap-3.5">
+          <span class={etiqueta}>Comarca</span>
+          <h2 id={g.id} class={h2}>
+            {g.titulo}
+          </h2>
+        </div>
+        <p class="text-gris max-w-[40ch] text-[19px] leading-[1.45] ancho:text-[21px]">{g.texto}</p>
+      </Celda>
+      <ul class="grid gap-2 ancho:grid-cols-3">
+        {g.zonas.map((z) => (
+          <Celda as="li" class="flex">
+            <a href={z.href} class="group flex min-h-[170px] w-full flex-col justify-end gap-2 px-7 py-8 no-underline ancho:min-h-[220px] ancho:px-9">
+              <span class="text-gris text-[16px]">Fontanero en</span>
+              <span class="font-archivo text-marino group-hover:text-rojo text-[44px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] transition-colors ancho:text-[56px]">
+                {z.locativo} →
+              </span>
+            </a>
+          </Celda>
+        ))}
+        {g.baldosas.map((b) => (
+          <li aria-hidden="true" class="hidden ancho:block">
+            <Baldosa baldosa={b} ancho={460} sizes="(min-width: 900px) 33vw, 0px" class="size-full min-h-[220px]" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
+}
+
+<section aria-labelledby="sedes-titulo" class="grid gap-2">
+  <Celda class="px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
+    <div class="grid gap-3.5">
+      <span class={etiqueta}>Dónde estamos</span>
+      <h2 id="sedes-titulo" class={h2}>Nuestras sedes</h2>
+    </div>
+  </Celda>
+  <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.6fr)]">
+    {sedes.map((s) => <ZonaSede sede={s} nivel="h3" etiqueta="Sede" />)}
+    <Baldosa baldosa={florAzul} ancho={300} sizes="(min-width: 900px) 20vw, 0px" class="hidden ancho:block" />
+  </div>
+</section>
+
+<CierreWhatsApp />

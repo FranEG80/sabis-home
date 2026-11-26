@@ -1,0 +1,323 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image, getImage } from 'astro:assets'
+import type { ZonaDTO } from '@/features/zonas/application/dto/zona-dto.type'
+import Baldosa from '@/components/ui/baldosa.astro'
+import Boton from '@/components/ui/boton.astro'
+import Celda from '@/components/ui/celda.astro'
+import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
+import Faq from '@/components/ui/faq.astro'
+import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
+import ZonaSede from '@/features/zonas/presentation/molecules/zona-sede.astro'
+import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
+import estrellaVerde from '@/assets/baldosas/estrella-verde.jpg'
+import florAzul from '@/assets/baldosas/flor-azul.jpg'
+import florAzulMostaza from '@/assets/baldosas/flor-azul-mostaza.jpg'
+import florRojaAzul from '@/assets/baldosas/flor-roja-azul.jpg'
+import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
+import lisoAzul from '@/assets/baldosas/liso-azul.jpg'
+import baldosaLevantada from '@/assets/fotos/baldosa-levantada-tuberia.jpg'
+import geofonoCascos from '@/assets/fotos/geofono-cascos.jpg'
+import maletinCamara from '@/assets/fotos/maletin-camara-inspeccion.jpg'
+import maletinGeofono from '@/assets/fotos/maletin-geofono.jpg'
+import pantallaTermografica from '@/assets/fotos/pantalla-termografica.jpg'
+import sondaGeofono from '@/assets/fotos/sonda-geofono-camino.jpg'
+
+type Props = { zona: ZonaDTO }
+const { zona } = Astro.props
+
+type Foto = { src: ImageMetadata; alt: string; encuadre?: string }
+const FOTOS = {
+  geofonoCascos: { src: geofonoCascos, alt: 'Técnico de Sabis Home con cascos verdes y geófono', encuadre: 'object-top' },
+  baldosaLevantada: {
+    src: baldosaLevantada,
+    alt: 'Suelo de baldosas hidráulicas con una baldosa levantada que deja ver una tubería de cobre sobre arena',
+  },
+  pantallaTermografica: { src: pantallaTermografica, alt: 'Pantalla de cámara termográfica mostrando una imagen térmica de una pared' },
+  maletinCamara: { src: maletinCamara, alt: 'Maletín rojo abierto con cámara de inspección de tuberías y su cable enrollado' },
+  maletinGeofono: { src: maletinGeofono, alt: 'Maletín abierto con el geófono amarillo, cascos verdes, cables y varilla' },
+  sondaGeofono: { src: sondaGeofono, alt: 'Técnico recorriendo un camino con la sonda del geófono apoyada en el suelo' },
+} satisfies Record<string, Foto>
+
+// Cada zona abre con una foto distinta; la tarjeta del instrumento que repetiría esa foto va sin ella.
+const PORTADA: Record<string, Foto> = {
+  motril: FOTOS.geofonoCascos,
+  salobrena: FOTOS.baldosaLevantada,
+  almunecar: FOTOS.pantallaTermografica,
+  'la-herradura': FOTOS.maletinCamara,
+  'castell-de-ferro': FOTOS.maletinGeofono,
+  alpujarra: FOTOS.sondaGeofono,
+}
+const FOTO_INSTRUMENTO: Record<string, Foto> = {
+  geofono: FOTOS.sondaGeofono,
+  termografia: FOTOS.pantallaTermografica,
+  'camara-de-arquetas': FOTOS.maletinCamara,
+}
+const portada = PORTADA[zona.slug] ?? FOTOS.baldosaLevantada
+const fotoDe = (slug: string) => {
+  const foto = FOTO_INSTRUMENTO[slug]
+  return foto && foto !== portada ? foto : undefined
+}
+
+const comunidad = zona.publico === 'comunidades'
+
+// Síntomas: baldosas intercaladas para que la retícula cierre en filas de tres.
+const baldosasSintomas = [estrellaVerde, florRojaAzul, estrellaOxblood]
+const sintomas = zona.sintomas.flatMap((texto, i) => {
+  const celda = { tipo: 'sintoma' as const, texto, icono: i % 4 }
+  if (i === 0) return [celda, { tipo: 'baldosa' as const, baldosa: baldosasSintomas[0] }]
+  return [celda]
+})
+while (sintomas.length % 3 !== 0) sintomas.push({ tipo: 'baldosa', baldosa: baldosasSintomas[sintomas.length % 3] })
+
+const columnasInstrumentos: Record<number, string> = { 2: 'ancho:grid-cols-2', 3: 'ancho:grid-cols-3', 4: 'ancho:grid-cols-2' }
+const mosaico = (await getImage({ src: florAzulMostaza, width: 480 })).src
+const azul = (await getImage({ src: lisoAzul, width: 1200 })).src
+
+const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
+const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
+const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibold [font-stretch:84%] ancho:text-[32px]'
+---
+
+<section aria-labelledby="zona-titulo" class="grid gap-2 ancho:min-h-[600px] ancho:grid-cols-[.87fr_1fr]">
+  <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:py-16 ancho:pr-8 ancho:pl-13">
+    <span class={etiqueta}>{zona.comarca}</span>
+    <h1
+      id="zona-titulo"
+      class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance"
+    >
+      <span class="block">Fontanero en</span>
+      <span class="text-rojo block">{zona.locativo}</span>
+    </h1>
+    <p class="max-w-[38ch] text-[20px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">{zona.entradilla}</p>
+    <div class="flex flex-wrap gap-4">
+      <WhatsAppBoton localidad={zona.locativo} />
+      <Boton href="#como" variante="contorno">Cómo localizamos →</Boton>
+    </div>
+  </Celda>
+  <Celda secundaria class="min-h-[300px]">
+    <Image
+      src={portada.src}
+      alt={portada.alt}
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 1440px) 750px, (min-width: 900px) 53vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class:list={['absolute inset-0 size-full object-cover', portada.encuadre]}
+    />
+  </Celda>
+</section>
+
+<section aria-labelledby="sintomas" class="grid gap-2">
+  <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
+    <div class="grid gap-3.5">
+      <span class={etiqueta}>Síntomas en {zona.locativo}</span>
+      <h2 id="sintomas" class={h2}>
+        {comunidad ? <>¿Qué notáis <span class="text-rojo">en la comunidad?</span></> : <>¿Qué te está <span class="text-rojo">pasando?</span></>}
+      </h2>
+    </div>
+    <p class="text-gris max-w-[34ch] text-[19px] leading-[1.45] ancho:text-[21px]">Si te suena alguno, escríbenos y lo miramos.</p>
+  </Celda>
+  <ul class="grid gap-2 ancho:grid-cols-3">
+    {
+      sintomas.map((s) =>
+        s.tipo === 'sintoma' ? (
+          <Celda as="li" class="flex min-h-[180px] flex-col justify-between gap-6 px-6 py-8 ancho:min-h-[230px] ancho:px-8">
+            <svg width="48" height="48" viewBox="2.5 2.5 19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-rojo">
+              {s.icono === 0 && <><path d="M12 3.5c3 3.6 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.4 5.5-10Z" /><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" /></>}
+              {s.icono === 1 && <><circle cx="12" cy="12" r="8.5" /><path d="M12 12l4-3" /><path d="M7.5 15.5h9" /><path d="M12 3.5v2M3.5 12h2M18.5 12h2" /></>}
+              {s.icono === 2 && <><path d="M4 4h16v16H4z" /><path d="M4 10h16M10 4v6M14 10v10" /><path d="M7 14.5c.6.8.6 1.7 0 2.5M17.5 13.5c.6.8.6 1.7 0 2.5" /></>}
+              {s.icono === 3 && <><path d="M4 12h16l-2 4H6Z" /><path d="M10 16v4h4v-4" /><path d="M9 3c0 2 2 2 2 4M13 3c0 2 2 2 2 4" /></>}
+            </svg>
+            <p class={tarjeta}>{s.texto}</p>
+          </Celda>
+        ) : (
+          <li aria-hidden="true" class="hidden ancho:block">
+            <Baldosa baldosa={s.baldosa} ancho={460} sizes="(min-width: 900px) 33vw, 0px" class="size-full" />
+          </li>
+        ),
+      )
+    }
+  </ul>
+</section>
+
+<section aria-label={`Fontanería en ${zona.locativo}`} class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
+  <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
+    <span class={etiqueta}>Tu fontanero en {zona.locativo}</span>
+    <div class="prosa mt-6" set:html={zona.html} />
+  </Celda>
+  <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
+    <ZonaSede sede={zona.sede} actual={zona.slug} />
+    <div
+      aria-hidden="true"
+      class="bg-celda-2 hidden min-h-[320px] bg-size-[100%_auto] bg-top bg-repeat-y ancho:block"
+      style={`background-image:url(${mosaico})`}
+    >
+    </div>
+  </div>
+</section>
+
+<section id="como" aria-labelledby="como-titulo" class="grid scroll-mt-4 gap-2">
+  <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
+    <div class="grid gap-3.5">
+      <span class={etiqueta}>Cómo localizamos</span>
+      <h2 id="como-titulo" class={h2}>
+        Lo que más usamos <span class="text-rojo">en {zona.locativo}</span>
+      </h2>
+    </div>
+    <p class="text-gris max-w-[34ch] text-[19px] leading-[1.45] ancho:text-[21px]">Primero localizamos. Después abrimos solo donde está la fuga.</p>
+  </Celda>
+  <ul class:list={['grid gap-2', columnasInstrumentos[zona.instrumentos.length] ?? 'ancho:grid-cols-3']}>
+    {
+      zona.instrumentos.map((ins) => {
+        const foto = fotoDe(ins.slug)
+        return foto ? (
+          <li class="bg-celda-2 relative min-h-[340px] min-w-0 overflow-hidden ancho:min-h-[380px]">
+            <Image src={foto.src} alt={foto.alt} widths={[480, 800]} sizes="(min-width: 900px) 50vw, 100vw" class="absolute inset-0 size-full object-cover" />
+            <a
+              href={ins.href}
+              class="group absolute inset-0 flex flex-col justify-end gap-2 bg-linear-to-t from-[rgb(8_14_22/.85)] via-[rgb(8_14_22/.35)] to-transparent px-7 pt-24 pb-7 text-white no-underline"
+            >
+              <h3 class="font-archivo text-[40px] leading-none font-extrabold tracking-[-0.012em] [font-stretch:68%]">{ins.nombre}</h3>
+              <p class="text-[19px] leading-snug">{ins.lema}</p>
+              <span class="font-archivo mt-1 text-lg font-bold [font-stretch:84%] group-hover:underline">Cómo funciona →</span>
+            </a>
+          </li>
+        ) : (
+          <Celda as="li" class="flex min-h-[220px] ancho:min-h-[380px]">
+            <a href={ins.href} class="group flex w-full flex-col justify-end gap-3 px-7 py-9 no-underline ancho:px-9">
+              <h3 class="font-archivo text-marino group-hover:text-rojo text-[44px] leading-none font-extrabold tracking-[-0.012em] [font-stretch:68%] transition-colors">
+                {ins.nombre}
+              </h3>
+              <p class="max-w-[32ch] text-[19px] leading-[1.4] text-[#4a4843] ancho:text-[21px]">{ins.lema}</p>
+              <span class="font-archivo text-marino group-hover:text-rojo mt-1 text-lg font-bold [font-stretch:84%]">Cómo funciona →</span>
+            </a>
+          </Celda>
+        )
+      })
+    }
+  </ul>
+</section>
+
+{
+  comunidad && (
+    <section aria-labelledby="comunidades-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,470px)_minmax(0,1fr)]">
+      <Baldosa baldosa={florAzul} ancho={470} sizes="(min-width: 900px) 470px, 0px" class="hidden aspect-square ancho:block" />
+      <div
+        class="grid content-center gap-5 bg-[#4e626d] bg-cover bg-center px-6 py-12 ancho:py-11 ancho:pr-28 ancho:pl-16"
+        style={`background-image:url(${azul})`}
+      >
+        <h2 id="comunidades-titulo" class="font-archivo text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] text-[#f3eee3] [font-stretch:68%] ancho:text-[72px]">
+          ¿Llevas una comunidad o un negocio?
+        </h2>
+        <p class="max-w-[50ch] text-[20px] leading-[1.45] text-[#e4e9ec] ancho:text-[23px]">
+          Redes comunitarias, arquetas y saneamiento. Te contamos cómo trabajamos con comunidades, administradores de fincas y empresas.
+        </p>
+        <a href="/comunidades-y-empresas/" class="font-archivo inline-flex min-h-11 items-center text-[22px] font-bold text-[#f3eee3] [font-stretch:84%] hover:text-white">
+          Ver servicio para comunidades →
+        </a>
+      </div>
+    </section>
+  )
+}
+
+<section aria-labelledby="servicios-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,1fr)]">
+  <Celda class="grid content-center gap-4 px-6 py-10 ancho:px-11 ancho:py-12">
+    <span class={etiqueta}>Servicios</span>
+    <h2 id="servicios-titulo" class="font-archivo text-marino text-[40px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[52px]">
+      Qué hacemos en {zona.locativo}
+    </h2>
+    <ul class="mt-2 grid">
+      {
+        zona.servicios.map((s) => (
+          <li>
+            <a
+              href={s.href}
+              class="font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center text-[24px] leading-tight font-semibold no-underline [font-stretch:84%] ancho:text-[25px]"
+            >
+              {s.nombre} →
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Celda>
+  <Baldosa baldosa={florVerdeMostaza} ancho={420} sizes="(min-width: 900px) 25vw, 0px" class="hidden min-h-[300px] ancho:block" />
+  <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
+    <span class={etiqueta}>Experiencia</span>
+    <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">20 años</p>
+    <p class="text-gris text-[20px] leading-[1.35] ancho:text-[22px]">Nuestra experiencia nos avala.</p>
+  </Celda>
+</section>
+
+<Faq titulo={`Preguntas frecuentes en ${zona.locativo}`} preguntas={zona.faq} />
+
+<section aria-labelledby="cercanas-titulo" class="grid gap-2">
+  <Celda class="px-6 pt-10 pb-8 ancho:px-13 ancho:pt-11 ancho:pb-12">
+    <h2 id="cercanas-titulo" class={h2}>Zonas cercanas</h2>
+  </Celda>
+  <ul class="grid grid-cols-1 gap-2 ancho:grid-cols-4">
+    {
+      zona.cercanas.map((c) => (
+        <Celda as="li" class="flex">
+          <a href={c.href} class="group flex min-h-[150px] w-full flex-col justify-end gap-1 px-7 py-7 no-underline">
+            <span class="text-gris text-[15px]">Fontanero en</span>
+            <span class="font-archivo text-marino group-hover:text-rojo text-[36px] leading-none font-extrabold [font-stretch:68%] transition-colors">
+              {c.locativo} →
+            </span>
+          </a>
+        </Celda>
+      ))
+    }
+    <Celda as="li" class="flex">
+      <a href="/zonas/" class="group flex min-h-[150px] w-full flex-col justify-end gap-1 px-7 py-7 no-underline">
+        <span class="text-gris text-[15px]">Costa Tropical y Alpujarra</span>
+        <span class="font-archivo text-rojo group-hover:text-rojo-hover text-[36px] leading-none font-extrabold [font-stretch:68%] transition-colors">
+          Todas las zonas →
+        </span>
+      </a>
+    </Celda>
+  </ul>
+</section>
+
+<CierreWhatsApp localidad={zona.locativo} />
+
+<style>
+  .prosa :global(h2) {
+    font-family: var(--font-archivo);
+    font-stretch: 72%;
+    font-weight: 800;
+    letter-spacing: -0.012em;
+    line-height: 1;
+    color: var(--color-marino);
+    font-size: 34px;
+    margin: 2.6rem 0 1rem;
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+  .prosa :global(p) {
+    font-size: 19px;
+    line-height: 1.6;
+    max-width: 66ch;
+    margin: 0 0 1.1rem;
+  }
+  .prosa > :global(p:first-child) {
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--color-azul);
+  }
+  .prosa :global(a) {
+    color: var(--color-marino);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .prosa :global(a:hover) {
+    color: var(--color-rojo);
+  }
+  @media (min-width: 900px) {
+    .prosa :global(h2) {
+      font-size: 42px;
+    }
+  }
+</style>
