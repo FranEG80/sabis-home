@@ -2,24 +2,6 @@ import type { Miga } from '@/shared/application/dto/miga.type'
 import type { ZonaSlug } from '@/shared/domain/catalogo.type'
 import type { Business, Sede } from '@/shared/infrastructure/config/business.type'
 
-const ZONAS: ZonaSlug[] = [
-  'motril',
-  'salobrena',
-  'almunecar',
-  'la-herradura',
-  'castell-de-ferro',
-  'alpujarra',
-]
-
-const NOMBRES_ZONA: Record<ZonaSlug, string> = {
-  motril: 'Motril',
-  salobrena: 'Salobreña',
-  almunecar: 'Almuñécar',
-  'la-herradura': 'La Herradura',
-  'castell-de-ferro': 'Castell de Ferro',
-  alpujarra: 'Alpujarra',
-}
-
 const DIAS: Record<string, string[]> = {
   'Lunes a viernes': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
   'Lunes a sábado': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -27,9 +9,15 @@ const DIAS: Record<string, string[]> = {
   Domingos: ['Sunday'],
 }
 
+const diasSemana = (dias: string): string[] => {
+  const d = DIAS[dias]
+  if (!d) throw new Error(`horario.dias desconocido: «${dias}»`)
+  return d
+}
+
 const orgId = (site: string) => `${site}/#organizacion`
 const sedeId = (site: string, id: Sede['id']) => `${site}/#sede-${id}`
-const absoluta = (site: string, href: string) => (href.startsWith('http') ? href : `${site}${href}`)
+const absoluta = (site: string, href: string) => (/^https?:\/\//.test(href) ? href : `${site}${href}`)
 
 export const organizationLd = (b: Business, site: string): object => ({
   '@context': 'https://schema.org',
@@ -70,7 +58,7 @@ export const plumberLd = (
   areaServed: sede.zonasAtendidas.map((z) => ({ '@type': 'City', name: nombresZona[z] })),
   openingHoursSpecification: b.horario.map((h) => ({
     '@type': 'OpeningHoursSpecification',
-    dayOfWeek: DIAS[h.dias] ?? [],
+    dayOfWeek: diasSemana(h.dias),
     opens: h.abre,
     closes: h.cierra,
   })),
@@ -80,6 +68,7 @@ export const plumberLd = (
 export const serviceLd = (
   p: { nombre: string; descripcion: string; url: string },
   site: string,
+  nombresZona: Record<ZonaSlug, string>,
 ): object => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -87,7 +76,7 @@ export const serviceLd = (
   description: p.descripcion,
   url: absoluta(site, p.url),
   provider: { '@id': orgId(site) },
-  areaServed: ZONAS.map((z) => ({ '@type': 'City', name: NOMBRES_ZONA[z] })),
+  areaServed: Object.values(nombresZona).map((name) => ({ '@type': 'City', name })),
 })
 
 export const breadcrumbLd = (migas: Miga[], site: string): object => ({

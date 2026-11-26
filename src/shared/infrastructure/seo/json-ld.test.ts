@@ -87,9 +87,20 @@ describe('otros', () => {
     expect(ld.itemListElement[2].item).toBe('https://sabis.pro/servicios/fugas/')
   })
   it('serviceLd', () => {
-    const ld = j(serviceLd({ nombre: 'X', descripcion: 'Y', url: '/x/' }, site))
+    const ld = j(serviceLd({ nombre: 'X', descripcion: 'Y', url: '/x/' }, site, NOMBRE_ZONA))
     expect(ld.provider).toEqual({ '@id': 'https://sabis.pro/#organizacion' })
     expect(ld.areaServed).toHaveLength(6)
+  })
+  it('todos los horario.dias del negocio se mapean', () => {
+    const [sede] = business.sedes
+    const ld = j(plumberLd(business, sede, site, NOMBRE_ZONA))
+    ld.openingHoursSpecification.forEach((h: { dayOfWeek: string[] }) =>
+      expect(h.dayOfWeek.length).toBeGreaterThan(0),
+    )
+  })
+  it('horario.dias desconocido lanza error', () => {
+    const b = { ...business, horario: [{ dias: 'Fines de semana', abre: '08:00', cierra: '18:00' }] }
+    expect(() => plumberLd(b, business.sedes[0], site, NOMBRE_ZONA)).toThrow('Fines de semana')
   })
   it('faqLd', () => {
     const ld = j(faqLd([{ pregunta: 'p', respuesta: 'r' }]))

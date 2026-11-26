@@ -8,6 +8,6 @@ describe('pageTitle', () => {
     )
   })
   it('no duplica el sufijo', () => {
-    expect(pageTitle('Sabis Home | Fontanería')).toBe('Sabis Home | Fontanería')
+    expect(pageTitle('Fontanería | Sabis Home')).toBe('Fontanería | Sabis Home')
   })
 })
