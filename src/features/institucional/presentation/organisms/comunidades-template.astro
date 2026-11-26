@@ -7,6 +7,7 @@ import Celda from '@/components/ui/celda.astro'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import Faq from '@/components/ui/faq.astro'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
+import { experienciaDestacada } from '@/shared/domain/experiencia'
 import { CABECERA, ENLACE, ENTRADILLA, ETIQUETA, FRASE, H1, H2, H3, PORTADA, TEXTO } from '@/features/institucional/presentation/estilos'
 import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
 import florAzul from '@/assets/baldosas/flor-azul.jpg'
@@ -66,7 +67,7 @@ const trabajos = [
 const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
 ---
 
-<section aria-labelledby="comunidades-titulo" class="grid gap-2 ancho:min-h-[600px] ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="comunidades-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
   <Celda class={PORTADA}>
     <span class={ETIQUETA}>Comunidades y empresas</span>
     <h1 id="comunidades-titulo" class:list={[H1, 'text-[clamp(2.5rem,4.6vw,4.25rem)]!']}>
@@ -171,7 +172,7 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
   <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
     <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
       <span class={ETIQUETA}>Experiencia</span>
-      <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">{anios} años</p>
+      <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">{experienciaDestacada(anios)}</p>
       <p class="text-gris text-[20px] leading-[1.35] ancho:text-[22px]">En comunidades, casas y negocios de la costa.</p>
     </Celda>
     <Baldosa baldosa={estrellaOxblood} ancho={420} sizes="(min-width: 900px) 30vw, 0px" class="hidden min-h-[240px] ancho:block" />

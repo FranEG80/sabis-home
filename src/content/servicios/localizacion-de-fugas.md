@@ -29,7 +29,7 @@ Una fuga de agua oculta casi nunca está donde aparece la mancha. El agua corre 
 
 Romper a ciegas sale caro: se levanta medio baño, se encuentra la tubería sana, y hay que seguir abriendo. Con instrumentos de detección hacemos al revés. Escuchamos, medimos y recorremos la instalación desde fuera hasta acotar el punto. Lo marcamos en el suelo o en la pared y te lo enseñamos antes de tocar nada. El hueco que queda suele ser el de una o dos baldosas, y la obra posterior es pequeña.
 
-Llevamos 20 años de experiencia en fontanería y localización de fugas en la Costa Tropical y la Alpujarra. Esa experiencia nos dice que ningún instrumento sirve para todo. Por eso trabajamos con cinco y elegimos según el caso.
+Llevamos más de 20 años de experiencia en fontanería y localización de fugas en la Costa Tropical y la Alpujarra. Esa experiencia nos dice que ningún instrumento sirve para todo. Por eso trabajamos con cinco y elegimos según el caso.
 
 ## Los cinco instrumentos que usamos
 

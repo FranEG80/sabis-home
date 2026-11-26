@@ -5,6 +5,7 @@ import Baldosa from '@/components/ui/baldosa.astro'
 import Celda from '@/components/ui/celda.astro'
 import ServiciosLista from '@/features/home/presentation/servicios-lista.astro'
 import Zonas from '@/features/home/presentation/zonas.astro'
+import { experienciaDestacada } from '@/shared/domain/experiencia'
 import { CABECERA, ETIQUETA, FRASE, H2 } from '@/features/home/presentation/estilos'
 import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
 import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
@@ -23,7 +24,8 @@ const { servicios, zonas, anios } = Astro.props
     </div>
     <p class={FRASE}>Somos de aquí y trabajamos aquí. ¿Tienes un problema? Escríbenos y te lo solucionamos.</p>
   </Celda>
-  <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.29fr)]">
+  {/* En escritorio el mapa (6:5) se estrecha si hace falta para que la sección quepa en la ventana. */}
+  <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.29fr)] cabecera:grid-cols-[minmax(0,1fr)_min(56%,calc((100dvh-var(--alto-cabecera)-280px)*1.2))]">
     <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
       <div class="grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-2">
         <Celda class="grid content-center gap-3 px-6 py-8 ancho:px-7.5">
@@ -31,7 +33,7 @@ const { servicios, zonas, anios } = Astro.props
           <p
             class="font-archivo text-marino text-[56px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[clamp(64px,6.1vw,88px)]"
           >
-            {anios} años
+            {experienciaDestacada(anios)}
           </p>
           <p class="text-gris text-[19px] leading-[1.35] ancho:text-[22px]">Nuestra experiencia nos avala.</p>
         </Celda>

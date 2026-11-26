@@ -11,7 +11,7 @@ const { zonas } = Astro.props
 const listaZonas = new Intl.ListFormat('es', { type: 'conjunction' }).format(zonas)
 ---
 
-<section aria-labelledby="hero-titulo" class="grid gap-2 ancho:min-h-[642px] ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="hero-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:gap-8 ancho:py-16 ancho:pr-7 ancho:pl-13">
     <h1
       id="hero-titulo"

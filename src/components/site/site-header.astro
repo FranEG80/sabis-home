@@ -3,7 +3,7 @@ import { Image } from 'astro:assets'
 import { buildWhatsAppUrl, mensajeWhatsApp } from '@/shared/application/contact/whatsapp'
 import { business } from '@/shared/infrastructure/config/business'
 import logo from '@/assets/brand/logo-transparente.png'
-import { NAV } from '@/components/site/nav'
+import { NAV, segmentosDe } from '@/components/site/nav'
 import IconoWhatsApp from '@/components/ui/icono-whatsapp.astro'
 
 type Props = { localidad?: string }
@@ -20,22 +20,27 @@ const idSubmenu = (label: string) =>
 
 const enlaceNav =
   'font-archivo text-marino hover:text-rojo flex min-h-12 w-full items-center gap-1.5 px-5 text-[21px] font-semibold no-underline [font-stretch:84%] cabecera:min-h-11 cabecera:w-auto cabecera:px-0 cabecera:text-[17px] cabecera-xl:text-[21px]'
+const enlaceSubmenu =
+  'font-archivo text-marino hover:text-rojo flex min-h-11 items-center px-5 text-lg font-semibold no-underline [font-stretch:84%]'
+const separador = 'border-junta mt-2 border-t-2 pt-2'
+const subtitulo = 'text-gris block px-5 pt-1 pb-0.5 text-[13px] font-semibold tracking-[.2em] uppercase'
 ---
 
+{/* Alto: 56 px en móvil (logo 40 + 2 × 8) y 60 px en escritorio (logo 44 + 2 × 8); --alto-cabecera en global.css lo repite para el hero. */}
 <header
   data-menu
-  class="group grid grid-cols-[minmax(0,1fr)_auto] gap-2 cabecera:min-h-25 cabecera:grid-cols-[170px_minmax(0,1fr)_200px] cabecera-xl:grid-cols-[200px_minmax(0,1fr)_260px]"
+  class="group grid grid-cols-[minmax(0,1fr)_auto] gap-2 cabecera:min-h-15 cabecera:grid-cols-[150px_minmax(0,1fr)_200px] cabecera-xl:grid-cols-[180px_minmax(0,1fr)_240px]"
 >
-  <div class="bg-celda col-span-2 flex min-w-0 items-center px-5 py-3 [.js_&]:col-span-1 cabecera:col-span-1 cabecera:justify-center">
+  <div class="bg-celda col-span-2 flex min-w-0 items-center px-5 py-2 [.js_&]:col-span-1 cabecera:col-span-1 cabecera:justify-center">
     <a href="/" aria-label="Sabis Home, inicio" class="leading-none">
       <Image
         src={logo}
         alt="Sabis Home, fontanería y localización de fugas"
-        height={76}
-        widths={[126, 252]}
-        sizes="126px"
+        height={44}
+        widths={[73, 146]}
+        sizes="73px"
         loading="eager"
-        class="h-[60px] w-auto cabecera:h-[76px]"
+        class="h-10 w-auto cabecera:h-11"
       />
     </a>
   </div>
@@ -69,7 +74,7 @@ const enlaceNav =
   <nav
     id="menu-principal"
     aria-label="Principal"
-    class="bg-celda col-span-2 min-w-0 max-cabecera:[.js_header:not([data-estado=abierto])_&]:hidden cabecera:col-span-1 cabecera:flex cabecera:items-center cabecera:justify-center cabecera:px-5 cabecera:py-3"
+    class="bg-celda col-span-2 min-w-0 max-cabecera:[.js_header:not([data-estado=abierto])_&]:hidden cabecera:col-span-1 cabecera:flex cabecera:items-center cabecera:justify-center cabecera:px-5 cabecera:py-2"
   >
     <ul
       class="divide-junta flex flex-col divide-y py-2 cabecera:flex-row cabecera:flex-wrap cabecera:items-center cabecera:justify-center cabecera:gap-x-6 cabecera:divide-y-0 cabecera:py-0 cabecera-xl:gap-x-[38px]"
@@ -105,16 +110,32 @@ const enlaceNav =
                 id={idSubmenu(item.label)}
                 class="pb-3 pl-5 [.js_&]:hidden [.js_[aria-expanded=true]+&]:block cabecera:[html:not(.js)_&]:hidden cabecera:[html:not(.js)_li:is(:hover,:focus-within)>&]:block cabecera:border-junta cabecera:absolute cabecera:top-full cabecera:left-1/2 cabecera:z-30 cabecera:mt-2 cabecera:w-max cabecera:min-w-64 cabecera:-translate-x-1/2 cabecera:border-8 cabecera:bg-celda cabecera:py-3 cabecera:pl-0 cabecera:shadow-[0_18px_40px_rgb(28_27_26/0.18)]"
               >
-                {item.hijos.map((hijo) => (
-                  <li>
-                    <a
-                      href={hijo.href}
-                      class="font-archivo text-marino hover:text-rojo flex min-h-11 items-center px-5 text-lg font-semibold no-underline [font-stretch:84%]"
-                    >
-                      {hijo.label}
-                    </a>
-                  </li>
-                ))}
+                {segmentosDe(item.hijos).map((tramo, i) =>
+                  tramo.grupo ? (
+                    <li class:list={[i > 0 && separador]}>
+                      <span id={`${idSubmenu(item.label)}-${i}`} class={subtitulo}>
+                        {tramo.grupo}
+                      </span>
+                      <ul aria-labelledby={`${idSubmenu(item.label)}-${i}`}>
+                        {tramo.enlaces.map((hijo) => (
+                          <li>
+                            <a href={hijo.href} class={enlaceSubmenu}>
+                              {hijo.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  ) : (
+                    tramo.enlaces.map((hijo, j) => (
+                      <li class:list={[i > 0 && j === 0 && separador]}>
+                        <a href={hijo.href} class={enlaceSubmenu}>
+                          {hijo.label}
+                        </a>
+                      </li>
+                    ))
+                  ),
+                )}
               </ul>
             </li>
           ) : (
@@ -135,7 +156,7 @@ const enlaceNav =
     rel="noopener"
     class="bg-marino-boton hover:bg-marino font-archivo hidden items-center justify-center gap-3 px-6 text-[21px] font-bold text-white no-underline transition-colors duration-250 ease-[cubic-bezier(.16,1,.3,1)] [font-stretch:82%] cabecera:flex"
   >
-    <IconoWhatsApp tamano={30} />
+    <IconoWhatsApp tamano={26} />
     WhatsApp
   </a>
 </header>

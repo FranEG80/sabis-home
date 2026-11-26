@@ -17,17 +17,19 @@ const { zonas, sedes } = Astro.props
 const grupos = [
   {
     id: 'costa-tropical',
+    etiqueta: 'Comarca',
     titulo: 'Costa Tropical',
-    texto: 'De La Herradura a Castell de Ferro: pisos, casas, apartamentos y urbanizaciones junto al mar.',
-    zonas: zonas.filter((z) => z.comarca === 'Costa Tropical'),
-    baldosas: [florRojaAzul],
+    texto: 'De La Herradura a Motril: pisos, casas, apartamentos y urbanizaciones junto al mar.',
+    zonas: zonas.filter((z) => z.principal),
+    baldosas: [florRojaAzul, estrellaVerde],
   },
   {
-    id: 'alpujarra',
-    titulo: 'Alpujarra',
-    texto: 'Cortijos, casas rurales y pueblos de montaña, con depósitos y tramos largos de tubería.',
-    zonas: zonas.filter((z) => z.comarca === 'Alpujarra'),
-    baldosas: [estrellaVerde, estrellaOxblood],
+    id: 'otras-zonas',
+    etiqueta: 'También vamos',
+    titulo: 'Otras zonas',
+    texto: 'Castell de Ferro y los cortijos y pueblos de la Alpujarra, con depósitos y tramos largos de tubería.',
+    zonas: zonas.filter((z) => !z.principal),
+    baldosas: [estrellaOxblood],
   },
 ]
 
@@ -35,7 +37,7 @@ const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
 const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
 ---
 
-<section aria-labelledby="zonas-titulo" class="grid gap-2 ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="zonas-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:py-16 ancho:pr-8 ancho:pl-13">
     <span class={etiqueta}>Zonas</span>
     <h1 id="zonas-titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
@@ -49,8 +51,8 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
       <WhatsAppBoton />
     </div>
   </Celda>
-  <Celda class="grid content-center p-4 ancho:p-8">
-    <ZonaMapa zonas={zonas} />
+  <Celda class="grid content-center p-0">
+    <ZonaMapa zonas={zonas} prioritario sizes="(min-width: 1440px) 760px, (min-width: 900px) 53vw, 100vw" />
   </Celda>
 </section>
 
@@ -59,7 +61,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
     <section aria-labelledby={g.id} class="grid gap-2">
       <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
         <div class="grid gap-3.5">
-          <span class={etiqueta}>Comarca</span>
+          <span class={etiqueta}>{g.etiqueta}</span>
           <h2 id={g.id} class={h2}>
             {g.titulo}
           </h2>

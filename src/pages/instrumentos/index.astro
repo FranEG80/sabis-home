@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/base-layout.astro'
 import InstrumentosIndexTemplate from '@/features/instrumentos/presentation/organisms/instrumentos-index-template.astro'
 import { getInstrumentosModule } from '@/features/instrumentos/infrastructure/di/instrumentos-container'
 import { hrefServicio } from '@/shared/domain/catalogo.constants'
+import { business } from '@/shared/infrastructure/config/business'
 import { breadcrumbLd } from '@/shared/infrastructure/seo/json-ld'
 import { pageTitle } from '@/shared/infrastructure/seo/meta'
 
@@ -21,5 +22,5 @@ const migas = [
   migas={migas}
   jsonLd={[breadcrumbLd(migas, site)]}
 >
-  <InstrumentosIndexTemplate instrumentos={instrumentos} hrefLocalizacion={hrefServicio('localizacion-de-fugas')} />
+  <InstrumentosIndexTemplate instrumentos={instrumentos} hrefLocalizacion={hrefServicio('localizacion-de-fugas')} anios={business.experienciaAnios} />
 </BaseLayout>

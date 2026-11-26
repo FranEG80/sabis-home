@@ -66,3 +66,12 @@ describe('contenido publicado', () => {
     expect(buscarProhibidos(readFileSync(fichero, 'utf8'))).toEqual([])
   })
 })
+
+describe('cifra de experiencia', () => {
+  // Dato destacado «+20 años» (experienciaDestacada) y en texto «más de 20 años» (experienciaEnTexto): nunca «20 años» a secas.
+  const SIN_MATIZ = /(?<!\+|más de )\b\d+ años/
+
+  it.each(ficheros.map((f) => [rel(f), f]))('%s no escribe la cifra de años a secas', (_, fichero) => {
+    expect(readFileSync(fichero, 'utf8')).not.toMatch(SIN_MATIZ)
+  })
+})

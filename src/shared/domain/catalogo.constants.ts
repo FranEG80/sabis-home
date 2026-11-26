@@ -9,6 +9,14 @@ export const NOMBRE_ZONA = {
   alpujarra: 'Alpujarra',
 } as const satisfies Record<ZonaSlug, string>
 
+/** Zonas principales: las del mapa de baldosas de la Costa Tropical, en el orden en que se listan. */
+export const ZONAS_PRINCIPALES = ['motril', 'salobrena', 'almunecar', 'la-herradura'] as const satisfies readonly ZonaSlug[]
+/** Zonas que también atendemos, listadas aparte («Otras zonas»). */
+export const ZONAS_OTRAS = ['castell-de-ferro', 'alpujarra'] as const satisfies readonly ZonaSlug[]
+/** Orden de todas las zonas: primero las principales. */
+export const ORDEN_ZONAS: readonly ZonaSlug[] = [...ZONAS_PRINCIPALES, ...ZONAS_OTRAS]
+export const esZonaPrincipal = (slug: ZonaSlug): boolean => (ZONAS_PRINCIPALES as readonly ZonaSlug[]).includes(slug)
+
 export const NOMBRE_SERVICIO = {
   'localizacion-de-fugas': 'Localización de fugas',
   reparaciones: 'Reparaciones',

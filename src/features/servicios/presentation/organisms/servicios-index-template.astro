@@ -4,6 +4,7 @@ import type { BaseServicioDTO, ServicioResumenDTO } from '@/features/servicios/a
 import Baldosa from '@/components/ui/baldosa.astro'
 import Celda from '@/components/ui/celda.astro'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
+import { experienciaEnTexto } from '@/shared/domain/experiencia'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 import ServicioBases from '@/features/servicios/presentation/molecules/servicio-bases.astro'
 import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
@@ -11,8 +12,8 @@ import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
 import baldosaLevantada from '@/assets/fotos/baldosa-levantada-tuberia.jpg'
 import geofonoCascos from '@/assets/fotos/geofono-cascos.jpg'
 
-type Props = { servicios: ServicioResumenDTO[]; bases: BaseServicioDTO[] }
-const { servicios, bases } = Astro.props
+type Props = { servicios: ServicioResumenDTO[]; bases: BaseServicioDTO[]; anios: number }
+const { servicios, bases, anios } = Astro.props
 
 const destacado = servicios.find((s) => s.destacado)
 const resto = servicios.filter((s) => !s.destacado)
@@ -21,7 +22,7 @@ const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
 const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
 ---
 
-<section aria-labelledby="servicios-titulo" class="grid gap-2 ancho:min-h-[560px] ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="servicios-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:py-16 ancho:pr-8 ancho:pl-13">
     <span class={etiqueta}>Servicios</span>
     <h1 id="servicios-titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
@@ -85,7 +86,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
       <span class={etiqueta}>Además</span>
       <h2 id="resto-titulo" class={h2}>Qué más <span class="text-rojo">hacemos</span></h2>
     </div>
-    <p class="text-gris max-w-[36ch] text-[19px] leading-[1.45] ancho:text-[21px]">Llevamos 20 años de experiencia. Nuestra experiencia nos avala.</p>
+    <p class="text-gris max-w-[36ch] text-[19px] leading-[1.45] ancho:text-[21px]">Llevamos {experienciaEnTexto(anios)} de experiencia. Nuestra experiencia nos avala.</p>
   </Celda>
   <ul class="grid gap-2 ancho:grid-cols-3">
     {

@@ -7,6 +7,7 @@ import {
   LEMA_INSTRUMENTO,
   NOMBRE_INSTRUMENTO,
   NOMBRE_SERVICIO,
+  esZonaPrincipal,
   hrefInstrumento,
   hrefServicio,
   hrefZona,
@@ -20,6 +21,7 @@ const resumen = (d: Pick<ZonaFrontmatter, 'slug' | 'nombre' | 'comarca'>): ZonaR
   nombre: d.nombre,
   locativo: nombreLocativo(d.slug),
   comarca: d.comarca,
+  principal: esZonaPrincipal(d.slug),
   href: hrefZona(d.slug),
 })
 

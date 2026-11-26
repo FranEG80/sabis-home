@@ -28,5 +28,5 @@ const jsonLd = [plumberLd(business, sede, site, NOMBRE_ZONA), breadcrumbLd(migas
 ---
 
 <BaseLayout title={pageTitle(zona.titulo)} description={zona.descripcion} canonicalPath={zona.href} migas={migas} jsonLd={jsonLd} localidad={zona.locativo}>
-  <ZonaTemplate zona={zona} />
+  <ZonaTemplate zona={zona} anios={business.experienciaAnios} />
 </BaseLayout>

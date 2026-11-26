@@ -42,4 +42,4 @@ La fontanería suele ir acompañada de albañilería, alicatado o pintura. Si lo
 
 Al terminar probamos la instalación, comprobamos que no hay pérdidas y te explicamos cómo queda. Si más adelante quieres tenerla controlada, también hacemos [mantenimiento](/servicios/mantenimiento/).
 
-Llevamos 20 años de experiencia en fontanería en la Costa Tropical y la Alpujarra. Escríbenos por WhatsApp con tu pueblo y lo que quieres renovar, y te contamos cómo lo haríamos.
+Llevamos más de 20 años de experiencia en fontanería en la Costa Tropical y la Alpujarra. Escríbenos por WhatsApp con tu pueblo y lo que quieres renovar, y te contamos cómo lo haríamos.

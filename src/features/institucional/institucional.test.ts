@@ -13,6 +13,7 @@ const zona = (slug: SedeDTO['zonas'][number]['slug'], nombre: string) => ({
   nombre,
   locativo: nombre,
   comarca: 'Costa Tropical' as const,
+  principal: true,
   href: `/fontanero-${slug}/`,
 })
 const SEDES: SedeDTO[] = [
@@ -63,7 +64,9 @@ describe('páginas institucionales', () => {
       hrefZonas: '/zonas/',
     })
     expect(html).toContain('Somos de aquí y')
-    expect(html).toContain('20 años')
+    expect(html).toContain('+20 años')
+    expect(html).toContain('más de 20 años')
+    expect(html).not.toMatch(/(?<![+]|más de )20 años/)
     expect(html.match(/Nuestra experiencia nos avala/g)).toHaveLength(1)
     expect(html).not.toMatch(CALLES)
     expect(html).not.toMatch(/tel:|mailto:/)
@@ -75,6 +78,7 @@ describe('páginas institucionales', () => {
     expect(html).toContain('href="/fontanero-la-herradura/"')
     expect(html).toContain('href="/instrumentos/camara-de-arquetas/"')
     expect(html).toContain('Arquetas sin localizar')
+    expect(html).toContain('+20 años')
     expect(html).not.toMatch(/tel:|mailto:/)
     expect(texto(html)).not.toMatch(PROHIBIDO)
   })

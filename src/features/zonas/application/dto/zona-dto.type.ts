@@ -8,6 +8,8 @@ export type ZonaResumenDTO = {
   /** El nombre tras «en»: «Motril», «la Alpujarra». */
   locativo: string
   comarca: Comarca
+  /** Zona principal (mapa de la Costa Tropical) u «otra zona». */
+  principal: boolean
   href: string
 }
 

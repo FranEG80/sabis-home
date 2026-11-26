@@ -57,4 +57,4 @@ En los locales del centro, de Playa Granada o del Varadero, muchos problemas vie
 
 Encontrar la fuga es la mitad. Luego la [reparamos](/servicios/reparaciones/), dejamos el hueco lo más pequeño posible y te explicamos qué ha pasado y qué conviene vigilar. Si la instalación está muy castigada, te contamos las opciones para renovarla con una [instalación nueva de fontanería](/servicios/instalaciones-de-fontaneria/), por tramos y sin prisas. Y si tienes una casa o un local que quieres tener controlado, también hacemos [mantenimiento](/servicios/mantenimiento/).
 
-Llevamos 20 años de experiencia en fontanería y localización de fugas. Si estás en Motril y notas algo raro, escríbenos por WhatsApp, cuéntanos tu barrio y qué notas, y lo miramos.
+Llevamos más de 20 años de experiencia en fontanería y localización de fugas. Si estás en Motril y notas algo raro, escríbenos por WhatsApp, cuéntanos tu barrio y qué notas, y lo miramos.

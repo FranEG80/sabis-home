@@ -4,6 +4,7 @@ import matter from 'gray-matter'
 import { describe, expect, it } from 'vitest'
 import { zonaSchema } from '@/features/zonas/application/schemas/zona-schema'
 import { validate } from '@/shared/application/validation/validation'
+import { ORDEN_ZONAS } from '@/shared/domain/catalogo.constants'
 
 const DIR = join(process.cwd(), 'src/content/zonas')
 const SLUGS = ['motril', 'salobrena', 'almunecar', 'la-herradura', 'castell-de-ferro', 'alpujarra']
@@ -48,6 +49,11 @@ describe('contenido de las zonas', () => {
     const r = validate(zonaSchema, zona.data)
     expect(r.ok ? null : r.fieldErrors).toBeNull()
     expect(zona.data.slug).toBe(slug)
+  })
+
+  it('el campo «orden» lista primero las zonas principales (ORDEN_ZONAS)', () => {
+    const porOrden = [...zonas].sort((a, b) => a.data.orden - b.data.orden).map((z) => z.fichero)
+    expect(porOrden).toEqual([...ORDEN_ZONAS])
   })
 
   it.each(SLUGS)('%s tiene un cuerpo de al menos 350 palabras', (slug) => {

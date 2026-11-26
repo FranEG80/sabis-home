@@ -39,4 +39,4 @@ Empezamos por mirar la instalación contigo. Al terminar te contamos qué hemos 
 
 Si en la revisión aparece algo que hay que arreglar, nos encargamos de la [reparación](/servicios/reparaciones/). Si la instalación ya no da más de sí, te proponemos renovarla.
 
-Llevamos 20 años de experiencia en fontanería en la Costa Tropical y la Alpujarra. Escríbenos por WhatsApp con tu pueblo y el tipo de casa o local, y te contamos cómo lo haríamos.
+Llevamos más de 20 años de experiencia en fontanería en la Costa Tropical y la Alpujarra. Escríbenos por WhatsApp con tu pueblo y el tipo de casa o local, y te contamos cómo lo haríamos.

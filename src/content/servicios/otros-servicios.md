@@ -42,4 +42,4 @@ Hacemos trabajos de climatización relacionados con el agua y la vivienda, como 
 
 Terrazas, cubiertas planas, jardineras y duchas de obra que filtran al piso de abajo. Antes de impermeabilizar comprobamos que la humedad no viene de una tubería: con el [medidor de humedad](/instrumentos/medidor-de-humedad/) vemos hasta dónde llega y si está activa, y con la [termografía](/instrumentos/termografia/) vemos por dónde avanza. Si es una fuga, primero la [localizamos](/servicios/localizacion-de-fugas/) y la [reparamos](/servicios/reparaciones/); impermeabilizar encima de una tubería rota solo esconde el problema.
 
-Llevamos 20 años trabajando en casas de la Costa Tropical y la Alpujarra. Escríbenos por WhatsApp con tu pueblo y lo que necesitas, y te decimos con claridad si es un trabajo que hacemos.
+Llevamos más de 20 años trabajando en casas de la Costa Tropical y la Alpujarra. Escríbenos por WhatsApp con tu pueblo y lo que necesitas, y te decimos con claridad si es un trabajo que hacemos.

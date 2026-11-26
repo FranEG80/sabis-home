@@ -7,6 +7,7 @@ import Celda from '@/components/ui/celda.astro'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 import ZonaSede from '@/features/zonas/presentation/molecules/zona-sede.astro'
+import { experienciaDestacada, experienciaEnTexto } from '@/shared/domain/experiencia'
 import { CABECERA, ENLACE, ENTRADILLA, ETIQUETA, FRASE, H1, H2, H3, PORTADA, TEXTO } from '@/features/institucional/presentation/estilos'
 import florAzul from '@/assets/baldosas/flor-azul.jpg'
 import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
@@ -35,7 +36,7 @@ const pasos = [
 ]
 ---
 
-<section aria-labelledby="nosotros-titulo" class="grid gap-2 ancho:min-h-[560px] ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="nosotros-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
   <Celda class={PORTADA}>
     <span class={ETIQUETA}>Nosotros</span>
     <h1 id="nosotros-titulo" class={H1}>
@@ -67,7 +68,7 @@ const pasos = [
     <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
       <span class={ETIQUETA}>Experiencia</span>
       <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">
-        {anios} años
+        {experienciaDestacada(anios)}
       </p>
       <p class="text-gris text-[20px] leading-[1.35] ancho:text-[22px]">Nuestra experiencia nos avala.</p>
     </Celda>
@@ -78,7 +79,7 @@ const pasos = [
     <div class="prosa mt-6">
       <h2 id="experiencia-titulo">Fontaneros de la costa de Granada</h2>
       <p>
-        Llevamos {anios} años arreglando fontanería en esta tierra: pisos en Motril, casas de pueblo en Salobreña, apartamentos en
+        Llevamos {experienciaEnTexto(anios)} arreglando fontanería en esta tierra: pisos en Motril, casas de pueblo en Salobreña, apartamentos en
         Almuñécar, urbanizaciones en La Herradura y cortijos en la Alpujarra.
       </p>
       <p>

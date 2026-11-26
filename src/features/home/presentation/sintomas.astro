@@ -78,11 +78,11 @@ const sizes = '(min-width: 900px) 17vw, 50vw'
     </div>
     <p class={FRASE}>Si te suena alguno, escríbenos y lo miramos.</p>
   </Celda>
-  <ul class="grid grid-cols-2 gap-2 ancho:grid-cols-6 ancho:grid-rows-[250px_230px_230px]">
+  <ul class="grid grid-cols-2 gap-2 ancho:grid-cols-6 ancho:grid-rows-[250px_230px_230px] cabecera:grid-rows-[210px_200px_200px]">
     {
       SINTOMAS.map((s, i) => (
         <>
-          <Celda as="li" class:list={['flex min-h-[190px] flex-col justify-between gap-5 px-5 py-7 ancho:px-8 ancho:py-8.5', s.clase]}>
+          <Celda as="li" class:list={['flex min-h-[190px] flex-col justify-between gap-5 px-5 py-7 ancho:px-8 ancho:py-8.5 cabecera:py-6', s.clase]}>
             <svg
               viewBox={s.viewBox}
               fill="none"

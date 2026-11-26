@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/base-layout.astro'
 import InstrumentoTemplate from '@/features/instrumentos/presentation/organisms/instrumento-template.astro'
 import { getInstrumentosModule } from '@/features/instrumentos/infrastructure/di/instrumentos-container'
 import type { InstrumentoSlug } from '@/shared/domain/catalogo.type'
+import { business } from '@/shared/infrastructure/config/business'
 import { breadcrumbLd, faqLd } from '@/shared/infrastructure/seo/json-ld'
 import { pageTitle } from '@/shared/infrastructure/seo/meta'
 
@@ -24,5 +25,5 @@ const jsonLd = [breadcrumbLd(migas, site), faqLd(instrumento.faq)]
 ---
 
 <BaseLayout title={pageTitle(instrumento.titulo)} description={instrumento.descripcion} canonicalPath={instrumento.href} migas={migas} jsonLd={jsonLd}>
-  <InstrumentoTemplate instrumento={instrumento} />
+  <InstrumentoTemplate instrumento={instrumento} anios={business.experienciaAnios} />
 </BaseLayout>

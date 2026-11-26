@@ -7,6 +7,7 @@ import Boton from '@/components/ui/boton.astro'
 import Celda from '@/components/ui/celda.astro'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import Faq from '@/components/ui/faq.astro'
+import { experienciaDestacada } from '@/shared/domain/experiencia'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 import ZonaSede from '@/features/zonas/presentation/molecules/zona-sede.astro'
 import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
@@ -23,8 +24,8 @@ import maletinGeofono from '@/assets/fotos/maletin-geofono.jpg'
 import pantallaTermografica from '@/assets/fotos/pantalla-termografica.jpg'
 import sondaGeofono from '@/assets/fotos/sonda-geofono-camino.jpg'
 
-type Props = { zona: ZonaDTO }
-const { zona } = Astro.props
+type Props = { zona: ZonaDTO; anios: number }
+const { zona, anios } = Astro.props
 
 type Foto = { src: ImageMetadata; alt: string; encuadre?: string }
 const FOTOS = {
@@ -79,7 +80,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
 const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibold [font-stretch:84%] ancho:text-[32px]'
 ---
 
-<section aria-labelledby="zona-titulo" class="grid gap-2 ancho:min-h-[600px] ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="zona-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:py-16 ancho:pr-8 ancho:pl-13">
     <span class={etiqueta}>{zona.comarca}</span>
     <h1
@@ -248,7 +249,7 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
   <Baldosa baldosa={florVerdeMostaza} ancho={420} sizes="(min-width: 900px) 25vw, 0px" class="hidden min-h-[300px] ancho:block" />
   <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
     <span class={etiqueta}>Experiencia</span>
-    <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">20 años</p>
+    <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">{experienciaDestacada(anios)}</p>
     <p class="text-gris text-[20px] leading-[1.35] ancho:text-[22px]">Nuestra experiencia nos avala.</p>
   </Celda>
 </section>

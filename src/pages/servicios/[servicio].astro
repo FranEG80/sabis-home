@@ -4,6 +4,7 @@ import ServicioTemplate from '@/features/servicios/presentation/organisms/servic
 import { getServiciosModule } from '@/features/servicios/infrastructure/di/servicios-container'
 import { NOMBRE_ZONA } from '@/shared/domain/catalogo.constants'
 import type { ServicioSlug } from '@/shared/domain/catalogo.type'
+import { business } from '@/shared/infrastructure/config/business'
 import { breadcrumbLd, faqLd, serviceLd } from '@/shared/infrastructure/seo/json-ld'
 import { pageTitle } from '@/shared/infrastructure/seo/meta'
 
@@ -29,5 +30,5 @@ const jsonLd = [
 ---
 
 <BaseLayout title={pageTitle(servicio.titulo)} description={servicio.descripcion} canonicalPath={servicio.href} migas={migas} jsonLd={jsonLd}>
-  <ServicioTemplate servicio={servicio} />
+  <ServicioTemplate servicio={servicio} anios={business.experienciaAnios} />
 </BaseLayout>

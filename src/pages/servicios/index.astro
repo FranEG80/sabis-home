@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/base-layout.astro'
 import ServiciosIndexTemplate from '@/features/servicios/presentation/organisms/servicios-index-template.astro'
 import { getServiciosModule } from '@/features/servicios/infrastructure/di/servicios-container'
+import { business } from '@/shared/infrastructure/config/business'
 import { breadcrumbLd } from '@/shared/infrastructure/seo/json-ld'
 import { pageTitle } from '@/shared/infrastructure/seo/meta'
 
@@ -21,5 +22,5 @@ const migas = [
   migas={migas}
   jsonLd={[breadcrumbLd(migas, site)]}
 >
-  <ServiciosIndexTemplate servicios={servicios} bases={bases} />
+  <ServiciosIndexTemplate servicios={servicios} bases={bases} anios={business.experienciaAnios} />
 </BaseLayout>

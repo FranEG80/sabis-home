@@ -7,6 +7,7 @@ import Boton from '@/components/ui/boton.astro'
 import Celda from '@/components/ui/celda.astro'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import Faq from '@/components/ui/faq.astro'
+import { experienciaDestacada } from '@/shared/domain/experiencia'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 import ServicioBases from '@/features/servicios/presentation/molecules/servicio-bases.astro'
 import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
@@ -21,8 +22,8 @@ import maletinCamara from '@/assets/fotos/maletin-camara-inspeccion.jpg'
 import pantallaTermografica from '@/assets/fotos/pantalla-termografica.jpg'
 import sondaGeofono from '@/assets/fotos/sonda-geofono-camino.jpg'
 
-type Props = { servicio: ServicioDTO }
-const { servicio } = Astro.props
+type Props = { servicio: ServicioDTO; anios: number }
+const { servicio, anios } = Astro.props
 
 type Foto = { src: ImageMetadata; alt: string; encuadre?: string }
 const FOTOS = {
@@ -108,7 +109,7 @@ const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
 const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
 ---
 
-<section aria-labelledby="servicio-titulo" class="grid gap-2 ancho:min-h-[600px] ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="servicio-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:py-16 ancho:pr-8 ancho:pl-13">
     <span class={etiqueta}>{servicio.destacado ? 'Servicio principal' : 'Servicio'}</span>
     <h1
@@ -155,7 +156,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
   <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
     <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
       <span class={etiqueta}>Experiencia</span>
-      <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">20 años</p>
+      <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">{experienciaDestacada(anios)}</p>
       <p class="text-gris text-[20px] leading-[1.35] ancho:text-[22px]">Nuestra experiencia nos avala.</p>
     </Celda>
     <div

@@ -1,69 +1,102 @@
 ---
+import { Image } from 'astro:assets'
 import type { ZonaResumenDTO } from '@/features/zonas/application/dto/zona-dto.type'
+import type { ZonaSlug } from '@/shared/domain/catalogo.type'
+import mapaCosta from '@/assets/fotos/mapa-costa-baldosas.jpg'
 
-type Props = { zonas: ZonaResumenDTO[]; class?: string }
-const { zonas, class: clase } = Astro.props
+/**
+ * Mapa en baldosas de la Costa Tropical (lienzo B, bloque de zonas), a sangre y en proporción 6:5.
+ * Cada zona principal lleva una diana y su nombre en la posición del lienzo, y enlaza a su página.
+ * El slot va encima del mapa: en móvil por encima, desde `ancho` superpuesto arriba a la izquierda.
+ */
+type Props = { zonas: ZonaResumenDTO[]; prioritario?: boolean; sizes?: string; class?: string }
+const {
+  zonas,
+  prioritario = false,
+  sizes = '(min-width: 1440px) 800px, (min-width: 900px) 56vw, 100vw',
+  class: clase,
+} = Astro.props
 
-// Esquema propio, no a escala: posiciones aproximadas por longitud y latitud.
-// `ancla` coloca la etiqueta respecto al punto.
-type Punto = { x: number; y: number; ancla: 'arriba' | 'arriba-izquierda' | 'abajo' | 'izquierda' | 'derecha' }
-const PUNTOS: Record<string, Punto> = {
-  'la-herradura': { x: 100, y: 312, ancla: 'abajo' },
-  almunecar: { x: 150, y: 314, ancla: 'arriba-izquierda' },
-  salobrena: { x: 243, y: 302, ancla: 'arriba' },
-  motril: { x: 308, y: 302, ancla: 'abajo' },
-  'castell-de-ferro': { x: 455, y: 322, ancla: 'arriba' },
-  alpujarra: { x: 400, y: 150, ancla: 'derecha' },
+// Posición (% del mapa) de la diana y lado de la etiqueta, copiados del lienzo. `clara`: etiqueta sobre el mar.
+type Marca = { x: number; y: number; lado: 'arriba' | 'derecha' | 'abajo'; clara?: boolean }
+const MARCAS: Partial<Record<ZonaSlug, Marca>> = {
+  'la-herradura': { x: 16.4, y: 69.8, lado: 'abajo', clara: true },
+  almunecar: { x: 28.8, y: 70.4, lado: 'arriba' },
+  salobrena: { x: 56.1, y: 65.6, lado: 'arriba' },
+  // Motril, algo desplazada a la derecha para no rozar «Salobreña» en móvil.
+  motril: { x: 73.5, y: 65.8, lado: 'derecha' },
 }
-const puntos = zonas.flatMap((z) => (PUNTOS[z.slug] ? [{ ...PUNTOS[z.slug], nombre: z.nombre }] : []))
-const etiqueta = (p: Punto) =>
-  ({
-    arriba: { x: p.x, y: p.y - 22, anchor: 'middle' },
-    'arriba-izquierda': { x: p.x + 12, y: p.y - 22, anchor: 'end' },
-    abajo: { x: p.x, y: p.y + 42, anchor: 'middle' },
-    izquierda: { x: p.x - 22, y: p.y + 8, anchor: 'end' },
-    derecha: { x: p.x + 22, y: p.y + 8, anchor: 'start' },
-  })[p.ancla]
-const descripcion = `Mapa de la costa de Granada y la Alpujarra con las zonas donde trabajamos: ${zonas.map((z) => z.nombre).join(', ')}.`
+const marcas = zonas.flatMap((z) => {
+  const marca = z.principal ? MARCAS[z.slug] : undefined
+  return marca ? [{ ...marca, zona: z }] : []
+})
+const nombres = new Intl.ListFormat('es', { type: 'conjunction' }).format(marcas.map((m) => m.zona.nombre))
+const alt = `Mapa en azulejos de la Costa Tropical, con la tierra en verde y el mar en azul, que marca ${nombres}.`
 
-const costa =
-  'M0 0H600V328L560 333L505 339L455 336L410 330L362 325L330 320L306 316L276 318L244 316L214 321L182 327L150 329L124 333L100 327L72 321L36 318L0 316Z'
+const marca = {
+  // El enlace es la etiqueta; la diana cuelga de él justo en el punto del mapa.
+  arriba: 'flex items-end pb-5 -translate-x-1/2 -translate-y-full',
+  derecha: 'flex items-end pb-5 -translate-x-[30%] -translate-y-full',
+  abajo: 'flex items-start pt-5 -translate-x-[35%]',
+}
+const diana = {
+  arriba: 'bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2',
+  derecha: 'bottom-0 left-[30%] -translate-x-1/2 translate-y-1/2',
+  abajo: 'top-0 left-[35%] -translate-x-1/2 -translate-y-1/2',
+}
+const texto = {
+  oscura: 'text-marino [text-shadow:0_1px_0_rgb(242_240_235/.7),0_0_6px_rgb(242_240_235/.55)]',
+  clara: 'text-[#f4f1e8] [text-shadow:0_1px_2px_rgb(8_20_36/.6)]',
+}
 ---
 
-<svg viewBox="0 70 600 350" role="img" aria-label={descripcion} class:list={['block h-auto w-full', clase]}>
-  <rect width="600" height="420" fill="#c9d4dc"></rect>
-  <path d={costa} fill="#e7e3da"></path>
-  <path d={costa.replace('M0 0H600V328', 'M600 328')} fill="none" stroke="#1e3550" stroke-opacity=".35" stroke-width="1.5"></path>
-  <g fill="none" stroke="#77736b" stroke-opacity=".45" stroke-width="1.2">
-    <path d="M190 120c40-30 80-40 130-30s90 0 140-20 80-10 110 5"></path>
-    <path d="M220 165c35-20 75-25 120-18s95 5 140-12 70-5 100 10"></path>
-    <path d="M170 220c50-18 100-15 150-8s100 0 150-14 80-2 110 12"></path>
-  </g>
-  <ellipse cx="420" cy="150" rx="150" ry="62" fill="none" stroke="#a8322a" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="6 6"></ellipse>
-  <text x="300" y="395" text-anchor="middle" fill="#1e3550" fill-opacity=".7" font-family="var(--font-figtree)" font-size="16" font-style="italic">Mar Mediterráneo</text>
-  <text x="32" y="102" fill="#5a5853" font-family="var(--font-figtree)" font-size="14" font-weight="600" letter-spacing="2.8">COSTA DE GRANADA</text>
+<div class:list={['@container grid', clase]}>
   {
-    puntos.map((p) => {
-      const e = etiqueta(p)
-      return (
-        <g>
-          <circle cx={p.x} cy={p.y} r="9" fill="#f2f0eb" stroke="#a8322a" stroke-width="3.5"></circle>
-          <circle cx={p.x} cy={p.y} r="2.6" fill="#a8322a"></circle>
-          <text
-            x={e.x}
-            y={e.y}
-            text-anchor={e.anchor}
-            fill="#0f2c4f"
-            font-family="var(--font-archivo)"
-            font-size="22"
-            font-weight="800"
-            class="text-[28px] ancho:text-[22px]"
-            style="font-stretch: 72%"
-          >
-            {p.nombre}
-          </text>
-        </g>
-      )
-    })
+    Astro.slots.has('default') && (
+      <div class="relative z-10 px-5 pt-8 pb-5 ancho:pointer-events-none ancho:col-start-1 ancho:row-start-1 ancho:self-start ancho:pt-[4.25cqw] ancho:pr-[5cqw] ancho:pb-0 ancho:pl-[6cqw]">
+        <slot />
+      </div>
+    )
   }
-</svg>
+  <div class="relative aspect-[6/5] w-full overflow-hidden ancho:col-start-1 ancho:row-start-1">
+    <Image
+      src={mapaCosta}
+      alt={alt}
+      widths={[480, 800, 1200, 1440]}
+      sizes={sizes}
+      loading={prioritario ? 'eager' : 'lazy'}
+      fetchpriority={prioritario ? 'high' : undefined}
+      class="absolute inset-0 size-full object-cover"
+    />
+    {
+      marcas.map((m) => (
+        <a
+          href={m.zona.href}
+          class:list={[
+            'font-archivo absolute min-h-11 text-[max(19px,3.25cqw)] leading-none font-extrabold whitespace-nowrap no-underline [font-stretch:72%]',
+            'hover:underline hover:decoration-2 hover:underline-offset-[.12em] focus-visible:bg-celda/90 focus-visible:text-marino focus-visible:outline-offset-0 focus-visible:[text-shadow:none]',
+            marca[m.lado],
+            m.clara ? texto.clara : texto.oscura,
+          ]}
+          style={`left:${m.x}%;top:${m.y}%`}
+        >
+          <span class="sr-only">Fontanero en </span>
+          {m.zona.nombre}
+          <svg
+            viewBox="0 0 40 40"
+            aria-hidden="true"
+            focusable="false"
+            fill="none"
+            stroke="#a8322a"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            class:list={['absolute size-[max(26px,3.75cqw)]', diana[m.lado]]}
+          >
+            <circle cx="20" cy="20" r="10" fill="#f2f0eb" fill-opacity=".9" />
+            <path d="M20 2v10M20 28v10M2 20h10M28 20h10" />
+          </svg>
+        </a>
+      ))
+    }
+  </div>
+</div>

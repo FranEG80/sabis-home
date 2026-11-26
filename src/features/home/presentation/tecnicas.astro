@@ -18,8 +18,13 @@ const fotos = conFoto.map((instrumento, i) => {
 })
 const mosaico = (await getImage({ src: florAzulMostaza, width: 480 })).src
 const titulo = 'font-archivo leading-none font-extrabold tracking-[-0.012em] [font-stretch:68%]'
-// Toda la tarjeta enlaza a la página del instrumento.
-const enlace = 'no-underline after:absolute after:inset-0 hover:underline hover:decoration-2 hover:underline-offset-[.12em]'
+// Toda la tarjeta enlaza a la página del instrumento: el foco se dibuja en el ::after, que cubre la tarjeta entera,
+// hacia dentro (offset negativo) para que no lo tape la junta; el enlace en sí no lleva contorno.
+const enlace =
+  'no-underline after:absolute after:inset-0 hover:underline hover:decoration-2 hover:underline-offset-[.12em] focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-6'
+// Blanco sobre la foto; rojo de foco sobre la celda clara.
+const focoFoto = 'focus-visible:after:outline-white'
+const focoCelda = 'focus-visible:after:outline-foco'
 ---
 
 <section aria-labelledby="tecnicas-titulo" class="grid gap-2">
@@ -32,7 +37,8 @@ const enlace = 'no-underline after:absolute after:inset-0 hover:underline hover:
     </div>
     <p class={FRASE}>Usamos la que mejor encaja con cada avería.</p>
   </Celda>
-  <div class="grid gap-2 ancho:min-h-[900px] ancho:grid-cols-[minmax(0,.86fr)_minmax(0,2.06fr)]">
+  {/* En escritorio el cuadrante se ajusta a la ventana (entre 640 y 900 px) para que la sección quepa en una pantalla. */}
+  <div class="grid gap-2 ancho:min-h-[900px] ancho:grid-cols-[minmax(0,.86fr)_minmax(0,2.06fr)] cabecera:min-h-0 cabecera:h-[clamp(640px,calc(100dvh-280px),900px)]">
     <div
       aria-hidden="true"
       class="bg-celda-2 hidden bg-size-[100%_auto] bg-top bg-repeat-y ancho:block"
@@ -42,7 +48,7 @@ const enlace = 'no-underline after:absolute after:inset-0 hover:underline hover:
     <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] ancho:grid-rows-2">
       {
         fotos.map(({ instrumento, foto, posicion }) => (
-          <article class:list={['bg-celda-2 relative isolate flex min-h-[320px] min-w-0 flex-col justify-end overflow-hidden', posicion]}>
+          <article class:list={['bg-celda-2 relative isolate flex min-h-[320px] min-w-0 cabecera:min-h-0 flex-col justify-end overflow-hidden', posicion]}>
             <Image
               src={foto.src}
               alt={foto.alt}
@@ -52,7 +58,7 @@ const enlace = 'no-underline after:absolute after:inset-0 hover:underline hover:
             />
             <div class="grid gap-1.5 bg-linear-to-t from-[rgb(8_14_22/.85)] to-transparent px-6 pt-24 pb-6 text-white ancho:px-7.5 ancho:pb-6.5">
               <h3 class:list={[titulo, 'text-[36px] ancho:text-[40px]']}>
-                <a href={instrumento.href} class:list={[enlace, 'text-white']}>
+                <a href={instrumento.href} class:list={[enlace, focoFoto, 'text-white']}>
                   {instrumento.nombre}
                 </a>
               </h3>
@@ -64,9 +70,9 @@ const enlace = 'no-underline after:absolute after:inset-0 hover:underline hover:
       <div class="grid gap-2 ancho:col-start-2 ancho:row-start-2 ancho:grid-rows-2">
         {
           sinFoto.map((instrumento) => (
-            <Celda as="article" class="group relative grid content-end gap-3 px-6 py-9 ancho:px-9 ancho:py-10">
+            <Celda as="article" class="group relative grid content-end gap-3 px-6 py-9 ancho:px-9 ancho:py-10 cabecera:gap-2 cabecera:py-6">
               <h3 class:list={[titulo, 'text-marino group-hover:text-rojo text-[40px] transition-colors ancho:text-[clamp(38px,3.2vw,46px)]']}>
-                <a href={instrumento.href} class={enlace}>
+                <a href={instrumento.href} class:list={[enlace, focoCelda]}>
                   {instrumento.nombre}
                 </a>
               </h3>
