@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import InstrumentosIndexTemplate from '@/features/instrumentos/presentation/organisms/instrumentos-index-template.astro'
+import { getInstrumentosModule } from '@/features/instrumentos/infrastructure/di/instrumentos-container'
+import { hrefServicio } from '@/shared/domain/catalogo.constants'
+import { breadcrumbLd } from '@/shared/infrastructure/seo/json-ld'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+
+const instrumentos = await getInstrumentosModule().queries.listar()
+const site = Astro.site?.origin ?? 'https://sabis.pro'
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Cómo localizamos', href: '/instrumentos/' },
+]
+---
+
+<BaseLayout
+  title={pageTitle('Cómo localizamos la fuga antes de abrir')}
+  description="Geófono, gas trazador, termografía, cámara de arquetas y medidor de humedad: así localizamos la fuga antes de abrir en la Costa Tropical."
+  canonicalPath="/instrumentos/"
+  migas={migas}
+  jsonLd={[breadcrumbLd(migas, site)]}
+>
+  <InstrumentosIndexTemplate instrumentos={instrumentos} hrefLocalizacion={hrefServicio('localizacion-de-fugas')} />
+</BaseLayout>

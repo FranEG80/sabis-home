@@ -1,0 +1,162 @@
+---
+import { Image, getImage } from 'astro:assets'
+import type { InstrumentoDTO } from '@/features/instrumentos/application/dto/instrumento-dto.type'
+import Baldosa from '@/components/ui/baldosa.astro'
+import Boton from '@/components/ui/boton.astro'
+import Celda from '@/components/ui/celda.astro'
+import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
+import Faq from '@/components/ui/faq.astro'
+import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
+import InstrumentoTarjeta from '@/features/instrumentos/presentation/molecules/instrumento-tarjeta.astro'
+import { fotoInstrumento } from '@/features/instrumentos/presentation/fotos-instrumento'
+import florAzul from '@/assets/baldosas/flor-azul.jpg'
+import florAzulMostaza from '@/assets/baldosas/flor-azul-mostaza.jpg'
+import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
+
+type Props = { instrumento: InstrumentoDTO }
+const { instrumento } = Astro.props
+
+const portada = fotoInstrumento(instrumento.foto)
+const suelo = portada ? undefined : (await getImage({ src: florAzul, width: 400 })).src
+const mosaico = (await getImage({ src: florAzulMostaza, width: 480 })).src
+
+// Usos en dos columnas: si quedan impares, una baldosa cierra la fila.
+const usoImpar = instrumento.cuandoSeUsa.length % 2 === 1
+
+// Servicios, junto a su cabecera: uno ocupa la celda entera; varios, en dos columnas.
+const columnasServicios = instrumento.servicios.length > 1 ? 'sm:grid-cols-2' : ''
+
+const ARTICULO: Record<string, string> = { termografia: 'la', 'camara-de-arquetas': 'la' }
+const conArticulo = `${ARTICULO[instrumento.slug] ?? 'el'} ${instrumento.nombre.charAt(0).toLowerCase()}${instrumento.nombre.slice(1)}`
+
+const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
+const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
+const dosCifras = (n: number) => String(n).padStart(2, '0')
+---
+
+<section aria-labelledby="instrumento-titulo" class="grid gap-2 ancho:min-h-[600px] ancho:grid-cols-[.87fr_1fr]">
+  <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:py-16 ancho:pr-8 ancho:pl-13">
+    <span class={etiqueta}>Cómo localizamos</span>
+    <div class="grid gap-4">
+      <h1 id="instrumento-titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
+        {instrumento.nombre}
+      </h1>
+      <p class="font-archivo text-rojo max-w-[24ch] text-[28px] leading-[1.1] font-bold [font-stretch:76%] ancho:text-[34px]">
+        {instrumento.lema}
+      </p>
+    </div>
+    <p class="max-w-[38ch] text-[20px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">{instrumento.entradilla}</p>
+    <div class="flex flex-wrap gap-4">
+      <WhatsAppBoton />
+      <Boton href="#usos" variante="contorno">Cuándo lo usamos →</Boton>
+    </div>
+  </Celda>
+  {
+    portada ? (
+      <Celda secundaria class="min-h-[300px]">
+        <Image
+          src={portada.src}
+          alt={portada.alt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1440px) 750px, (min-width: 900px) 53vw, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class:list={['absolute inset-0 size-full object-cover', portada.encuadre]}
+        />
+      </Celda>
+    ) : (
+      <div
+        aria-hidden="true"
+        class="bg-celda-2 min-h-[240px] bg-size-[50%_auto] bg-repeat ancho:bg-size-[33.333%_auto]"
+        style={`background-image:url(${suelo})`}
+      />
+    )
+  }
+</section>
+
+<section aria-label={instrumento.nombre} class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
+  <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
+    <span class={etiqueta}>{instrumento.nombre}</span>
+    <div class="prosa mt-6" set:html={instrumento.html} />
+  </Celda>
+  <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
+    <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
+      <span class={etiqueta}>Experiencia</span>
+      <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">20 años</p>
+      <p class="text-gris text-[20px] leading-[1.35] ancho:text-[22px]">Nuestra experiencia nos avala.</p>
+    </Celda>
+    <div
+      aria-hidden="true"
+      class="bg-celda-2 hidden min-h-[320px] bg-size-[100%_auto] bg-top bg-repeat-y ancho:block"
+      style={`background-image:url(${mosaico})`}
+    >
+    </div>
+  </div>
+</section>
+
+<section id="usos" aria-labelledby="usos-titulo" class="grid scroll-mt-4 gap-2">
+  <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
+    <div class="grid gap-3.5">
+      <span class={etiqueta}>Cuándo lo usamos</span>
+      <h2 id="usos-titulo" class={h2}>En qué <span class="text-rojo">averías</span></h2>
+    </div>
+    <p class="text-gris max-w-[36ch] text-[19px] leading-[1.45] ancho:text-[21px]">{instrumento.paraQue}</p>
+  </Celda>
+  <ol class="grid gap-2 ancho:grid-cols-2">
+    {
+      instrumento.cuandoSeUsa.map((uso, i) => (
+        <Celda as="li" class="grid content-start gap-4 px-7 py-9 ancho:grid-cols-[auto_1fr] ancho:items-baseline ancho:gap-7 ancho:px-9 ancho:py-11">
+          <span aria-hidden="true" class="font-archivo text-rojo text-[56px] leading-[.8] font-extrabold [font-stretch:68%] tabular-nums">
+            {dosCifras(i + 1)}
+          </span>
+          <p class="text-tinta max-w-[40ch] text-[20px] leading-[1.45] ancho:text-[22px]">{uso}</p>
+        </Celda>
+      ))
+    }
+    {
+      usoImpar && (
+        <li aria-hidden="true" class="hidden ancho:block">
+          <Baldosa baldosa={florVerdeMostaza} ancho={460} sizes="(min-width: 900px) 50vw, 0px" class="size-full min-h-[160px]" />
+        </li>
+      )
+    }
+  </ol>
+</section>
+
+<section aria-labelledby="servicios-titulo" class="grid gap-2 ancho:grid-cols-[.87fr_1fr]">
+  <Celda class="grid content-end gap-3.5 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
+    <span class={etiqueta}>Servicios</span>
+    <h2 id="servicios-titulo" class={h2}>Dónde lo <span class="text-rojo">usamos</span></h2>
+  </Celda>
+  <ul class:list={['grid gap-2', columnasServicios]}>
+    {
+      instrumento.servicios.map((s) => (
+        <Celda as="li" class="flex">
+          <a href={s.href} class="group flex min-h-[120px] w-full flex-col justify-end gap-1 px-7 py-7 no-underline ancho:min-h-[150px]">
+            <span class="text-gris text-[15px]">Servicio</span>
+            <span class="font-archivo text-marino group-hover:text-rojo text-[34px] leading-none font-extrabold [font-stretch:68%] transition-colors">
+              {s.nombre} →
+            </span>
+          </a>
+        </Celda>
+      ))
+    }
+  </ul>
+</section>
+
+<section aria-labelledby="otros-titulo" class="grid gap-2">
+  <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
+    <div class="grid gap-3.5">
+      <span class={etiqueta}>Cómo localizamos</span>
+      <h2 id="otros-titulo" class={h2}>Otros <span class="text-rojo">instrumentos</span></h2>
+    </div>
+    <p class="text-gris max-w-[34ch] text-[19px] leading-[1.45] ancho:text-[21px]">Muchas veces combinamos dos para confirmar el punto.</p>
+  </Celda>
+  <ul class="grid gap-2 ancho:grid-cols-2 cabecera-xl:grid-cols-4">
+    {instrumento.otros.map((i) => <InstrumentoTarjeta instrumento={i} sizes="(min-width: 1400px) 25vw, (min-width: 900px) 50vw, 100vw" />)}
+  </ul>
+</section>
+
+<Faq titulo={`Preguntas sobre ${conArticulo}`} preguntas={instrumento.faq} />
+
+<CierreWhatsApp />

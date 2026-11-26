@@ -1,0 +1,105 @@
+---
+import { Image, getImage } from 'astro:assets'
+import type { InstrumentoResumenDTO } from '@/features/instrumentos/application/dto/instrumento-dto.type'
+import Baldosa from '@/components/ui/baldosa.astro'
+import Boton from '@/components/ui/boton.astro'
+import Celda from '@/components/ui/celda.astro'
+import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
+import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
+import InstrumentoTarjeta from '@/features/instrumentos/presentation/molecules/instrumento-tarjeta.astro'
+import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
+import estrellaVerde from '@/assets/baldosas/estrella-verde.jpg'
+import florAzulMostaza from '@/assets/baldosas/flor-azul-mostaza.jpg'
+import maletinGeofono from '@/assets/fotos/maletin-geofono.jpg'
+
+type Props = { instrumentos: InstrumentoResumenDTO[]; hrefLocalizacion: string }
+const { instrumentos, hrefLocalizacion } = Astro.props
+
+// Baldosas al final para que la retícula cierre en filas de tres.
+const huecos = (3 - (instrumentos.length % 3)) % 3
+const baldosas = [estrellaOxblood, estrellaVerde].slice(0, huecos)
+const mosaico = (await getImage({ src: florAzulMostaza, width: 480 })).src
+
+const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
+const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
+---
+
+<section aria-labelledby="instrumentos-titulo" class="grid gap-2 ancho:min-h-[560px] ancho:grid-cols-[.87fr_1fr]">
+  <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:py-16 ancho:pr-8 ancho:pl-13">
+    <span class={etiqueta}>Cómo localizamos</span>
+    <h1 id="instrumentos-titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
+      Cómo localizamos la fuga <span class="text-rojo">antes de abrir</span>
+    </h1>
+    <p class="max-w-[38ch] text-[20px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">
+      Escuchamos, medimos y recorremos la instalación desde fuera hasta dar con el punto. Después abrimos solo ahí. Una baldosa, no medio
+      suelo.
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <WhatsAppBoton />
+      <Boton href="#instrumentos" variante="contorno">Ver los instrumentos →</Boton>
+    </div>
+  </Celda>
+  <Celda secundaria class="min-h-[300px]">
+    <Image
+      src={maletinGeofono}
+      alt="Maletín abierto con el geófono amarillo, cascos verdes, cables y varilla"
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 1440px) 750px, (min-width: 900px) 53vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 size-full object-cover"
+    />
+  </Celda>
+</section>
+
+<section id="instrumentos" aria-labelledby="lista-titulo" class="grid scroll-mt-4 gap-2">
+  <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
+    <div class="grid gap-3.5">
+      <span class={etiqueta}>Instrumentos</span>
+      <h2 id="lista-titulo" class={h2}>Cinco formas de encontrar <span class="text-rojo">la fuga</span></h2>
+    </div>
+    <p class="text-gris max-w-[34ch] text-[19px] leading-[1.45] ancho:text-[21px]">Usamos la que mejor encaja con cada avería.</p>
+  </Celda>
+  <ul class="grid gap-2 ancho:grid-cols-3">
+    {instrumentos.map((i) => <InstrumentoTarjeta instrumento={i} />)}
+    {
+      baldosas.map((b) => (
+        <li aria-hidden="true" class="hidden ancho:block">
+          <Baldosa baldosa={b} ancho={460} sizes="(min-width: 900px) 33vw, 0px" class="size-full min-h-[380px]" />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<section aria-labelledby="eleccion-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
+  <Celda class="grid content-start gap-6 px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
+    <span class={etiqueta}>Cómo elegimos</span>
+    <h2 id="eleccion-titulo" class={h2}>Ningún instrumento <span class="text-rojo">sirve para todo</span></h2>
+    <div class="prosa">
+      <p>Cada uno responde a una pregunta distinta. El medidor de humedad nos dice hacia dónde mirar. El geófono y el gas trazador buscan la rotura en tuberías de presión. La termografía sigue el agua caliente. La cámara de arquetas entra en el saneamiento.</p>
+      <p>Muchas veces combinamos dos para confirmar el punto antes de marcarlo. Cuando lo tenemos, te lo enseñamos y abrimos solo ahí.</p>
+    </div>
+    <a
+      href={hrefLocalizacion}
+      class="font-archivo text-rojo hover:text-rojo-hover inline-flex min-h-11 items-center self-start text-[22px] font-bold [font-stretch:84%]"
+    >
+      Ver el servicio de localización de fugas →
+    </a>
+  </Celda>
+  <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
+    <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
+      <span class={etiqueta}>Experiencia</span>
+      <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">20 años</p>
+      <p class="text-gris text-[20px] leading-[1.35] ancho:text-[22px]">Nuestra experiencia nos avala.</p>
+    </Celda>
+    <div
+      aria-hidden="true"
+      class="bg-celda-2 hidden min-h-[240px] bg-size-[100%_auto] bg-top bg-repeat-y ancho:block"
+      style={`background-image:url(${mosaico})`}
+    >
+    </div>
+  </div>
+</section>
+
+<CierreWhatsApp />

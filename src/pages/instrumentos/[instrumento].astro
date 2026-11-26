@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import InstrumentoTemplate from '@/features/instrumentos/presentation/organisms/instrumento-template.astro'
+import { getInstrumentosModule } from '@/features/instrumentos/infrastructure/di/instrumentos-container'
+import type { InstrumentoSlug } from '@/shared/domain/catalogo.type'
+import { breadcrumbLd, faqLd } from '@/shared/infrastructure/seo/json-ld'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+
+export async function getStaticPaths() {
+  const instrumentos = await getInstrumentosModule().queries.listar()
+  return instrumentos.map((i) => ({ params: { instrumento: i.slug }, props: { slug: i.slug } }))
+}
+
+const { slug } = Astro.props as { slug: InstrumentoSlug }
+const instrumento = await getInstrumentosModule().queries.obtener(slug)
+if (!instrumento) throw new Error(`Instrumento sin contenido: ${slug}`)
+const site = Astro.site?.origin ?? 'https://sabis.pro'
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Cómo localizamos', href: '/instrumentos/' },
+  { nombre: instrumento.nombre, href: instrumento.href },
+]
+const jsonLd = [breadcrumbLd(migas, site), faqLd(instrumento.faq)]
+---
+
+<BaseLayout title={pageTitle(instrumento.titulo)} description={instrumento.descripcion} canonicalPath={instrumento.href} migas={migas} jsonLd={jsonLd}>
+  <InstrumentoTemplate instrumento={instrumento} />
+</BaseLayout>
