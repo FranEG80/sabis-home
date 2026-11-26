@@ -4,7 +4,7 @@ nombre: Alpujarra
 comarca: Alpujarra
 titulo: Fontanero en la Alpujarra · Localización de fugas
 descripcion: Fontanero en la Alpujarra. Fugas en cortijos y casas rurales, depósitos y tramos largos de tubería enterrada, localizadas antes de abrir zanja.
-entradilla: En un cortijo de la Alpujarra, la tubería puede recorrer cientos de metros desde el depósito hasta la casa. Buscar una fuga cavando a ciegas no tiene sentido; la localizamos con instrumentos y abrimos solo el punto.
+entradilla: En un cortijo de la Alpujarra, la tubería puede recorrer cientos de metros. Localizamos la fuga con instrumentos y abrimos solo el punto.
 enfoque: Cortijos y casas rurales con depósito propio y muchos metros de tubería enterrada.
 publico: particulares
 sede: motril

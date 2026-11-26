@@ -4,7 +4,7 @@ nombre: La Herradura
 comarca: Costa Tropical
 titulo: Fontanero en La Herradura · Localización de fugas
 descripcion: Fontanería para comunidades y urbanizaciones de La Herradura. Redes comunitarias, arquetas y saneamiento, con la avería localizada antes de abrir.
-entradilla: En las urbanizaciones de La Herradura, una fuga en la red común la pagan todos los vecinos. Trabajamos con comunidades y administradores para encontrarla con instrumentos y abrir solo donde está.
+entradilla: En las urbanizaciones de La Herradura, una fuga en la red común la pagan todos los vecinos. La encontramos con instrumentos y abrimos solo ahí.
 enfoque: Redes comunitarias, arquetas y saneamiento para comunidades, presidentes y administradores de fincas.
 publico: comunidades
 sede: almunecar

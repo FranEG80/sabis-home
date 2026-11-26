@@ -3,7 +3,7 @@ slug: instalaciones-de-fontaneria
 nombre: Instalaciones de fontanería
 titulo: Instalaciones de fontanería en la Costa Tropical
 descripcion: Instalaciones de fontanería nuevas y renovaciones en la Costa Tropical. Baños, cocinas, redes de agua y saneamiento, por tramos si lo necesitas.
-entradilla: Renovamos la instalación de tu casa o hacemos una nueva. Baños, cocinas, redes de agua y saneamiento, con el trazado pensado para el día de mañana.
+entradilla: Renovamos la instalación de tu casa o hacemos una nueva. Baños, cocinas, redes de agua y saneamiento, pensando en el día de mañana.
 destacado: false
 instrumentos:
   - camara-de-arquetas

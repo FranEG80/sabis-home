@@ -6,6 +6,7 @@ import Boton from '@/components/ui/boton.astro'
 import Celda from '@/components/ui/celda.astro'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import Faq from '@/components/ui/faq.astro'
+import ProsaDesplegable from '@/components/ui/prosa-desplegable.astro'
 import { experienciaDestacada } from '@/shared/domain/experiencia'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 import InstrumentoTarjeta from '@/features/instrumentos/presentation/molecules/instrumento-tarjeta.astro'
@@ -36,7 +37,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
 ---
 
 <section aria-labelledby="instrumento-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
-  <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:py-16 ancho:pr-8 ancho:pl-13">
+  <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-10 ancho:gap-7 ancho:py-16 ancho:pr-8 ancho:pl-13">
     <span class={etiqueta}>Cómo localizamos</span>
     <div class="grid gap-4">
       <h1 id="instrumento-titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
@@ -46,7 +47,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
         {instrumento.lema}
       </p>
     </div>
-    <p class="max-w-[38ch] text-[20px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">{instrumento.entradilla}</p>
+    <p data-resumen class="max-w-[38ch] text-[18px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">{instrumento.entradilla}</p>
     <div class="flex flex-wrap gap-4">
       <WhatsAppBoton />
       <Boton href="#usos" variante="contorno">Cuándo lo usamos →</Boton>
@@ -78,7 +79,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
 <section aria-label={instrumento.nombre} class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
   <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
     <span class={etiqueta}>{instrumento.nombre}</span>
-    <div class="prosa mt-6" set:html={instrumento.html} />
+    <ProsaDesplegable html={instrumento.html} class="mt-6" />
   </Celda>
   <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
     <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
@@ -145,6 +146,8 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
   </ul>
 </section>
 
+<Faq titulo={`Preguntas sobre ${conArticulo}`} preguntas={instrumento.faq} />
+
 <section aria-labelledby="otros-titulo" class="grid gap-2">
   <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
     <div class="grid gap-3.5">
@@ -157,7 +160,5 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
     {instrumento.otros.map((i) => <InstrumentoTarjeta instrumento={i} sizes="(min-width: 1400px) 25vw, (min-width: 900px) 50vw, 100vw" />)}
   </ul>
 </section>
-
-<Faq titulo={`Preguntas sobre ${conArticulo}`} preguntas={instrumento.faq} />
 
 <CierreWhatsApp />

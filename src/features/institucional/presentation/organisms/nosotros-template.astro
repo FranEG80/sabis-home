@@ -5,6 +5,7 @@ import Baldosa from '@/components/ui/baldosa.astro'
 import Boton from '@/components/ui/boton.astro'
 import Celda from '@/components/ui/celda.astro'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
+import SaberMas from '@/components/ui/saber-mas.astro'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 import ZonaSede from '@/features/zonas/presentation/molecules/zona-sede.astro'
 import { experienciaDestacada, experienciaEnTexto } from '@/shared/domain/experiencia'
@@ -42,9 +43,8 @@ const pasos = [
     <h1 id="nosotros-titulo" class={H1}>
       Somos de aquí y <span class="text-rojo">trabajamos aquí</span>
     </h1>
-    <p class={ENTRADILLA}>
-      Sabis Home es fontanería y localización de fugas en la costa de Granada. Trabajamos en la Costa Tropical y la Alpujarra desde
-      nuestras bases de Motril y Almuñécar.
+    <p data-resumen class={ENTRADILLA}>
+      Fontanería y localización de fugas en la Costa Tropical y la Alpujarra, desde nuestras bases de Motril y Almuñécar.
     </p>
     <div class="flex flex-wrap gap-4">
       <WhatsAppBoton />
@@ -82,17 +82,23 @@ const pasos = [
         Llevamos {experienciaEnTexto(anios)} arreglando fontanería en esta tierra: pisos en Motril, casas de pueblo en Salobreña, apartamentos en
         Almuñécar, urbanizaciones en La Herradura y cortijos en la Alpujarra.
       </p>
-      <p>
-        Conocemos cómo se construye aquí. Tuberías empotradas bajo suelos de baldosa hidráulica, tramos largos enterrados entre un
-        depósito y la casa, saneamientos en ladera con poca caída. Saber dónde suele estar el problema nos ahorra tiempo y te ahorra
-        obra.
-      </p>
-      <p>
-        Hacemos de todo dentro de la fontanería: localización de fugas, reparaciones, mantenimiento e instalaciones. Trabajamos para
-        particulares, comunidades de propietarios, administradores de fincas y negocios.
-      </p>
-      <p>Sabis Home es el nombre comercial de {razonSocial}</p>
     </div>
+    <div class="border-junta mt-6 border-b-2">
+      <SaberMas titulo="Cómo se construye aquí" nivel="h3">
+        <p>
+          Conocemos cómo se construye aquí. Tuberías empotradas bajo suelos de baldosa hidráulica, tramos largos enterrados entre un
+          depósito y la casa, saneamientos en ladera con poca caída. Saber dónde suele estar el problema nos ahorra tiempo y te ahorra
+          obra.
+        </p>
+      </SaberMas>
+      <SaberMas titulo="Qué hacemos y para quién" nivel="h3">
+        <p>
+          Hacemos de todo dentro de la fontanería: localización de fugas, reparaciones, mantenimiento e instalaciones. Trabajamos para
+          particulares, comunidades de propietarios, administradores de fincas y negocios.
+        </p>
+      </SaberMas>
+    </div>
+    <p class="text-gris mt-6 text-[17px] leading-[1.5]">Sabis Home es el nombre comercial de {razonSocial}</p>
   </Celda>
 </section>
 

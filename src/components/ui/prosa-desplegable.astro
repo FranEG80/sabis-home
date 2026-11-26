@@ -1,0 +1,27 @@
+---
+import SaberMas from '@/components/ui/saber-mas.astro'
+import { seccionesProsa } from '@/components/ui/secciones-prosa'
+
+/**
+ * Texto largo de Markdown ya renderizado: lo que va antes del primer H2 queda a la vista y cada H2 pasa a
+ * ser un desplegable «Saber más» con su sección dentro. No se borra nada: todo sigue en el HTML.
+ */
+type Props = { html: string; class?: string }
+const { html, class: clase } = Astro.props
+const { entrada, secciones } = seccionesProsa(html)
+---
+
+<div class={clase}>
+  {entrada && <div class="prosa" set:html={entrada} />}
+  {
+    secciones.length > 0 && (
+      <div class:list={['border-junta border-b-2', entrada && 'mt-6']}>
+        {secciones.map((s) => (
+          <SaberMas titulo={s.titulo} id={s.id}>
+            <Fragment set:html={s.cuerpo} />
+          </SaberMas>
+        ))}
+      </div>
+    )
+  }
+</div>

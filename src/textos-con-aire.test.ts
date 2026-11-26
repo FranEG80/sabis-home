@@ -1,0 +1,88 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+/**
+ * Textos con aire (opción A del cliente): en las páginas de texto largo, resumen corto arriba con el botón de
+ * WhatsApp, y el texto largo en desplegables «Saber más» que siguen en el HTML.
+ * Se comprueba sobre `dist/` (lo construye `pnpm verify` antes de los tests).
+ */
+const dist = join(process.cwd(), 'dist')
+const hayDist = existsSync(join(dist, 'index.html'))
+
+/** ~4 líneas de la entradilla en móvil (375 px, 18 px de cuerpo). */
+const MAX_RESUMEN = 150
+
+const html = (archivo: string) => readFileSync(join(dist, archivo), 'utf8')
+const texto = (h: string) =>
+  h
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+const enCarpeta = (carpeta: string) =>
+  readdirSync(join(dist, carpeta))
+    .filter((f) => f.endsWith('.html'))
+    .map((f) => `${carpeta}/${f}`)
+
+const paginas = () => [
+  ...readdirSync(dist).filter((f) => /^fontanero-.+\.html$/.test(f)),
+  ...enCarpeta('servicios'),
+  ...enCarpeta('instrumentos'),
+  'comunidades-y-empresas.html',
+  'nosotros.html',
+]
+
+describe.skipIf(!hayDist)('textos con aire (dist/)', () => {
+  it('cubre las 6 zonas, 5 servicios, 5 instrumentos, comunidades y nosotros', () => {
+    const p = paginas()
+    expect(p.filter((f) => f.startsWith('fontanero-'))).toHaveLength(6)
+    expect(p.filter((f) => f.startsWith('servicios/'))).toHaveLength(5)
+    expect(p.filter((f) => f.startsWith('instrumentos/'))).toHaveLength(5)
+  })
+
+  it('cada página tiene un resumen corto en el hero, junto al botón de WhatsApp', () => {
+    for (const archivo of paginas()) {
+      const h = html(archivo)
+      const hero = h.match(/<section[^>]*>[\s\S]*?<h1[\s\S]*?<\/section>/)?.[0] ?? ''
+      const resumenes = [...hero.matchAll(/<p[^>]*data-resumen[^>]*>([\s\S]*?)<\/p>/g)]
+      expect(resumenes, archivo).toHaveLength(1)
+      expect(texto(resumenes[0][1]).length, `${archivo}: ${texto(resumenes[0][1])}`).toBeLessThanOrEqual(MAX_RESUMEN)
+      expect(hero, archivo).toContain('https://wa.me/34744475415')
+    }
+  })
+
+  it('cada página tiene al menos un desplegable «Saber más», cerrado y con su texto en el HTML', () => {
+    for (const archivo of paginas()) {
+      const h = html(archivo)
+      const desplegables = [...h.matchAll(/<details[^>]*data-saber-mas[^>]*>([\s\S]*?)<\/details>/g)]
+      expect(desplegables.length, archivo).toBeGreaterThan(0)
+      for (const [abierto, dentro] of desplegables) {
+        expect(abierto, archivo).not.toMatch(/<details[^>]*\sopen/)
+        const summary = dentro.match(/<summary[^>]*>([\s\S]*?)<\/summary>/)?.[1] ?? ''
+        expect(texto(summary), archivo).toMatch(/^Saber más/)
+        expect(texto(dentro.replace(/<summary[\s\S]*?<\/summary>/, '')).length, archivo).toBeGreaterThan(80)
+      }
+    }
+  })
+
+  it('zonas, servicios e instrumentos: todos los H2 del Markdown van en un «Saber más»', () => {
+    const conMarkdown = paginas().filter((f) => !['comunidades-y-empresas.html', 'nosotros.html'].includes(f))
+    for (const archivo of conMarkdown) {
+      const articulo = html(archivo).match(/<article[\s\S]*?<\/article>/)?.[0] ?? ''
+      const h2 = articulo.match(/<h2[\s>]/g) ?? []
+      const enDesplegable = [...articulo.matchAll(/<summary[\s\S]*?<\/summary>/g)].filter(([s]) => /<h2[\s>]/.test(s))
+      expect(h2.length, archivo).toBeGreaterThan(0)
+      expect(enDesplegable.length, archivo).toBe(h2.length)
+    }
+  })
+
+  it('instrumentos: las preguntas frecuentes van antes de «Otros instrumentos»', () => {
+    for (const archivo of enCarpeta('instrumentos')) {
+      const h = html(archivo)
+      const faq = h.indexOf('id="faq-preguntas-sobre')
+      const otros = h.indexOf('id="otros-titulo"')
+      expect(faq, archivo).toBeGreaterThan(-1)
+      expect(otros, archivo).toBeGreaterThan(faq)
+    }
+  })
+})

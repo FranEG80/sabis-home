@@ -4,7 +4,7 @@ nombre: Salobreña
 comarca: Costa Tropical
 titulo: Fontanero en Salobreña · Localización de fugas
 descripcion: Fontanero en Salobreña. En el casco antiguo, con instalaciones viejas, localizamos la fuga con instrumentos para abrir lo mínimo y reparar bien.
-entradilla: En el casco antiguo de Salobreña, abrir un suelo o una pared cuesta más de lo que parece. Por eso primero localizamos la fuga con instrumentos y luego abrimos solo ese punto.
+entradilla: En el casco antiguo de Salobreña, abrir un suelo cuesta más de lo que parece. Por eso primero localizamos la fuga y abrimos solo ese punto.
 enfoque: En las casas antiguas de Salobreña, abrir lo mínimo es lo que más importa.
 publico: particulares
 sede: motril

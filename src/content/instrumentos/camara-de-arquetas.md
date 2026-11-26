@@ -3,7 +3,7 @@ slug: camara-de-arquetas
 nombre: Cámara de arquetas
 titulo: Cámara de arquetas para inspeccionar desagües y saneamiento
 descripcion: Recorremos con una cámara el saneamiento, bajantes, desagües y arquetas, y marcamos el punto desde fuera con un localizador inalámbrico.
-entradilla: Metemos una cámara por la arqueta o el desagüe, vemos la tubería por dentro y marcamos desde fuera, con un localizador inalámbrico, dónde está el problema.
+entradilla: Metemos una cámara por la arqueta o el desagüe, vemos la tubería por dentro y marcamos desde fuera dónde está el problema.
 paraQue: La usamos para ver el saneamiento por dentro y saber dónde está la rotura o el atasco.
 cuandoSeUsa:
   - Un desagüe que se atasca una y otra vez, o que traga despacio aunque se haya desatascado.

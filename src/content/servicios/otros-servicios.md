@@ -3,7 +3,7 @@ slug: otros-servicios
 nombre: Otros servicios
 titulo: Otros servicios en la Costa Tropical
 descripcion: Albañilería, electricidad, pintura, climatización e impermeabilizaciones como complemento a la fontanería, para cerrar el trabajo completo.
-entradilla: Albañilería, electricidad, pintura, climatización e impermeabilizaciones. Lo que suele ir junto a una reparación de fontanería, para que no tengas que buscar a otro.
+entradilla: Albañilería, electricidad, pintura, climatización e impermeabilizaciones. Lo que suele ir junto a una reparación de fontanería.
 destacado: false
 instrumentos:
   - medidor-de-humedad

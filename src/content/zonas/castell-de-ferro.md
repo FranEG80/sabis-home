@@ -4,7 +4,7 @@ nombre: Castell de Ferro
 comarca: Costa Tropical
 titulo: Fontanero en Castell de Ferro · Localización de fugas
 descripcion: Fontanero en Castell de Ferro. Fugas en casas de pueblo y urbanizaciones de costa, localizadas con instrumentos para abrir solo el punto exacto.
-entradilla: Entre las casas del pueblo y las urbanizaciones que miran al mar, Castell de Ferro tiene instalaciones de todas las épocas. Localizamos la fuga antes de abrir, sea cual sea la tuya.
+entradilla: Castell de Ferro tiene instalaciones de todas las épocas. Localizamos la fuga antes de abrir, sea cual sea la tuya.
 enfoque: Casas de pueblo y urbanizaciones junto al mar, con tuberías que sufren el aire salino.
 publico: particulares
 sede: motril

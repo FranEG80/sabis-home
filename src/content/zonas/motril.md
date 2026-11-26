@@ -4,7 +4,7 @@ nombre: Motril
 comarca: Costa Tropical
 titulo: Fontanero en Motril · Localización de fugas
 descripcion: Fontanero en Motril, con base propia en la ciudad. Localizamos fugas en pisos, casas y locales con instrumentos antes de romper y reparamos lo justo.
-entradilla: Nuestra base está en Motril y vamos a tu casa. Si en tu piso, tu casa o tu local hay una fuga, la buscamos con instrumentos y levantamos solo donde está.
+entradilla: Nuestra base está en Motril. Si en tu piso, tu casa o tu local hay una fuga, la buscamos con instrumentos y levantamos solo donde está.
 enfoque: Pisos, casas y locales de Motril, del centro a la playa, con nuestra base a pocos minutos.
 publico: particulares
 sede: motril

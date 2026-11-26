@@ -7,6 +7,7 @@ import Boton from '@/components/ui/boton.astro'
 import Celda from '@/components/ui/celda.astro'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import Faq from '@/components/ui/faq.astro'
+import ProsaDesplegable from '@/components/ui/prosa-desplegable.astro'
 import { experienciaDestacada } from '@/shared/domain/experiencia'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 import ZonaSede from '@/features/zonas/presentation/molecules/zona-sede.astro'
@@ -81,7 +82,7 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
 ---
 
 <section aria-labelledby="zona-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
-  <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:py-16 ancho:pr-8 ancho:pl-13">
+  <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-10 ancho:gap-7 ancho:py-16 ancho:pr-8 ancho:pl-13">
     <span class={etiqueta}>{zona.comarca}</span>
     <h1
       id="zona-titulo"
@@ -90,7 +91,7 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
       <span class="block">Fontanero en</span>
       <span class="text-rojo block">{zona.locativo}</span>
     </h1>
-    <p class="max-w-[38ch] text-[20px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">{zona.entradilla}</p>
+    <p data-resumen class="max-w-[38ch] text-[18px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">{zona.entradilla}</p>
     <div class="flex flex-wrap gap-4">
       <WhatsAppBoton localidad={zona.locativo} />
       <Boton href="#como" variante="contorno">Cómo localizamos →</Boton>
@@ -148,7 +149,7 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
     <p class="font-archivo text-marino mt-4 max-w-[30ch] text-[30px] leading-[1.1] font-semibold [font-stretch:84%] text-balance ancho:text-[36px]">
       {zona.enfoque}
     </p>
-    <div class="prosa mt-8" set:html={zona.html} />
+    <ProsaDesplegable html={zona.html} class="mt-8" />
   </Celda>
   <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
     <ZonaSede sede={zona.sede} actual={zona.slug} />

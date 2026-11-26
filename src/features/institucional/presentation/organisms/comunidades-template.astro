@@ -6,6 +6,7 @@ import Boton from '@/components/ui/boton.astro'
 import Celda from '@/components/ui/celda.astro'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import Faq from '@/components/ui/faq.astro'
+import SaberMas from '@/components/ui/saber-mas.astro'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 import { experienciaDestacada } from '@/shared/domain/experiencia'
 import { CABECERA, ENLACE, ENTRADILLA, ETIQUETA, FRASE, H1, H2, H3, PORTADA, TEXTO } from '@/features/institucional/presentation/estilos'
@@ -73,9 +74,8 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
     <h1 id="comunidades-titulo" class:list={[H1, 'text-[clamp(2.5rem,4.6vw,4.25rem)]!']}>
       Fontanería para comunidades, <span class="text-rojo">administradores de fincas y empresas</span>
     </h1>
-    <p class={ENTRADILLA}>
-      Redes comunitarias de agua, saneamiento y arquetas, mantenimiento y reparaciones. Localizamos la avería antes de abrir y te
-      explicamos dónde está y de quién es.
+    <p data-resumen class={ENTRADILLA}>
+      Redes comunitarias de agua, saneamiento y arquetas. Localizamos la avería antes de abrir y te explicamos dónde está y de quién es.
     </p>
     <div class="flex flex-wrap gap-4">
       <WhatsAppBoton />
@@ -159,14 +159,20 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
         Una avería en una comunidad no es solo técnica: hay que explicarla en la junta y repartir el coste. Por eso localizamos el punto
         exacto y te decimos si está en la red común o en la parte de un vecino, con fotos e imágenes de la cámara.
       </p>
-      <p>
-        Si llevas varias comunidades, nos coordinamos contigo por WhatsApp para el acceso a las zonas comunes y te mandamos lo que hemos
-        visto en cada una.
-      </p>
-      <p>
-        Para negocios, locales y edificios de apartamentos hacemos lo mismo: localizar, abrir lo mínimo y reparar, buscando molestar lo
-        menos posible a tus clientes.
-      </p>
+    </div>
+    <div class="border-junta mt-6 border-b-2">
+      <SaberMas titulo="Si llevas varias comunidades" nivel="h3">
+        <p>
+          Si llevas varias comunidades, nos coordinamos contigo por WhatsApp para el acceso a las zonas comunes y te mandamos lo que
+          hemos visto en cada una.
+        </p>
+      </SaberMas>
+      <SaberMas titulo="Negocios, locales y apartamentos" nivel="h3">
+        <p>
+          Para negocios, locales y edificios de apartamentos hacemos lo mismo: localizar, abrir lo mínimo y reparar, buscando molestar lo
+          menos posible a tus clientes.
+        </p>
+      </SaberMas>
     </div>
   </Celda>
   <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">

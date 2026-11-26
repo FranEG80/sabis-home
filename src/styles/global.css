@@ -98,14 +98,23 @@
   }
   .prosa p {
     font-size: 19px;
-    line-height: 1.6;
-    max-width: 66ch;
-    margin: 0 0 1.1rem;
+    line-height: 1.65;
+    max-width: 64ch;
+    margin: 0 0 1.4rem;
+  }
+  .prosa p:last-child {
+    margin-bottom: 0;
   }
   .prosa > p:first-child {
     font-size: 22px;
     line-height: 1.5;
     color: var(--color-azul);
+  }
+  /* Dentro de un «Saber más» no hay entradilla: todos los párrafos son cuerpo. */
+  .saber-mas .prosa > p:first-child {
+    font-size: 19px;
+    line-height: 1.65;
+    color: inherit;
   }
   .prosa a {
     color: var(--color-marino);
