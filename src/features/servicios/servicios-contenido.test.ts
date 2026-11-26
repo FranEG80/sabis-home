@@ -90,6 +90,10 @@ describe('contenido de los servicios', () => {
     }
   })
 
+  it('la frase de experiencia no se repite en el cuerpo: ya la lleva la celda «20 años»', () => {
+    for (const s of servicios) expect(sinTildes(s.cuerpo), s.fichero).not.toContain('nos avala')
+  })
+
   it('no hay texto prohibido ni marcadores', () => {
     const prohibido = /24 ?h|24 horas|urgencia|mapfre|aseguradora|siniestro|demo|lorem|pendiente|llamar|llamanos|garantia|garantizamos|certificad/
     for (const s of servicios) {

@@ -40,6 +40,47 @@
   }
 }
 
+/* Texto largo de Markdown (zonas, servicios, instrumentos). */
+@layer components {
+  .prosa h2 {
+    font-family: var(--font-archivo);
+    font-stretch: 72%;
+    font-weight: 800;
+    letter-spacing: -0.012em;
+    line-height: 1;
+    color: var(--color-marino);
+    font-size: 34px;
+    margin: 2.6rem 0 1rem;
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+  .prosa p {
+    font-size: 19px;
+    line-height: 1.6;
+    max-width: 66ch;
+    margin: 0 0 1.1rem;
+  }
+  .prosa > p:first-child {
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--color-azul);
+  }
+  .prosa a {
+    color: var(--color-marino);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .prosa a:hover {
+    color: var(--color-rojo);
+  }
+  @media (min-width: 900px) {
+    .prosa h2 {
+      font-size: 42px;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

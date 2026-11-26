@@ -41,4 +41,4 @@ Te explicamos lo que hemos visto antes de empezar. Protegemos el suelo y los mue
 
 Cuando una casa acumula averías en la misma red, reparar punto a punto deja de tener sentido. En esos casos te proponemos una [instalación nueva de fontanería](/servicios/instalaciones-de-fontaneria/), por tramos si lo prefieres, para que no tengas la casa patas arriba. Y si quieres adelantarte a la próxima avería, también hacemos [mantenimiento](/servicios/mantenimiento/) periódico.
 
-Llevamos 20 años reparando instalaciones en la Costa Tropical y la Alpujarra. Nuestra experiencia nos avala. Escríbenos por WhatsApp con tu pueblo, una foto si puedes y lo que notas, y lo miramos.
+Llevamos 20 años reparando instalaciones en la Costa Tropical y la Alpujarra. Escríbenos por WhatsApp con tu pueblo, una foto si puedes y lo que notas, y lo miramos.

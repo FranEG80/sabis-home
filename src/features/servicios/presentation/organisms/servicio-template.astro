@@ -65,6 +65,42 @@ const huecos = (3 - (servicio.instrumentos.length % 3)) % 3
 const baldosasInstrumentos = relleno.slice(0, huecos)
 const columnasInstrumentos = servicio.instrumentos.length === 2 ? 'ancho:grid-cols-2' : 'ancho:grid-cols-3'
 
+// Cabecera de la sección de instrumentos según lo que el servicio hace con ellos.
+type Como = { etiqueta: string; titulo: string; acento: string; texto: string }
+const COMO: Record<string, Como> = {
+  'localizacion-de-fugas': {
+    etiqueta: 'Cómo localizamos',
+    titulo: 'Cinco instrumentos,',
+    acento: 'un punto',
+    texto: 'Primero localizamos. Después abrimos solo donde está la fuga.',
+  },
+  reparaciones: {
+    etiqueta: 'Cómo localizamos',
+    titulo: 'Antes de reparar,',
+    acento: 'localizamos',
+    texto: 'Cuando la avería no se ve, la buscamos primero y abrimos solo donde hace falta.',
+  },
+  mantenimiento: {
+    etiqueta: 'Con qué revisamos',
+    titulo: 'Lo que miramos',
+    acento: 'por dentro',
+    texto: 'Vemos el saneamiento y medimos la humedad antes de proponerte nada.',
+  },
+  'instalaciones-de-fontaneria': {
+    etiqueta: 'Con qué trabajamos',
+    titulo: 'Antes de',
+    acento: 'instalar',
+    texto: 'Vemos el saneamiento y el recorrido de las tuberías para decidir qué se aprovecha.',
+  },
+  'otros-servicios': {
+    etiqueta: 'Con qué trabajamos',
+    titulo: 'Antes de',
+    acento: 'impermeabilizar',
+    texto: 'Comprobamos que la humedad no viene de una tubería.',
+  },
+}
+const como = COMO[servicio.slug] ?? COMO.mantenimiento
+
 const mosaico = (await getImage({ src: florAzulMostaza, width: 480 })).src
 const minusculas = servicio.nombre.charAt(0).toLowerCase() + servicio.nombre.slice(1)
 
@@ -134,12 +170,12 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
 <section id="como" aria-labelledby="como-titulo" class="grid scroll-mt-4 gap-2">
   <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
     <div class="grid gap-3.5">
-      <span class={etiqueta}>Cómo localizamos</span>
+      <span class={etiqueta}>{como.etiqueta}</span>
       <h2 id="como-titulo" class={h2}>
-        {servicio.destacado ? <>Cinco instrumentos, <span class="text-rojo">un punto</span></> : <>Con qué <span class="text-rojo">trabajamos</span></>}
+        {como.titulo} <span class="text-rojo">{como.acento}</span>
       </h2>
     </div>
-    <p class="text-gris max-w-[34ch] text-[19px] leading-[1.45] ancho:text-[21px]">Primero localizamos. Después abrimos solo donde hace falta.</p>
+    <p class="text-gris max-w-[34ch] text-[19px] leading-[1.45] ancho:text-[21px]">{como.texto}</p>
   </Celda>
   <ul class:list={['grid gap-2', columnasInstrumentos]}>
     {
@@ -210,42 +246,3 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
 
 <CierreWhatsApp />
 
-<style>
-  .prosa :global(h2) {
-    font-family: var(--font-archivo);
-    font-stretch: 72%;
-    font-weight: 800;
-    letter-spacing: -0.012em;
-    line-height: 1;
-    color: var(--color-marino);
-    font-size: 34px;
-    margin: 2.6rem 0 1rem;
-    max-width: 30ch;
-    text-wrap: balance;
-  }
-  .prosa :global(p) {
-    font-size: 19px;
-    line-height: 1.6;
-    max-width: 66ch;
-    margin: 0 0 1.1rem;
-  }
-  .prosa > :global(p:first-child) {
-    font-size: 22px;
-    line-height: 1.5;
-    color: var(--color-azul);
-  }
-  .prosa :global(a) {
-    color: var(--color-marino);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
-  }
-  .prosa :global(a:hover) {
-    color: var(--color-rojo);
-  }
-  @media (min-width: 900px) {
-    .prosa :global(h2) {
-      font-size: 42px;
-    }
-  }
-</style>

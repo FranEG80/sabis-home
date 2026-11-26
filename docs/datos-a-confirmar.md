@@ -13,3 +13,17 @@ Valores puestos en la web que el cliente aún no ha facilitado. Confirmarlos y c
 | Número de portal | `business.ts`, `sedes[*].calle` | Sin número: «C. Ancha» y «Av. Costa del Sol», tal como las facilitó el cliente |
 
 Nota: Primer enlace de Maps asignado a Motril, segundo a Almuñécar.
+
+## Alcance de servicios a confirmar
+
+Trabajos que las páginas de servicios mencionan y que van más allá de lo que dio el cliente. Confirmar que se hacen; si alguno no, quitarlo del fichero indicado.
+
+| Trabajo | Fichero |
+| --- | --- |
+| Localización de fugas en piscinas, depósitos y suelo radiante | `src/content/servicios/localizacion-de-fugas.md`, `mantenimiento.md` (suelo radiante) |
+| Conexión de termos eléctricos y acumuladores; revisión de termos en la parte de fontanería | `src/content/servicios/instalaciones-de-fontaneria.md`, `reparaciones.md` |
+| Mantenimiento de apartamentos de temporada (revisión antes de la llegada) | `src/content/servicios/mantenimiento.md` |
+| Albañilería: rozas, arquetas, platos de ducha de obra, cambio de bañera por ducha | `src/content/servicios/otros-servicios.md` |
+| Electricidad: cambio de mecanismos, mover enchufes, dar corriente a un termo | `src/content/servicios/otros-servicios.md` |
+| Climatización: desagües de condensados y pequeños trabajos en equipos domésticos | `src/content/servicios/otros-servicios.md` |
+| Impermeabilizaciones: terrazas, cubiertas planas, jardineras y duchas de obra | `src/content/servicios/otros-servicios.md` |

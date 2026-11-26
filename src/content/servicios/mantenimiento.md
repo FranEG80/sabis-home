@@ -11,7 +11,7 @@ instrumentos:
   - termografia
 faq:
   - pregunta: ¿Cada cuánto conviene revisar la fontanería?
-    respuesta: Depende de la casa y de su uso. Una vivienda habitual con instalación reciente necesita poco; una casa antigua, un local con mucho uso o una red comunitaria conviene mirarlas con más frecuencia. Lo hablamos contigo después de la primera revisión.
+    respuesta: Depende de la casa y de su uso. Una vivienda habitual con instalación reciente necesita poco; una casa antigua, un local con mucho uso o una red comunitaria conviene mirarlas más a menudo. Si quieres, después de revisarla te proponemos cada cuánto volver.
   - pregunta: Tengo un apartamento que solo uso en verano. ¿Podéis revisarlo antes de llegar?
     respuesta: Sí. Abrimos llaves, comprobamos que no hay pérdidas con el contador, purgamos, revisamos desagües y te contamos cómo está todo antes de que llegues.
   - pregunta: ¿Hacéis mantenimiento para comunidades de vecinos?
@@ -35,8 +35,8 @@ Para casas y pisos con instalaciones de unos años, donde una revisión ahorra s
 
 ## Cómo lo organizamos
 
-La primera visita es una revisión completa. Al terminar te contamos qué hemos visto, qué está bien y qué conviene arreglar, por orden de importancia. Lo pequeño lo solemos resolver en el momento. Lo que necesita más trabajo te lo explicamos para que decidas cuándo hacerlo. A partir de ahí, acordamos contigo cada cuánto volver según la casa y su uso.
+Empezamos por mirar la instalación contigo. Al terminar te contamos qué hemos visto, qué está bien y qué conviene arreglar, por orden de importancia. Lo pequeño lo solemos resolver en el momento. Lo que necesita más trabajo te lo explicamos para que decidas cuándo hacerlo. Si quieres, te proponemos cada cuánto conviene volver a revisarla según la casa y su uso, y lo decides tú.
 
 Si en la revisión aparece algo que hay que arreglar, nos encargamos de la [reparación](/servicios/reparaciones/). Si la instalación ya no da más de sí, te proponemos renovarla.
 
-Llevamos 20 años de experiencia en fontanería en la Costa Tropical y la Alpujarra. Nuestra experiencia nos avala. Escríbenos por WhatsApp con tu pueblo y el tipo de casa o local, y te contamos cómo lo haríamos.
+Llevamos 20 años de experiencia en fontanería en la Costa Tropical y la Alpujarra. Escríbenos por WhatsApp con tu pueblo y el tipo de casa o local, y te contamos cómo lo haríamos.
