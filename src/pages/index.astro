@@ -1,18 +1,26 @@
 ---
 import '@/styles/global.css'
 import { Font } from 'astro:assets'
+import { UNDER_CONSTRUCTION } from 'astro:env/server'
+import UnderConstructionPage from '@/features/under-construction/presentation/under-construction-page.astro'
 ---
 
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Sabis Home</title>
-    <Font cssVariable="--font-archivo" />
-    <Font cssVariable="--font-figtree" />
-  </head>
-  <body>
-    <h1>Sabis Home</h1>
-  </body>
-</html>
+{
+  UNDER_CONSTRUCTION ? (
+    <UnderConstructionPage />
+  ) : (
+    <html lang="es">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Sabis Home</title>
+        <Font cssVariable="--font-archivo" />
+        <Font cssVariable="--font-figtree" />
+      </head>
+      <body>
+        <h1>Sabis Home</h1>
+      </body>
+    </html>
+  )
+}

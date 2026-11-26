@@ -1,12 +1,18 @@
 // @ts-check
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, envField, fontProviders } from 'astro/config'
+import { loadEnv } from 'vite'
+import { underConstructionIntegration } from './src/shared/infrastructure/build/under-construction-integration.ts'
+
+const underConstruction =
+  loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '').UNDER_CONSTRUCTION === 'true'
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://sabis.pro',
   output: 'static',
   trailingSlash: 'always',
+  integrations: [underConstructionIntegration(underConstruction)],
   vite: {
     plugins: [tailwindcss()],
   },

@@ -12,7 +12,8 @@
     "astro": "astro",
     "check": "astro check",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:uc": "UNDER_CONSTRUCTION=true astro build && node scripts/check-under-construction.mjs"
   },
   "dependencies": {
     "astro": "^7.4.13"
@@ -20,11 +21,13 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.7",
     "eslint": "^10.15.0",
     "eslint-plugin-astro": "^3.2.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
+    "vite": "^8.3.8",
     "vitest": "^5.1.2"
   }
 }

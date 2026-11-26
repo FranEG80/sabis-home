@@ -1,0 +1,42 @@
+---
+import '@/styles/global.css'
+import { Font } from 'astro:assets'
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Sabis Home · Web en construcción</title>
+    <Font cssVariable="--font-archivo" />
+    <Font cssVariable="--font-figtree" />
+  </head>
+  <body class="bg-junta">
+    <main class="flex min-h-svh flex-col items-center justify-center gap-6 p-4">
+      <section
+        class="bg-celda flex w-full max-w-xl flex-col items-center gap-6 px-6 py-12 text-center sm:px-12"
+      >
+        <img src="/brand/logo.png" alt="Sabis Home" class="h-auto w-48" />
+        <h1 class="font-archivo text-marino text-3xl font-extrabold sm:text-4xl">
+          Estamos renovando la web
+        </h1>
+        <p class="font-figtree text-tinta text-lg">
+          Mientras tanto, cuéntanos tu avería por WhatsApp: tu pueblo y qué notas.
+        </p>
+        <a
+          href="https://wa.me/34744475415"
+          class="bg-marino-boton rounded-boton font-figtree inline-flex min-h-12 items-center justify-center px-6 py-3 font-semibold text-white"
+        >
+          Escríbenos por WhatsApp
+        </a>
+      </section>
+      <div class="grid w-full max-w-xl grid-cols-8 gap-1" aria-hidden="true">
+        {Array.from({ length: 8 }).map(() => <div class="bg-celda-2 aspect-square"></div>)}
+      </div>
+    </main>
+  </body>
+</html>
