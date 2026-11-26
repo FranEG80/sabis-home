@@ -19,11 +19,11 @@ faq:
   - pregunta: ¿Una mancha vieja puede estar seca?
     respuesta: Sí, y es habitual. La marca de una fuga antigua ya reparada se queda en la pared aunque el agua no esté. El medidor nos dice si la mancha sigue húmeda o si solo hay que sanear y pintar.
   - pregunta: ¿Basta con el medidor para encontrar la fuga?
-    respuesta: Nos dice hacia dónde mirar. Para marcar el punto exacto lo combinamos casi siempre con la termografía, el geófono o el gas trazador, según la tubería.
+    respuesta: Nos dice hacia dónde mirar. Para marcar el punto de la fuga lo combinamos casi siempre con la termografía, el geófono o el gas trazador, según la tubería.
 orden: 5
 ---
 
-El medidor de humedad es un aparato pequeño que se apoya en una pared o en un suelo y lee cuánta agua hay dentro del material. Basta con apoyarlo: no hace falta picar ni taladrar. Parece poca cosa, pero es muchas veces el primer instrumento que sacamos, porque una mancha de humedad muchas veces no está donde está la fuga: el agua corre por dentro del muro o del forjado y sale a la vista donde encuentra camino.
+El medidor de humedad es un aparato pequeño que se apoya en una pared o en un suelo y lee cuánta agua hay dentro del material. Basta con apoyarlo: no hace falta picar ni taladrar. Parece poca cosa, pero suele ser el primer instrumento que sacamos, porque una mancha de humedad muchas veces no está donde está la fuga: el agua corre por dentro del muro o del forjado y sale a la vista donde encuentra camino.
 
 ## Cómo funciona
 
