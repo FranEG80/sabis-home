@@ -5,7 +5,7 @@ type Props = {
   sede: SedeDTO
   /** Zona de la página: no se enlaza a sí misma. */
   actual?: string
-  /** `h3` bajo el H2 «Nuestras sedes»; `p` (rótulo, sin encabezado) dentro de una página de zona. */
+  /** `h3` bajo el H2 «Nuestras bases»; `p` (rótulo, sin encabezado) dentro de una página de zona. */
   nivel?: 'h3' | 'p'
   etiqueta?: string
 }
@@ -19,14 +19,13 @@ const otras = sede.zonas.filter((z) => z.slug !== actual)
   <Titulo class="font-archivo text-marino text-[44px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[52px]">
     {sede.localidad}
   </Titulo>
-  <p class="text-[19px] leading-snug">{sede.direccion}</p>
   <a
     href={sede.mapsUrl}
     target="_blank"
     rel="noopener"
     class="font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center justify-self-start text-[20px] font-bold underline decoration-1 underline-offset-[.25em] [font-stretch:84%]"
   >
-    Ver en Google Maps<span class="sr-only"> (se abre en otra pestaña)</span> ↗
+    Ver en Google<span class="sr-only"> (se abre en otra pestaña)</span> ↗
   </a>
   {
     otras.length > 0 && (

@@ -3,13 +3,11 @@ import type { ZonaSlug } from '@/shared/domain/catalogo.type'
 export type Sede = {
   id: 'motril' | 'almunecar'
   nombre: string
-  calle: string
   codigoPostal: string
   localidad: string
   provincia: 'Granada'
   pais: 'ES'
   mapsUrl: string
-  geo: { lat: number; lng: number }
   zonasAtendidas: ZonaSlug[]
 }
 

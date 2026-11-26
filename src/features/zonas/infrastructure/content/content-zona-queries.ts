@@ -28,7 +28,6 @@ const ordenadas = async () => (await getCollection('zonas')).map((e) => e.data).
 const sedeDto = (sede: Sede, todas: ZonaFrontmatter[]): SedeDTO => ({
   id: sede.id,
   localidad: sede.localidad,
-  direccion: `${sede.calle}, ${sede.codigoPostal} ${sede.localidad}`,
   mapsUrl: sede.mapsUrl,
   zonas: todas.filter((z) => sede.zonasAtendidas.includes(z.slug)).map(resumen),
 })

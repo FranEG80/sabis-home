@@ -20,7 +20,6 @@ describe('plumberLd', () => {
   it('datos de la sede Motril', () => {
     expect(m['@type']).toBe('Plumber')
     expect(m['@id']).toBe('https://sabis.pro/#sede-motril')
-    expect(m.address.streetAddress).toBe('C. Ancha')
     expect(m.address.postalCode).toBe('18600')
     expect(m.telephone).toBe('+34744475415')
     expect(m.sameAs).toContain('https://maps.app.goo.gl/PMg7VPBw5P3FF7v37')
@@ -45,11 +44,24 @@ describe('plumberLd', () => {
   it('NAP coincide con la configuración', () => {
     business.sedes.forEach((s) => {
       const ld = j(plumberLd(business, s, site, NOMBRE_ZONA))
-      expect(ld.address.streetAddress).toBe(s.calle)
       expect(ld.address.postalCode).toBe(s.codigoPostal)
       expect(ld.address.addressLocality).toBe(s.localidad)
       expect(ld.address.addressRegion).toBe(s.provincia)
       expect(ld.address.addressCountry).toBe(s.pais)
+    })
+  })
+})
+
+describe('plumberLd sin dirección de calle', () => {
+  it('PostalAddress solo con localidad, CP, provincia y país; sin geo', () => {
+    business.sedes.forEach((s) => {
+      const ld = j(plumberLd(business, s, site, NOMBRE_ZONA))
+      expect(Object.keys(ld.address).sort()).toEqual(
+        ['@type', 'addressCountry', 'addressLocality', 'addressRegion', 'postalCode'].sort(),
+      )
+      expect(ld.address.streetAddress).toBeUndefined()
+      expect(ld.geo).toBeUndefined()
+      expect(JSON.stringify(ld)).not.toMatch(/streetAddress|GeoCoordinates/)
     })
   })
 })

@@ -56,4 +56,4 @@ En las casas con parcela, la tubería que va del contador a la vivienda puede te
 
 Cuando encontramos la fuga, la [reparamos](/servicios/reparaciones/) y dejamos el hueco cerrado. Si hay que rehacer un trozo de fachada, impermeabilizar una terraza o pintar, lo hacemos nosotros; lo tienes en [otros servicios](/servicios/otros-servicios/). Y si tu casa pasa temporadas vacía, un [mantenimiento](/servicios/mantenimiento/) de vez en cuando te ahorra sorpresas al volver.
 
-Desde nuestra sede de C. Ancha, en Motril, trabajamos en Castell de Ferro y en el resto de la costa hacia levante. Escríbenos por WhatsApp con la zona y lo que notas, y lo vemos.
+Desde nuestra base en Motril trabajamos en Castell de Ferro y en el resto de la costa hacia levante. Escríbenos por WhatsApp con la zona y lo que notas, y lo vemos.

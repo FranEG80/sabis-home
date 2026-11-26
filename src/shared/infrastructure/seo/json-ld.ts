@@ -47,13 +47,11 @@ export const plumberLd = (
   url: `${site}/`,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: sede.calle,
     postalCode: sede.codigoPostal,
     addressLocality: sede.localidad,
     addressRegion: sede.provincia,
     addressCountry: sede.pais,
   },
-  geo: { '@type': 'GeoCoordinates', latitude: sede.geo.lat, longitude: sede.geo.lng },
   sameAs: [sede.mapsUrl],
   areaServed: sede.zonasAtendidas.map((z) => ({ '@type': 'City', name: nombresZona[z] })),
   openingHoursSpecification: b.horario.map((h) => ({

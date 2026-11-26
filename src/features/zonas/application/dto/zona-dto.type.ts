@@ -14,8 +14,6 @@ export type ZonaResumenDTO = {
 export type SedeDTO = {
   id: 'motril' | 'almunecar'
   localidad: string
-  /** Dirección postal sin número de portal, tal cual la da el cliente. */
-  direccion: string
   mapsUrl: string
   zonas: ZonaResumenDTO[]
 }

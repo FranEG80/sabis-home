@@ -25,7 +25,7 @@ faq:
   - pregunta: ¿Podéis localizar una fuga en una tubería enterrada de muchos metros?
     respuesta: Sí. Para tramos largos usamos gas trazador y geófono. El gas sale por la rotura y lo detectamos en superficie, así que solo abrimos zanja en ese punto.
   - pregunta: ¿Trabajáis en pueblos altos de la Alpujarra?
-    respuesta: Sí. Vamos a la Alpujarra desde nuestra sede de Motril. Escríbenos con el pueblo o la ubicación del cortijo y lo organizamos.
+    respuesta: Sí. Vamos a la Alpujarra desde nuestra base en Motril. Escríbenos con el pueblo o la ubicación del cortijo y lo organizamos.
   - pregunta: El depósito se vacía y no veo agua por ningún sitio. ¿Por dónde empezamos?
     respuesta: Primero comprobamos si pierde el propio depósito o la tubería que sale de él. Si el depósito aguanta, recorremos la tubería hasta la casa hasta encontrar el punto de la fuga.
   - pregunta: Con las heladas se me rompen tuberías. ¿Tiene arreglo?
@@ -57,4 +57,4 @@ En los pueblos altos el invierno es duro. Una tubería poco enterrada o que va p
 
 En las casas de pueblo de muros gruesos, la humedad es habitual y no siempre es una fuga. Con el [medidor de humedad](/instrumentos/medidor-de-humedad/) vemos cómo se reparte y te decimos si hay que buscar una tubería o si el origen es otro. Cuando hay fuga, la [reparamos](/servicios/reparaciones/); y si la instalación ya no da más, te ayudamos con una [instalación nueva de fontanería](/servicios/instalaciones-de-fontaneria/) pensada para la casa y su abastecimiento.
 
-Trabajamos en la Alpujarra desde nuestra sede de Motril. Escríbenos por WhatsApp con el pueblo o la ubicación del cortijo y cuéntanos qué notas.
+Trabajamos en la Alpujarra desde nuestra base en Motril. Escríbenos por WhatsApp con el pueblo o la ubicación del cortijo y cuéntanos qué notas.

@@ -3,9 +3,9 @@ slug: motril
 nombre: Motril
 comarca: Costa Tropical
 titulo: Fontanero en Motril · Localización de fugas
-descripcion: Fontanero en Motril con sede en C. Ancha. Localizamos fugas en pisos, casas y locales con instrumentos antes de romper y reparamos lo justo.
-entradilla: Estamos en C. Ancha, en el centro de Motril. Si en tu piso, tu casa o tu local hay una fuga, la buscamos con instrumentos y levantamos solo donde está.
-enfoque: Pisos, casas y locales de Motril, del centro a la playa, con la sede a mano.
+descripcion: Fontanero en Motril, con base propia en la ciudad. Localizamos fugas en pisos, casas y locales con instrumentos antes de romper y reparamos lo justo.
+entradilla: Nuestra base está en Motril y vamos a tu casa. Si en tu piso, tu casa o tu local hay una fuga, la buscamos con instrumentos y levantamos solo donde está.
+enfoque: Pisos, casas y locales de Motril, del centro a la playa, con nuestra base a pocos minutos.
 publico: particulares
 sede: motril
 sintomas:
@@ -24,8 +24,8 @@ servicios:
   - mantenimiento
   - instalaciones-de-fontaneria
 faq:
-  - pregunta: ¿Tenéis oficina en Motril?
-    respuesta: Sí. Nuestra sede está en C. Ancha, 18600 Motril. Para que vayamos a tu casa, lo más rápido es escribirnos por WhatsApp con tu barrio y lo que notas.
+  - pregunta: ¿Venís a mi casa en Motril?
+    respuesta: Sí. Nuestra base en Motril está a pocos minutos y vamos nosotros a tu casa o a tu local. Lo más rápido es escribirnos por WhatsApp con tu barrio y lo que notas.
   - pregunta: El vecino de abajo tiene una mancha en el techo. ¿La fuga es mía?
     respuesta: No siempre. Puede venir de tu baño, de una bajante común o de otro piso. Medimos la humedad y escuchamos la tubería para saber de dónde sale antes de abrir nada.
   - pregunta: ¿Trabajáis en locales comerciales del centro?
@@ -39,7 +39,7 @@ cercanas:
 orden: 1
 ---
 
-En Motril trabajamos desde nuestra sede de C. Ancha, en pleno centro, y aquí es donde más avisos de fontanería recibimos. La mayoría vienen de pisos, de casas de una o dos plantas y de locales a pie de calle. Cada uno tiene sus averías típicas, y saber cuáles son nos ahorra tiempo y a ti, obra.
+En Motril trabajamos desde nuestra base en Motril y vamos a casa del cliente; aquí es donde más avisos de fontanería recibimos. La mayoría vienen de pisos, de casas de una o dos plantas y de locales a pie de calle. Cada uno tiene sus averías típicas, y saber cuáles son nos ahorra tiempo y a ti, obra.
 
 ## Pisos: la fuga que ve el vecino de abajo
 
@@ -57,4 +57,4 @@ En los locales del centro, de Playa Granada o del Varadero, muchos problemas vie
 
 Encontrar la fuga es la mitad. Luego la [reparamos](/servicios/reparaciones/), dejamos el hueco lo más pequeño posible y te explicamos qué ha pasado y qué conviene vigilar. Si la instalación está muy castigada, te contamos las opciones para renovarla con una [instalación nueva de fontanería](/servicios/instalaciones-de-fontaneria/), por tramos y sin prisas. Y si tienes una casa o un local que quieres tener controlado, también hacemos [mantenimiento](/servicios/mantenimiento/).
 
-Llevamos 20 años de experiencia en fontanería y localización de fugas. Nuestra experiencia nos avala. Si estás en Motril y notas algo raro, escríbenos por WhatsApp, cuéntanos tu barrio y qué notas, y lo miramos.
+Llevamos 20 años de experiencia en fontanería y localización de fugas. Si estás en Motril y notas algo raro, escríbenos por WhatsApp, cuéntanos tu barrio y qué notas, y lo miramos.

@@ -75,9 +75,22 @@ describe('contenido de las zonas', () => {
     expect(zona.cuerpo).toContain('](/comunidades-y-empresas/)')
   })
 
-  it('Motril y Almuñécar mencionan su sede', () => {
-    expect(porSlug('motril').cuerpo).toContain('C. Ancha')
-    expect(porSlug('almunecar').cuerpo).toContain('Av. Costa del Sol')
+  it('Motril y Almuñécar hablan de su base', () => {
+    expect(porSlug('motril').cuerpo).toContain('base en Motril')
+    expect(porSlug('almunecar').cuerpo).toContain('base en Almuñécar')
+  })
+
+  it('ninguna zona da direcciones ni invita a visitar una sede: vamos nosotros al cliente', () => {
+    for (const z of zonas) {
+      const visible = { ...z.data, sede: undefined } // «sede» es la clave interna que enlaza con la base
+      const todo = `${JSON.stringify(visible)}\n${z.cuerpo}`
+      expect(todo, z.fichero).not.toMatch(/C\. Ancha|Costa del Sol|\bCalle\b|\bAv\./)
+      expect(todo, z.fichero).not.toMatch(/\bsede\b|oficina|ven a vernos/i)
+    }
+  })
+
+  it('la frase de experiencia no se repite en el cuerpo: ya la lleva la celda de la plantilla', () => {
+    for (const z of zonas) expect(sinTildes(z.cuerpo), z.fichero).not.toContain('nos avala')
   })
 
   it('no hay texto prohibido ni marcadores', () => {
