@@ -1,0 +1,135 @@
+---
+import { getImage } from 'astro:assets'
+import Baldosa from '@/components/ui/baldosa.astro'
+import Celda from '@/components/ui/celda.astro'
+import { business } from '@/shared/infrastructure/config/business'
+import estrellaVerde from '@/assets/baldosas/estrella-verde.jpg'
+import florAzul from '@/assets/baldosas/flor-azul.jpg'
+import florAzulMostaza from '@/assets/baldosas/flor-azul-mostaza.jpg'
+
+/** Fecha de la última revisión de los tres textos legales. */
+const ACTUALIZADO = 'noviembre de 2026'
+
+const TEXTOS = [
+  { nombre: 'Aviso legal', href: '/aviso-legal/' },
+  { nombre: 'Política de privacidad', href: '/politica-de-privacidad/' },
+  { nombre: 'Política de cookies', href: '/politica-de-cookies/' },
+]
+
+type Props = {
+  titulo: string
+  entradilla: string
+  /** Ruta de la página actual, para marcarla en la lista de textos legales. */
+  href: string
+}
+
+const { titulo, entradilla, href } = Astro.props
+const mosaico = (await getImage({ src: florAzulMostaza, width: 480 })).src
+const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
+---
+
+<section aria-labelledby="legal-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
+  <Celda class="flex flex-col justify-center gap-6 px-6 pt-12 pb-10 ancho:py-16 ancho:pr-8 ancho:pl-13">
+    <span class={etiqueta}>Información legal</span>
+    <h1
+      id="legal-titulo"
+      class="text-marino text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[.95] font-extrabold tracking-[-0.035em] text-balance"
+    >
+      {titulo}
+    </h1>
+    <p class="max-w-[46ch] text-[20px] leading-[1.45] text-[#4a4843] ancho:text-[22px]">{entradilla}</p>
+    <p class="text-gris text-[16px]">Última actualización: {ACTUALIZADO}</p>
+  </Celda>
+  <div aria-hidden="true" class="hidden grid-cols-2 gap-2 ancho:grid">
+    <Baldosa baldosa={florAzul} ancho={300} sizes="(min-width: 900px) 15vw, 0px" class="min-h-[160px]" />
+    <Baldosa baldosa={estrellaVerde} ancho={300} sizes="(min-width: 900px) 15vw, 0px" class="min-h-[160px]" />
+  </div>
+</section>
+
+<div class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
+  <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
+    <div class="prosa texto-legal">
+      <slot />
+    </div>
+  </Celda>
+  <div class="grid content-start gap-2 ancho:content-stretch ancho:grid-rows-[auto_auto_1fr]">
+    <Celda as="aside" aria-labelledby="legal-titular" class="grid gap-5 px-6 py-10 ancho:px-9">
+      <h2 id="legal-titular" class={etiqueta}>Titular del sitio</h2>
+      <dl class="grid gap-4 text-[17px] leading-[1.45]">
+        <div>
+          <dt class="text-gris text-[15px]">Razón social</dt>
+          <dd class="text-tinta font-semibold">{business.razonSocial}</dd>
+        </div>
+        <div>
+          <dt class="text-gris text-[15px]">NIF</dt>
+          <dd class="text-tinta font-semibold">{business.nif}</dd>
+        </div>
+        <div>
+          <dt class="text-gris text-[15px]">Domicilio social</dt>
+          <dd class="text-tinta font-semibold">{business.domicilioSocial}</dd>
+        </div>
+        <div>
+          <dt class="text-gris text-[15px]">Correo para asuntos legales</dt>
+          <dd class="text-tinta font-semibold break-all">{business.email}</dd>
+        </div>
+      </dl>
+    </Celda>
+    <Celda as="nav" aria-label="Textos legales" class="grid gap-3 px-6 py-10 ancho:px-9">
+      <span class={etiqueta}>Textos legales</span>
+      <ul class="grid">
+        {
+          TEXTOS.map((t) => (
+            <li>
+              <a
+                href={t.href}
+                aria-current={t.href === href ? 'page' : undefined}
+                class="font-archivo text-marino hover:text-rojo aria-[current=page]:text-rojo inline-flex min-h-11 items-center text-[21px] font-bold [font-stretch:84%]"
+              >
+                {t.nombre}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </Celda>
+    <div
+      aria-hidden="true"
+      class="bg-celda-2 hidden min-h-[320px] bg-size-[100%_auto] bg-top bg-repeat-y ancho:block"
+      style={`background-image:url(${mosaico})`}
+    >
+    </div>
+  </div>
+</div>
+
+<style>
+  .texto-legal :global(h3) {
+    font-family: var(--font-archivo);
+    font-stretch: 84%;
+    font-weight: 800;
+    color: var(--color-marino);
+    font-size: 23px;
+    line-height: 1.15;
+    margin: 1.8rem 0 0.7rem;
+  }
+  .texto-legal :global(ul) {
+    list-style: disc;
+    padding-left: 1.4em;
+    max-width: 66ch;
+    margin: 0 0 1.1rem;
+  }
+  .texto-legal :global(li) {
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 0.4rem;
+  }
+  .texto-legal :global(li::marker) {
+    color: var(--color-rojo);
+  }
+  .texto-legal :global(strong) {
+    font-weight: 600;
+    color: var(--color-tinta);
+  }
+  .texto-legal > :global(h2:first-child) {
+    margin-top: 0;
+  }
+</style>

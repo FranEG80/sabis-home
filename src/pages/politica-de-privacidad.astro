@@ -1,0 +1,129 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import TextoLegal from '@/components/ui/texto-legal.astro'
+import { business } from '@/shared/infrastructure/config/business'
+import { breadcrumbLd } from '@/shared/infrastructure/seo/json-ld'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+
+const site = Astro.site?.origin ?? 'https://sabis.pro'
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Política de privacidad', href: '/politica-de-privacidad/' },
+]
+---
+
+<BaseLayout
+  title={pageTitle('Política de privacidad')}
+  description={`Cómo trata ${business.razonSocial} los datos que nos envías por WhatsApp: finalidades, bases jurídicas, conservación, destinatarios y tus derechos.`}
+  canonicalPath="/politica-de-privacidad/"
+  migas={migas}
+  jsonLd={[breadcrumbLd(migas, site)]}
+>
+  <TextoLegal
+    titulo="Política de privacidad"
+    entradilla="Qué datos tratamos cuando nos escribes por WhatsApp, para qué los usamos y cómo puedes ejercer tus derechos."
+    href="/politica-de-privacidad/"
+  >
+    <p>
+      Esta política explica cómo tratamos tus datos personales conforme al Reglamento (UE) 2016/679, General de Protección de Datos
+      (RGPD), y a la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales
+      (LOPDGDD).
+    </p>
+    <p>
+      Este sitio web no tiene formularios ni herramientas de analítica: navegar por él no nos da ningún dato tuyo. Solo tratamos datos
+      personales cuando decides escribirnos por WhatsApp.
+    </p>
+
+    <h2>Responsable del tratamiento</h2>
+    <ul>
+      <li><strong>Responsable:</strong> {business.razonSocial} ({business.nombreComercial})</li>
+      <li><strong>NIF:</strong> {business.nif}</li>
+      <li><strong>Domicilio social:</strong> {business.domicilioSocial}</li>
+      <li><strong>Correo electrónico:</strong> {business.email}</li>
+    </ul>
+
+    <h2>Qué datos tratamos</h2>
+    <p>Cuando nos escribes por WhatsApp, tratamos los datos que tú mismo nos facilitas:</p>
+    <ul>
+      <li>tu nombre y tu número de teléfono;</li>
+      <li>la localidad donde está el inmueble;</li>
+      <li>la descripción de la avería y las fotos o vídeos que nos envíes.</li>
+    </ul>
+    <p>
+      Si después contratas el servicio, tratamos además la dirección del inmueble donde trabajamos y los datos necesarios para emitir la
+      factura.
+    </p>
+    <p>
+      Te pedimos que en las fotos y vídeos no aparezcan personas ni documentos con datos personales, y que no nos envíes datos de
+      terceros sin su permiso.
+    </p>
+
+    <h2>Para qué los usamos</h2>
+    <ul>
+      <li>Atender tu consulta y responderte.</li>
+      <li>Preparar el presupuesto y, si lo aceptas, prestar el servicio.</li>
+      <li>Emitir la factura y cumplir las obligaciones fiscales y contables, si hay contratación.</li>
+    </ul>
+    <p>No usamos tus datos para enviarte publicidad ni tomamos decisiones automatizadas ni elaboramos perfiles con ellos.</p>
+
+    <h2>Base jurídica</h2>
+    <ul>
+      <li><strong>Tu consentimiento</strong>, que das al escribirnos por iniciativa propia para hacernos una consulta.</li>
+      <li>
+        <strong>La aplicación de medidas precontractuales y la ejecución del contrato</strong>, para preparar el presupuesto y prestar el
+        servicio que nos pidas.
+      </li>
+      <li><strong>El cumplimiento de obligaciones legales</strong>, para la facturación y la contabilidad.</li>
+    </ul>
+
+    <h2>Cuánto tiempo los conservamos</h2>
+    <p>
+      Los datos de una consulta se conservan el tiempo necesario para atenderla y, si no llegas a contratar, los eliminamos cuando dejan
+      de ser necesarios o cuando nos lo pidas. Si contratas el servicio, los conservamos mientras dure la relación y, después, durante los
+      plazos que exige la normativa fiscal y mercantil y el tiempo en que puedan derivarse responsabilidades del servicio.
+    </p>
+
+    <h2>Destinatarios</h2>
+    <p>No vendemos ni cedemos tus datos a terceros. Solo acceden a ellos, en lo necesario:</p>
+    <ul>
+      <li>
+        <strong>WhatsApp (Meta)</strong>, como proveedor del servicio de mensajería por el que nos escribes. Meta puede tratar datos fuera
+        del Espacio Económico Europeo, con las garantías que establece en sus propias condiciones y políticas de privacidad, que conviene
+        que consultes.
+      </li>
+      <li>
+        <strong>Asesoría fiscal y contable</strong>, cuando sea necesario para llevar la contabilidad y la facturación, con el
+        correspondiente contrato de encargo de tratamiento.
+      </li>
+      <li><strong>Administración tributaria</strong> y otras autoridades, cuando una ley nos obligue a comunicarles datos.</li>
+    </ul>
+
+    <h2>Tus derechos</h2>
+    <p>Puedes ejercer en cualquier momento los derechos de:</p>
+    <ul>
+      <li>acceso a tus datos;</li>
+      <li>rectificación de los datos inexactos;</li>
+      <li>supresión de tus datos;</li>
+      <li>oposición al tratamiento;</li>
+      <li>limitación del tratamiento;</li>
+      <li>portabilidad de tus datos;</li>
+      <li>retirada del consentimiento, sin que afecte a los tratamientos hechos antes de retirarlo.</li>
+    </ul>
+    <p>
+      Para ejercerlos, escríbenos a {business.email} indicando qué derecho quieres ejercer y un dato que nos permita identificarte, como el
+      número de teléfono desde el que nos escribiste. Te responderemos en el plazo que marca la ley.
+    </p>
+
+    <h2>Reclamación ante la autoridad de control</h2>
+    <p>
+      Si consideras que no hemos tratado bien tus datos, puedes presentar una reclamación ante la Agencia Española de Protección de Datos
+      (AEPD) en <a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>.
+    </p>
+
+    <h2>Seguridad</h2>
+    <p>
+      Aplicamos medidas técnicas y organizativas adecuadas para proteger tus datos frente a pérdidas, accesos no autorizados o usos
+      indebidos, y solo los conocen las personas de la empresa que los necesitan para atenderte.
+    </p>
+  </TextoLegal>
+</BaseLayout>

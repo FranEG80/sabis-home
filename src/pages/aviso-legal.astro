@@ -1,0 +1,101 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import TextoLegal from '@/components/ui/texto-legal.astro'
+import { business } from '@/shared/infrastructure/config/business'
+import { breadcrumbLd } from '@/shared/infrastructure/seo/json-ld'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+
+const site = Astro.site?.origin ?? 'https://sabis.pro'
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Aviso legal', href: '/aviso-legal/' },
+]
+---
+
+<BaseLayout
+  title={pageTitle('Aviso legal')}
+  description={`Aviso legal de ${business.nombreComercial}: datos identificativos de ${business.razonSocial}, condiciones de uso del sitio, propiedad intelectual y legislación aplicable.`}
+  canonicalPath="/aviso-legal/"
+  migas={migas}
+  jsonLd={[breadcrumbLd(migas, site)]}
+>
+  <TextoLegal
+    titulo="Aviso legal"
+    entradilla={`Quién está detrás de ${business.nombreComercial} y en qué condiciones puedes usar este sitio web.`}
+    href="/aviso-legal/"
+  >
+    <p>
+      Este aviso legal regula el uso del sitio web de {business.nombreComercial}. Navegar por él implica que conoces y aceptas estas
+      condiciones.
+    </p>
+
+    <h2>Datos identificativos</h2>
+    <p>
+      En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio
+      electrónico (LSSI), te informamos de los datos del titular de este sitio web:
+    </p>
+    <ul>
+      <li><strong>Titular:</strong> {business.razonSocial}</li>
+      <li><strong>Nombre comercial:</strong> {business.nombreComercial}</li>
+      <li><strong>NIF:</strong> {business.nif}</li>
+      <li><strong>Domicilio social:</strong> {business.domicilioSocial}</li>
+      <li><strong>Correo electrónico:</strong> {business.email}</li>
+      <li><strong>Datos registrales:</strong> {business.datosRegistrales}</li>
+      <li>
+        <strong>Actividad:</strong> fontanería, localización de fugas de agua, mantenimiento y reparaciones en viviendas, comunidades y
+        negocios (CNAE {business.cnae}).
+      </li>
+    </ul>
+
+    <h2>Objeto del sitio web</h2>
+    <p>
+      Este sitio web informa sobre los servicios de {business.nombreComercial} y las zonas en las que trabajamos. La web no vende nada ni
+      recoge datos mediante formularios: si quieres consultarnos algo, el único canal que ofrecemos es WhatsApp, un servicio externo al
+      sitio.
+    </p>
+
+    <h2>Propiedad intelectual e industrial</h2>
+    <p>
+      Los textos, fotografías, ilustraciones, logotipos, marcas, diseño gráfico y código fuente de este sitio web pertenecen a
+      {` ${business.razonSocial}`} o a terceros que han autorizado su uso, y están protegidos por la normativa de propiedad intelectual e
+      industrial.
+    </p>
+    <p>
+      Puedes consultarlos y compartir enlaces a sus páginas. No está permitido reproducirlos, distribuirlos, transformarlos ni
+      comunicarlos públicamente, total o parcialmente, con fines comerciales sin autorización previa y por escrito del titular.
+    </p>
+
+    <h2>Responsabilidad</h2>
+    <p>
+      Cuidamos que la información de este sitio sea correcta y esté al día, pero tiene carácter general y orientativo: cada avería es
+      distinta y el diagnóstico y el presupuesto se dan siempre para cada caso concreto. Podemos modificar, ampliar o retirar contenidos
+      en cualquier momento y sin previo aviso.
+    </p>
+    <p>
+      El titular no responde de los daños derivados de un uso indebido del sitio web ni de interrupciones, errores o fallos técnicos
+      ajenos a su control, como los del proveedor de alojamiento o de la conexión del usuario.
+    </p>
+
+    <h2>Enlaces a otros sitios</h2>
+    <p>
+      Este sitio contiene enlaces a servicios de terceros, como WhatsApp y los perfiles de empresa en Google. El titular no controla
+      esos sitios ni responde de sus contenidos, de su funcionamiento ni de cómo tratan tus datos: al visitarlos se aplican sus propias
+      condiciones y políticas.
+    </p>
+    <p>
+      Si encuentras en este sitio un enlace a un contenido ilícito o inadecuado, escríbenos a {business.email} y lo retiraremos.
+    </p>
+
+    <h2>Protección de datos y cookies</h2>
+    <p>
+      Cómo tratamos los datos que nos facilitas por WhatsApp se explica en la <a href="/politica-de-privacidad/">política de privacidad</a>.
+      Este sitio no utiliza cookies; los detalles están en la <a href="/politica-de-cookies/">política de cookies</a>.
+    </p>
+
+    <h2>Legislación aplicable y jurisdicción</h2>
+    <p>
+      Este aviso legal se rige por la legislación española. Para cualquier controversia relacionada con el sitio web, las partes se
+      someten a los juzgados y tribunales que correspondan conforme a la ley. Si eres consumidor, son competentes los de tu domicilio.
+    </p>
+  </TextoLegal>
+</BaseLayout>

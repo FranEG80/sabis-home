@@ -1,0 +1,68 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import TextoLegal from '@/components/ui/texto-legal.astro'
+import { business } from '@/shared/infrastructure/config/business'
+import { breadcrumbLd } from '@/shared/infrastructure/seo/json-ld'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+
+const site = Astro.site?.origin ?? 'https://sabis.pro'
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Política de cookies', href: '/politica-de-cookies/' },
+]
+---
+
+<BaseLayout
+  title={pageTitle('Política de cookies')}
+  description={`El sitio web de ${business.nombreComercial} no utiliza cookies propias ni de terceros: sin analítica, sin publicidad y sin contenidos incrustados.`}
+  canonicalPath="/politica-de-cookies/"
+  migas={migas}
+  jsonLd={[breadcrumbLd(migas, site)]}
+>
+  <TextoLegal
+    titulo="Política de cookies"
+    entradilla="Este sitio web no utiliza cookies. Aquí te explicamos qué significa y qué pasa cuando sales de él."
+    href="/politica-de-cookies/"
+  >
+    <p>
+      {business.nombreComercial} no utiliza cookies propias ni de terceros en este sitio web. Por eso no te mostramos ningún aviso ni te
+      pedimos consentimiento para instalarlas: no hay nada que aceptar ni que rechazar.
+    </p>
+
+    <h2>Qué son las cookies</h2>
+    <p>
+      Las cookies son pequeños archivos que un sitio web guarda en tu navegador para recordar información sobre tu visita, como tus
+      preferencias, o para medir y seguir tu navegación. Hay otras técnicas parecidas, como el almacenamiento local del navegador, que
+      también pueden usarse con esos fines.
+    </p>
+
+    <h2>Qué usa este sitio</h2>
+    <ul>
+      <li><strong>Sin cookies propias:</strong> la web no guarda cookies en tu navegador.</li>
+      <li><strong>Sin cookies de terceros:</strong> no hay herramientas de analítica, publicidad ni redes sociales.</li>
+      <li>
+        <strong>Fuentes alojadas en nuestro servidor:</strong> las tipografías se sirven desde el propio sitio, sin conectar con
+        servicios externos.
+      </li>
+      <li><strong>Sin contenidos incrustados:</strong> no hay mapas, vídeos ni otros elementos de terceros dentro de las páginas.</li>
+      <li><strong>Sin seguimiento:</strong> no usamos el almacenamiento local del navegador ni ninguna otra técnica para seguir tu navegación.</li>
+    </ul>
+
+    <h2>Enlaces a WhatsApp y a Google</h2>
+    <p>
+      Cuando pulsas un botón de WhatsApp o el enlace «Ver en Google» de una de nuestras bases, sales de este sitio web y pasas al
+      servicio de WhatsApp (Meta) o de Google. A partir de ese momento se aplican sus propias políticas de cookies y de privacidad, que
+      puedes consultar en sus sitios.
+    </p>
+
+    <h2>Cambios en esta política</h2>
+    <p>
+      Si en el futuro incorporamos alguna cookie, actualizaremos esta política y, cuando la ley lo exija, te pediremos tu consentimiento
+      antes de instalarla.
+    </p>
+    <p>
+      Para cualquier duda sobre esta política puedes escribirnos a {business.email}. Tienes más información sobre el uso de tus datos en
+      la <a href="/politica-de-privacidad/">política de privacidad</a>.
+    </p>
+  </TextoLegal>
+</BaseLayout>
