@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import NosotrosTemplate from '@/features/institucional/presentation/organisms/nosotros-template.astro'
+import { getZonasModule } from '@/features/zonas/infrastructure/di/zonas-container'
+import { business } from '@/shared/infrastructure/config/business'
+import { breadcrumbLd } from '@/shared/infrastructure/seo/json-ld'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+
+const sedes = await getZonasModule().queries.sedes()
+const site = Astro.site?.origin ?? 'https://sabis.pro'
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Nosotros', href: '/nosotros/' },
+]
+---
+
+<BaseLayout
+  title={pageTitle('Nosotros · Fontaneros de la costa de Granada')}
+  description={`Sabis Home: ${business.experienciaAnios} años de fontanería y localización de fugas en la Costa Tropical y la Alpujarra, con bases en Motril y Almuñécar. Primero localizamos, después abrimos.`}
+  canonicalPath="/nosotros/"
+  migas={migas}
+  jsonLd={[breadcrumbLd(migas, site)]}
+>
+  <NosotrosTemplate
+    sedes={sedes}
+    anios={business.experienciaAnios}
+    razonSocial={business.razonSocial}
+    hrefInstrumentos="/instrumentos/"
+    hrefZonas="/zonas/"
+  />
+</BaseLayout>

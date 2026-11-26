@@ -1,0 +1,14 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import NoEncontradaTemplate from '@/features/institucional/presentation/organisms/no-encontrada-template.astro'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+---
+
+<BaseLayout
+  title={pageTitle('Esta página no existe')}
+  description="La página que buscas no existe. Vuelve al inicio, mira nuestros servicios y zonas o escríbenos por WhatsApp."
+  canonicalPath="/404/"
+  noindex
+>
+  <NoEncontradaTemplate />
+</BaseLayout>

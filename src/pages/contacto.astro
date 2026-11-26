@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import ContactoTemplate from '@/features/institucional/presentation/organisms/contacto-template.astro'
+import { getZonasModule } from '@/features/zonas/infrastructure/di/zonas-container'
+import { breadcrumbLd } from '@/shared/infrastructure/seo/json-ld'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+
+const sedes = await getZonasModule().queries.sedes()
+const site = Astro.site?.origin ?? 'https://sabis.pro'
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Contacto', href: '/contacto/' },
+]
+---
+
+<BaseLayout
+  title={pageTitle('Contacto por WhatsApp · Fontanero en Motril y Almuñécar')}
+  description="Escríbenos por WhatsApp con tu localidad, el tipo de inmueble, lo que notas y unas fotos. Bases en Motril y Almuñécar para la Costa Tropical y la Alpujarra."
+  canonicalPath="/contacto/"
+  migas={migas}
+  jsonLd={[breadcrumbLd(migas, site)]}
+>
+  <ContactoTemplate sedes={sedes} />
+</BaseLayout>

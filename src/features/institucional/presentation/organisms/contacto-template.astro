@@ -1,0 +1,96 @@
+---
+import type { SedeDTO } from '@/features/zonas/application/dto/zona-dto.type'
+import Baldosa from '@/components/ui/baldosa.astro'
+import Celda from '@/components/ui/celda.astro'
+import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
+import ZonaSede from '@/features/zonas/presentation/molecules/zona-sede.astro'
+import { CABECERA, ENTRADILLA, ETIQUETA, FRASE, H1, H2, H3, PORTADA, TEXTO } from '@/features/institucional/presentation/estilos'
+import estrellaVerde from '@/assets/baldosas/estrella-verde.jpg'
+import florAzul from '@/assets/baldosas/flor-azul.jpg'
+import florRojaAzul from '@/assets/baldosas/flor-roja-azul.jpg'
+
+type Props = { sedes: SedeDTO[] }
+const { sedes } = Astro.props
+
+const queContar = [
+  { titulo: 'Tu localidad', texto: 'El pueblo, el barrio o la urbanización. Así sabemos desde qué base salimos.' },
+  { titulo: 'Tipo de inmueble', texto: 'Piso, casa, cortijo, comunidad de vecinos, local o negocio.' },
+  {
+    titulo: 'Qué notas',
+    texto: 'Una mancha que crece, el contador que gira con todo cerrado, un recibo más alto, un atasco que vuelve, mal olor.',
+  },
+  { titulo: 'Fotos', texto: 'De la mancha, del contador, de la arqueta o del desagüe. Un vídeo corto también nos sirve.' },
+]
+---
+
+<section aria-labelledby="contacto-titulo" class="grid gap-2 ancho:min-h-[520px] ancho:grid-cols-[1.3fr_minmax(0,.7fr)]">
+  <Celda class={PORTADA}>
+    <span class={ETIQUETA}>Solo por WhatsApp</span>
+    <h1 id="contacto-titulo" class={H1}>Contacto</h1>
+    <p class={ENTRADILLA}>
+      ¿Tienes un problema? Escríbenos y te lo solucionamos. Nos cuentas qué pasa con un mensaje y unas fotos, y te respondemos por
+      WhatsApp.
+    </p>
+    <div>
+      <WhatsAppBoton class="min-h-18! ancho:min-h-20! ancho:px-9! ancho:text-[27px]!" />
+    </div>
+  </Celda>
+  <div aria-hidden="true" class="grid grid-cols-2 gap-2">
+    <Baldosa baldosa={florRojaAzul} ancho={360} sizes="(min-width: 900px) 18vw, 50vw" class="min-h-[160px]" />
+    <Baldosa baldosa={estrellaVerde} ancho={360} sizes="(min-width: 900px) 18vw, 50vw" class="min-h-[160px]" />
+    <Baldosa baldosa={estrellaVerde} ancho={360} sizes="(min-width: 900px) 18vw, 50vw" class="hidden min-h-[160px] ancho:block" />
+    <Baldosa baldosa={florRojaAzul} ancho={360} sizes="(min-width: 900px) 18vw, 50vw" class="hidden min-h-[160px] ancho:block" />
+  </div>
+</section>
+
+<section aria-labelledby="contar-titulo" class="grid gap-2">
+  <Celda class={CABECERA}>
+    <div class="grid gap-3.5">
+      <span class={ETIQUETA}>En tu mensaje</span>
+      <h2 id="contar-titulo" class={H2}>
+        Qué <span class="text-rojo">contarnos</span>
+      </h2>
+    </div>
+    <p class={FRASE}>Con estos cuatro datos llegamos sabiendo qué buscar y con el instrumento adecuado.</p>
+  </Celda>
+  <ul class="grid gap-2 ancho:grid-cols-4">
+    {
+      queContar.map((q, i) => (
+        <Celda as="li" class="grid content-start gap-4 px-6 pt-8 pb-10 ancho:min-h-[280px] ancho:px-8">
+          <span aria-hidden="true" class="font-archivo text-rojo text-[56px] leading-none font-extrabold [font-stretch:68%]">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h3 class={H3}>{q.titulo}</h3>
+          <p class={TEXTO}>{q.texto}</p>
+        </Celda>
+      ))
+    }
+  </ul>
+</section>
+
+<section aria-labelledby="sedes-titulo" class="grid gap-2">
+  <Celda class={CABECERA}>
+    <div class="grid gap-3.5">
+      <span class={ETIQUETA}>Desde dónde salimos</span>
+      <h2 id="sedes-titulo" class={H2}>Nuestras bases</h2>
+    </div>
+    <p class={FRASE}>Vamos nosotros a tu casa, a tu comunidad o a tu negocio. Cada base atiende sus zonas.</p>
+  </Celda>
+  <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.6fr)]">
+    {sedes.map((s) => <ZonaSede sede={s} nivel="h3" etiqueta="Base" />)}
+    <Baldosa baldosa={florAzul} ancho={300} sizes="(min-width: 900px) 20vw, 0px" class="hidden ancho:block" />
+  </div>
+</section>
+
+<section aria-labelledby="cierre-contacto-titulo" class="bg-celda min-w-0">
+  <div class="grid justify-items-center gap-6 px-4 pt-16 pb-16 text-center ancho:px-10 ancho:pt-20 ancho:pb-20">
+    <h2
+      id="cierre-contacto-titulo"
+      class="font-archivo text-marino text-[clamp(2.75rem,11vw,4.75rem)] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%]"
+    >
+      ¿Dónde está <span class="text-rojo">tu fuga?</span>
+    </h2>
+    <p class="text-marino text-[22px] ancho:text-[27px]">Cuéntanos tu pueblo y qué notas.</p>
+    <WhatsAppBoton class="min-h-18! ancho:min-h-20! ancho:px-9! ancho:text-[27px]!" />
+  </div>
+</section>

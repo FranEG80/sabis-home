@@ -1,0 +1,73 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import ComunidadesTemplate from '@/features/institucional/presentation/organisms/comunidades-template.astro'
+import { NOMBRE_ZONA, hrefInstrumento, hrefServicio, hrefZona } from '@/shared/domain/catalogo.constants'
+import { business } from '@/shared/infrastructure/config/business'
+import { breadcrumbLd, faqLd, serviceLd } from '@/shared/infrastructure/seo/json-ld'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+
+const site = Astro.site?.origin ?? 'https://sabis.pro'
+const href = '/comunidades-y-empresas/'
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Comunidades y empresas', href },
+]
+const descripcion =
+  'Fontanería para comunidades de propietarios, administradores de fincas y empresas en la Costa Tropical: redes comunitarias, saneamiento, arquetas sin localizar y mantenimiento.'
+
+const faq = [
+  {
+    pregunta: 'Soy administrador de fincas y llevo varias comunidades. ¿Podéis trabajar con todas?',
+    respuesta:
+      'Sí. Trabajamos con administradores y presidentes de comunidad en toda la Costa Tropical. Nos coordinamos contigo por WhatsApp para el acceso a las zonas comunes y te mandamos lo que hemos visto en cada comunidad.',
+  },
+  {
+    pregunta: '¿Cómo sabemos si la fuga es de la comunidad o de un vecino?',
+    respuesta:
+      'Localizamos el punto exacto. Normalmente, si está en la red común antes de los contadores es de la comunidad, y si está después del contador de una vivienda es de ese vecino; los estatutos de cada comunidad también cuentan. Te lo dejamos claro, con fotos, para que lo lleves a la junta.',
+  },
+  {
+    pregunta: '¿Podéis encontrar una arqueta que nadie sabe dónde está?',
+    respuesta:
+      'Sí. Metemos la cámara de arquetas por un acceso que sí se conoce, una bajante, un registro u otra arqueta, y la llevamos por la tubería. Con el localizador inalámbrico marcamos en superficie dónde está la arqueta tapada.',
+  },
+  {
+    pregunta: '¿Hacéis mantenimiento periódico para comunidades y negocios?',
+    respuesta:
+      'Sí. Revisamos arquetas, llaves de paso, grupos de presión y redes de riego de zonas comunes para adelantarnos a las averías. Lo organizamos contigo según lo que tenga cada finca o cada local.',
+  },
+  {
+    pregunta: '¿En qué zonas trabajáis con comunidades?',
+    respuesta:
+      'En toda la Costa Tropical y la Alpujarra: Motril, Salobreña, Castell de Ferro y la Alpujarra desde nuestra base en Motril, y Almuñécar y La Herradura desde nuestra base en Almuñécar.',
+  },
+]
+
+const jsonLd = [
+  serviceLd({ nombre: 'Fontanería para comunidades y empresas', descripcion, url: href }, site, NOMBRE_ZONA),
+  breadcrumbLd(migas, site),
+  faqLd(faq),
+]
+---
+
+<BaseLayout
+  title={pageTitle('Fontanería para comunidades, administradores de fincas y empresas')}
+  description={descripcion}
+  canonicalPath={href}
+  migas={migas}
+  jsonLd={jsonLd}
+>
+  <ComunidadesTemplate
+    faq={faq}
+    anios={business.experienciaAnios}
+    enlaces={{
+      laHerradura: hrefZona('la-herradura'),
+      camaraDeArquetas: hrefInstrumento('camara-de-arquetas'),
+      geofono: hrefInstrumento('geofono'),
+      gasTrazador: hrefInstrumento('gas-trazador'),
+      mantenimiento: hrefServicio('mantenimiento'),
+      reparaciones: hrefServicio('reparaciones'),
+      zonas: '/zonas/',
+    }}
+  />
+</BaseLayout>

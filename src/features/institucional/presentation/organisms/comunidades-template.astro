@@ -1,0 +1,217 @@
+---
+import { Image, getImage } from 'astro:assets'
+import type { PreguntaDTO } from '@/features/zonas/application/dto/zona-dto.type'
+import Baldosa from '@/components/ui/baldosa.astro'
+import Boton from '@/components/ui/boton.astro'
+import Celda from '@/components/ui/celda.astro'
+import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
+import Faq from '@/components/ui/faq.astro'
+import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
+import { CABECERA, ENLACE, ENTRADILLA, ETIQUETA, FRASE, H1, H2, H3, PORTADA, TEXTO } from '@/features/institucional/presentation/estilos'
+import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
+import florAzul from '@/assets/baldosas/flor-azul.jpg'
+import lisoAzul from '@/assets/baldosas/liso-azul.jpg'
+import maletinCamara from '@/assets/fotos/maletin-camara-inspeccion.jpg'
+import sondaGeofono from '@/assets/fotos/sonda-geofono-camino.jpg'
+
+type Props = {
+  faq: PreguntaDTO[]
+  /** Enlaces ya resueltos por la página. */
+  enlaces: {
+    laHerradura: string
+    camaraDeArquetas: string
+    geofono: string
+    gasTrazador: string
+    mantenimiento: string
+    reparaciones: string
+    zonas: string
+  }
+  anios: number
+}
+const { faq, enlaces, anios } = Astro.props
+
+const trabajos = [
+  {
+    titulo: 'Redes comunitarias de presión',
+    texto:
+      'El tramo entre el contador general y los de cada vivienda va bajo jardines, viales y garajes. Cuando el contador general marca más de lo que suman los vecinos, buscamos la fuga con geófono y gas trazador.',
+    enlaces: [
+      { nombre: 'Geófono', href: enlaces.geofono },
+      { nombre: 'Gas trazador', href: enlaces.gasTrazador },
+    ],
+  },
+  {
+    titulo: 'Saneamiento',
+    texto:
+      'Atascos que vuelven, malos olores en zonas comunes, bajantes y colectores que pierden. Recorremos la tubería por dentro y vemos qué le pasa antes de abrir.',
+    enlaces: [{ nombre: 'Cámara de arquetas', href: enlaces.camaraDeArquetas }],
+  },
+  {
+    titulo: 'Arquetas sin localizar',
+    texto:
+      'Arquetas y registros tapados por una solera, un jardín o una reforma, que nadie sabe dónde están. Entramos con la cámara por un acceso conocido y marcamos desde fuera dónde aparecen.',
+    enlaces: [{ nombre: 'Cámara de arquetas', href: enlaces.camaraDeArquetas }],
+  },
+  {
+    titulo: 'Mantenimiento',
+    texto:
+      'Revisamos arquetas, llaves de paso, grupos de presión y redes de riego de zonas comunes para adelantarnos a las averías. Si algo falla, lo reparamos.',
+    enlaces: [
+      { nombre: 'Mantenimiento', href: enlaces.mantenimiento },
+      { nombre: 'Reparaciones', href: enlaces.reparaciones },
+    ],
+  },
+]
+
+const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
+---
+
+<section aria-labelledby="comunidades-titulo" class="grid gap-2 ancho:min-h-[600px] ancho:grid-cols-[.87fr_1fr]">
+  <Celda class={PORTADA}>
+    <span class={ETIQUETA}>Comunidades y empresas</span>
+    <h1 id="comunidades-titulo" class:list={[H1, 'text-[clamp(2.5rem,4.6vw,4.25rem)]!']}>
+      Fontanería para comunidades, <span class="text-rojo">administradores de fincas y empresas</span>
+    </h1>
+    <p class={ENTRADILLA}>
+      Redes comunitarias de agua, saneamiento y arquetas, mantenimiento y reparaciones. Localizamos la avería antes de abrir y te
+      explicamos dónde está y de quién es.
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <WhatsAppBoton />
+      <Boton href="#trabajos" variante="contorno">Qué hacemos →</Boton>
+    </div>
+  </Celda>
+  <Celda secundaria class="min-h-[300px]">
+    <Image
+      src={sondaGeofono}
+      alt="Técnico recorriendo un camino con la sonda del geófono apoyada en el suelo"
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 1440px) 750px, (min-width: 900px) 53vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 size-full object-cover"
+    />
+  </Celda>
+</section>
+
+<section id="trabajos" aria-labelledby="trabajos-titulo" class="grid scroll-mt-4 gap-2">
+  <Celda class={CABECERA}>
+    <div class="grid gap-3.5">
+      <span class={ETIQUETA}>Qué hacemos</span>
+      <h2 id="trabajos-titulo" class={H2}>
+        Lo que es <span class="text-rojo">de todos</span>
+      </h2>
+    </div>
+    <p class={FRASE}>La red que nadie vigila hasta que llega el recibo o aparece el charco.</p>
+  </Celda>
+  <ul class="grid gap-2 ancho:grid-cols-2">
+    {
+      trabajos.map((t) => (
+        <Celda as="li" class="grid content-start gap-4 px-6 pt-9 pb-10 ancho:min-h-[300px] ancho:px-11 ancho:pt-11">
+          <h3 class={H3}>{t.titulo}</h3>
+          <p class:list={[TEXTO, 'max-w-[52ch]']}>{t.texto}</p>
+          <ul class="flex flex-wrap gap-x-7">
+            {t.enlaces.map((e) => (
+              <li>
+                <a href={e.href} class={ENLACE}>
+                  {e.nombre} →
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Celda>
+      ))
+    }
+  </ul>
+</section>
+
+<section aria-labelledby="camara-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+  <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-12 ancho:px-13 ancho:py-14">
+    <span class={ETIQUETA}>Cámara de arquetas</span>
+    <h2 id="camara-titulo" class={H2}>
+      Ver el saneamiento <span class="text-rojo">por dentro</span>
+    </h2>
+    <p class="max-w-[44ch] text-[20px] leading-[1.45] text-[#4a4843] ancho:text-[22px]">
+      Metemos la cámara por una arqueta o un registro y recorremos la tubería. La cabeza lleva un emisor: con un localizador
+      inalámbrico marcamos en el suelo el punto exacto, aunque vaya bajo una solera o un jardín. Grabamos el recorrido para que puedas
+      enseñarlo en la junta.
+    </p>
+    <a href={enlaces.camaraDeArquetas} class={ENLACE}>Cómo funciona la cámara →</a>
+  </Celda>
+  <Celda secundaria class="min-h-[300px] ancho:min-h-[460px]">
+    <Image
+      src={maletinCamara}
+      alt="Maletín rojo abierto con cámara de inspección de tuberías y su cable enrollado"
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 1440px) 760px, (min-width: 900px) 53vw, 100vw"
+      class="absolute inset-0 size-full object-cover"
+    />
+  </Celda>
+</section>
+
+<section aria-labelledby="administradores-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
+  <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
+    <span class={ETIQUETA}>Cómo trabajamos con vosotros</span>
+    <div class="prosa mt-6">
+      <h2 id="administradores-titulo">Para presidentes, administradores y negocios</h2>
+      <p>
+        Una avería en una comunidad no es solo técnica: hay que explicarla en la junta y repartir el coste. Por eso localizamos el punto
+        exacto y te decimos si está en la red común o en la parte de un vecino, con fotos e imágenes de la cámara.
+      </p>
+      <p>
+        Si llevas varias comunidades, nos coordinamos contigo por WhatsApp para el acceso a las zonas comunes y te mandamos lo que hemos
+        visto en cada una.
+      </p>
+      <p>
+        Para negocios, locales y edificios de apartamentos hacemos lo mismo: localizar, abrir lo mínimo y reparar, buscando molestar lo
+        menos posible a tus clientes.
+      </p>
+    </div>
+  </Celda>
+  <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
+    <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
+      <span class={ETIQUETA}>Experiencia</span>
+      <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">{anios} años</p>
+      <p class="text-gris text-[20px] leading-[1.35] ancho:text-[22px]">En comunidades, casas y negocios de la costa.</p>
+    </Celda>
+    <Baldosa baldosa={estrellaOxblood} ancho={420} sizes="(min-width: 900px) 30vw, 0px" class="hidden min-h-[240px] ancho:block" />
+  </div>
+</section>
+
+<section aria-labelledby="herradura-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,470px)]">
+  <div
+    class="grid content-center gap-5.5 bg-[#4e626d] bg-cover bg-center px-6 py-12 ancho:py-14 ancho:pr-[clamp(32px,6vw,96px)] ancho:pl-13"
+    style={`background-image:url(${fondo})`}
+  >
+    <span class="text-[15px] font-semibold tracking-[.2em] text-[#e4e9ec] uppercase">Desde nuestra base en Almuñécar</span>
+    <h2
+      id="herradura-titulo"
+      class="font-archivo text-[44px] leading-[.95] font-extrabold tracking-[-0.012em] text-[#f3eee3] [font-stretch:68%] ancho:text-[clamp(60px,5.7vw,82px)]"
+    >
+      Comunidades en La Herradura
+    </h2>
+    <p class="max-w-[50ch] text-[20px] leading-[1.45] text-[#e4e9ec] ancho:text-[23px]">
+      En las laderas de la bahía hay muchas urbanizaciones con jardines, garajes y kilómetros de tubería enterrada. Allí trabajamos sobre
+      todo con comunidades y administradores de fincas.
+    </p>
+    <div class="flex flex-wrap items-center gap-x-8 gap-y-2">
+      <a
+        href={enlaces.laHerradura}
+        class="font-archivo inline-flex min-h-11 items-center text-[21px] font-bold text-[#f3eee3] underline decoration-1 underline-offset-[.25em] [font-stretch:84%] hover:text-white ancho:text-[22px]"
+      >
+        Fontanero en La Herradura →
+      </a>
+      <a
+        href={enlaces.zonas}
+        class="font-archivo inline-flex min-h-11 items-center text-[21px] font-bold text-[#f3eee3] underline decoration-1 underline-offset-[.25em] [font-stretch:84%] hover:text-white ancho:text-[22px]"
+      >
+        Todas las zonas →
+      </a>
+    </div>
+  </div>
+  <Baldosa baldosa={florAzul} ancho={470} sizes="(min-width: 900px) 470px, 0px" class="hidden aspect-square w-full ancho:block" />
+</section>
+
+<Faq preguntas={faq} />
+
+<CierreWhatsApp />

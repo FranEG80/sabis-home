@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets'
+import type { SedeDTO } from '@/features/zonas/application/dto/zona-dto.type'
+import Baldosa from '@/components/ui/baldosa.astro'
+import Boton from '@/components/ui/boton.astro'
+import Celda from '@/components/ui/celda.astro'
+import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
+import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
+import ZonaSede from '@/features/zonas/presentation/molecules/zona-sede.astro'
+import { CABECERA, ENLACE, ENTRADILLA, ETIQUETA, FRASE, H1, H2, H3, PORTADA, TEXTO } from '@/features/institucional/presentation/estilos'
+import florAzul from '@/assets/baldosas/flor-azul.jpg'
+import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
+import geofonoCascos from '@/assets/fotos/geofono-cascos.jpg'
+
+type Props = { sedes: SedeDTO[]; anios: number; razonSocial: string; hrefInstrumentos: string; hrefZonas: string }
+const { sedes, anios, razonSocial, hrefInstrumentos, hrefZonas } = Astro.props
+
+const pasos = [
+  {
+    titulo: 'Nos escribes',
+    texto: 'Por WhatsApp, con tu pueblo, lo que notas y unas fotos. Con eso ya sabemos qué llevar y desde qué base salimos.',
+  },
+  {
+    titulo: 'Localizamos',
+    texto: 'Antes de tocar nada buscamos la avería con instrumentos: geófono, gas trazador, termografía, cámara de arquetas y medidor de humedad.',
+  },
+  {
+    titulo: 'Abrimos lo mínimo',
+    texto: 'Marcamos el punto y levantamos solo ahí. No todo el suelo, no media pared.',
+  },
+  {
+    titulo: 'Reparamos',
+    texto: 'Arreglamos la avería, cerramos y te contamos lo que hemos encontrado, con fotos.',
+  },
+]
+---
+
+<section aria-labelledby="nosotros-titulo" class="grid gap-2 ancho:min-h-[560px] ancho:grid-cols-[.87fr_1fr]">
+  <Celda class={PORTADA}>
+    <span class={ETIQUETA}>Nosotros</span>
+    <h1 id="nosotros-titulo" class={H1}>
+      Somos de aquí y <span class="text-rojo">trabajamos aquí</span>
+    </h1>
+    <p class={ENTRADILLA}>
+      Sabis Home es fontanería y localización de fugas en la costa de Granada. Trabajamos en la Costa Tropical y la Alpujarra desde
+      nuestras bases de Motril y Almuñécar.
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <WhatsAppBoton />
+    </div>
+  </Celda>
+  <Celda secundaria class="min-h-[300px]">
+    <Image
+      src={geofonoCascos}
+      alt="Técnico de Sabis Home con cascos verdes y geófono"
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 1440px) 750px, (min-width: 900px) 53vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 size-full object-cover object-top"
+    />
+  </Celda>
+</section>
+
+<section aria-labelledby="experiencia-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,.94fr)_minmax(0,2.06fr)]">
+  <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
+    <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
+      <span class={ETIQUETA}>Experiencia</span>
+      <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">
+        {anios} años
+      </p>
+      <p class="text-gris text-[20px] leading-[1.35] ancho:text-[22px]">Nuestra experiencia nos avala.</p>
+    </Celda>
+    <Baldosa baldosa={florVerdeMostaza} ancho={420} sizes="(min-width: 900px) 30vw, 0px" class="hidden min-h-[240px] ancho:block" />
+  </div>
+  <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
+    <span class={ETIQUETA}>Quiénes somos</span>
+    <div class="prosa mt-6">
+      <h2 id="experiencia-titulo">Fontaneros de la costa de Granada</h2>
+      <p>
+        Llevamos {anios} años arreglando fontanería en esta tierra: pisos en Motril, casas de pueblo en Salobreña, apartamentos en
+        Almuñécar, urbanizaciones en La Herradura y cortijos en la Alpujarra.
+      </p>
+      <p>
+        Conocemos cómo se construye aquí. Tuberías empotradas bajo suelos de baldosa hidráulica, tramos largos enterrados entre un
+        depósito y la casa, saneamientos en ladera con poca caída. Saber dónde suele estar el problema nos ahorra tiempo y te ahorra
+        obra.
+      </p>
+      <p>
+        Hacemos de todo dentro de la fontanería: localización de fugas, reparaciones, mantenimiento e instalaciones. Trabajamos para
+        particulares, comunidades de propietarios, administradores de fincas y negocios.
+      </p>
+      <p>Sabis Home es el nombre comercial de {razonSocial}</p>
+    </div>
+  </Celda>
+</section>
+
+<section aria-labelledby="como-titulo" class="grid gap-2">
+  <Celda class={CABECERA}>
+    <div class="grid gap-3.5">
+      <span class={ETIQUETA}>Cómo trabajamos</span>
+      <h2 id="como-titulo" class={H2}>
+        Primero localizamos, <span class="text-rojo">después abrimos</span>
+      </h2>
+    </div>
+    <p class={FRASE}>Levantamos lo mínimo. No todo el suelo.</p>
+  </Celda>
+  <ol class="grid gap-2 ancho:grid-cols-4">
+    {
+      pasos.map((p, i) => (
+        <Celda as="li" class="grid content-start gap-4 px-6 pt-8 pb-10 ancho:min-h-[300px] ancho:px-8">
+          <span aria-hidden="true" class="font-archivo text-rojo text-[56px] leading-none font-extrabold [font-stretch:68%]">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h3 class={H3}>{p.titulo}</h3>
+          <p class={TEXTO}>{p.texto}</p>
+        </Celda>
+      ))
+    }
+  </ol>
+  <Celda class="flex flex-wrap items-center justify-between gap-x-10 gap-y-2 px-6 py-6 ancho:px-13">
+    <p class="text-gris text-[19px]">Cada instrumento sirve para un tipo de avería.</p>
+    <a href={hrefInstrumentos} class={ENLACE}>Ver los instrumentos →</a>
+  </Celda>
+</section>
+
+<section aria-labelledby="sedes-titulo" class="grid gap-2">
+  <Celda class={CABECERA}>
+    <div class="grid gap-3.5">
+      <span class={ETIQUETA}>Desde dónde salimos</span>
+      <h2 id="sedes-titulo" class={H2}>Nuestras bases</h2>
+    </div>
+    <p class={FRASE}>De nuestra base en Motril o en Almuñécar salimos hacia tu casa, tu comunidad o tu negocio.</p>
+  </Celda>
+  <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.6fr)]">
+    {sedes.map((s) => <ZonaSede sede={s} nivel="h3" etiqueta="Base" />)}
+    <Baldosa baldosa={florAzul} ancho={300} sizes="(min-width: 900px) 20vw, 0px" class="hidden ancho:block" />
+  </div>
+  <Celda class="flex flex-wrap items-center justify-between gap-x-10 gap-y-2 px-6 py-6 ancho:px-13">
+    <p class="text-gris text-[19px]">Costa Tropical y Alpujarra.</p>
+    <div class="flex flex-wrap items-center gap-x-8">
+      <a href={hrefZonas} class={ENLACE}>Ver todas las zonas →</a>
+      <Boton href="/contacto/" variante="contorno" tamano="compacto">Contacto</Boton>
+    </div>
+  </Celda>
+</section>
+
+<CierreWhatsApp />
