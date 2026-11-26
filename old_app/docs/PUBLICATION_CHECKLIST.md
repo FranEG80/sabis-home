@@ -9,7 +9,6 @@ La web queda en modo de preparación hasta completar estas comprobaciones.
 - [ ] Confirmar teléfono, correo de atención y si WhatsApp es un canal comercial activo.
 - [ ] Definir localidades atendidas dentro de la costa de Granada y la Alpujarra granadina, y cualquier límite de desplazamiento.
 - [ ] Aprobar qué averías y reparaciones se aceptan, técnicas que siguen disponibles, horario y urgencias.
-- [ ] Confirmar la relación con MAPFRE y aprobar la mención factual. No publicar «servicio oficial», logotipo ni convenio sin autorización documentada.
 - [ ] Obtener permisos para fotos, testimonios e imágenes de clientes o trabajadores.
 
 ## Contenido y cumplimiento

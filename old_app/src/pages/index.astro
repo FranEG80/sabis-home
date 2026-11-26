@@ -1,0 +1,35 @@
+---
+import ContactPrompt from '../components/ContactPrompt.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Localización y reparación de averías de agua | Sabis Home';
+const description = 'Sabis Home localiza, diagnostica y repara averías de agua en la costa de Granada y la Alpujarra granadina.';
+---
+
+<BaseLayout title={title} description={description}>
+  <h1>Localización, diagnóstico y reparación de averías de agua</h1>
+  <p>
+    Sabis Home atiende averías de agua en la costa de Granada y la Alpujarra granadina. El trabajo puede incluir
+    localizar el origen, diagnosticar la avería, realizar la reparación y documentarla cuando corresponda.
+  </p>
+  <p><a href="/contacto/">Solicitar atención</a></p>
+
+  <section aria-labelledby="proceso">
+    <h2 id="proceso">Un proceso completo</h2>
+    <ol>
+      <li>Recogemos la información inicial sobre la avería y la ubicación del inmueble.</li>
+      <li>Evaluamos el caso y localizamos el origen de la incidencia.</li>
+      <li>Realizamos la reparación de la avería de agua.</li>
+      <li>Documentamos el trabajo cuando corresponde.</li>
+    </ol>
+    <p><a href="/servicios/">Conocer el servicio</a></p>
+  </section>
+
+  <section aria-labelledby="cobertura">
+    <h2 id="cobertura">Costa de Granada y Alpujarra granadina</h2>
+    <p>Consulta la cobertura y la disponibilidad para tu localidad.</p>
+    <p><a href="/zonas-de-servicio/">Ver zonas de servicio</a></p>
+  </section>
+
+  <ContactPrompt />
+</BaseLayout>

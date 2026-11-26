@@ -1,18 +1,43 @@
-# Sabis Home
-
-Web estática en Astro para presentar los servicios de localización, diagnóstico y reparación de averías de agua en la costa de Granada y la Alpujarra granadina.
-
-## Desarrollo
+# Astro Starter Kit: Minimal
 
 ```sh
-pnpm install
-pnpm dev
+pnpm create astro@latest -- --template minimal
 ```
 
-## Antes de publicar
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-La web se compila con `noindex` hasta que `PUBLIC_LAUNCH_READY`, `PUBLIC_CONTENT_APPROVED` y `PUBLIC_LEGAL_PAGES_APPROVED` estén activados y los datos mínimos de contacto e identidad legal estén completos. Consulta [docs/PUBLICATION_CHECKLIST.md](docs/PUBLICATION_CHECKLIST.md) antes de habilitar indexación.
+## 🚀 Project Structure
 
-Las redirecciones HTTP 301 de `_redirects` cubren proveedores compatibles con ese formato. La retirada con código 410 requiere una regla específica del alojamiento; el fichero [docs/legacy-url-map.csv](docs/legacy-url-map.csv) es el inventario de referencia. No se debe dar por terminada la migración hasta verificar los códigos HTTP en el dominio real.
+Inside of your Astro project, you'll see the following folders and files:
 
-La web no incluye formulario ni analítica de terceros. No se han copiado textos legales del antiguo titular. Las páginas legales publicadas en esta primera compilación son avisos de borrador y deben sustituirse y revisarse antes de activar la indexación.
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
+
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+
+Any static assets, like images, can be placed in the `public/` directory.
+
+## 🧞 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `pnpm install`             | Installs dependencies                            |
+| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
+| `pnpm build`           | Build your production site to `./dist/`          |
+| `pnpm preview`         | Preview your build locally, before deploying     |
+| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+
+## 👀 Want to learn more?
+
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

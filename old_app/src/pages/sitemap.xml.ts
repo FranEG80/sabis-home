@@ -5,7 +5,6 @@ const publicPaths = [
   '/',
   '/servicios/',
   '/zonas-de-servicio/',
-  '/siniestros-de-agua/',
   '/sobre-nosotros/',
   '/contacto/',
   '/aviso-legal/',
