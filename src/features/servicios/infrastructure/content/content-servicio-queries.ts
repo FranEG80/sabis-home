@@ -1,9 +1,9 @@
-import { NOMBRE_ZONA, nombreLocativo } from '@/features/zonas/domain/zonas.constants'
+import { nombreLocativo } from '@/features/zonas/domain/zonas.constants'
 import { getCollection, getEntry } from 'astro:content'
 import type { ServicioDTO, ServicioResumenDTO, BaseServicioDTO } from '@/features/servicios/application/dto/servicio-dto.type'
 import type { ServicioQueries } from '@/features/servicios/application/ports/servicio-queries.type'
 import type { ServicioFrontmatter } from '@/features/servicios/application/schemas/servicio-schema'
-import { LEMA_INSTRUMENTO, NOMBRE_INSTRUMENTO, hrefInstrumento, hrefServicio, hrefZona } from '@/shared/domain/catalogo.constants'
+import { LEMA_INSTRUMENTO, NOMBRE_INSTRUMENTO, NOMBRE_ZONA, hrefInstrumento, hrefServicio, hrefZona } from '@/shared/domain/catalogo.constants'
 import type { ServicioSlug } from '@/shared/domain/catalogo.type'
 import { business } from '@/shared/infrastructure/config/business'
 

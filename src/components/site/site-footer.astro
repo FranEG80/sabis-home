@@ -6,7 +6,7 @@ import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
 import estrellaVerde from '@/assets/baldosas/estrella-verde.jpg'
 import florAzul from '@/assets/baldosas/flor-azul.jpg'
 import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
-import { hrefZona } from '@/shared/domain/catalogo.constants'
+import { NOMBRE_ZONA } from '@/shared/domain/catalogo.constants'
 import { NAV } from '@/components/site/nav'
 import Baldosa from '@/components/ui/baldosa.astro'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
@@ -19,7 +19,6 @@ const servicios = [
   { label: 'Comunidades y empresas', href: '/comunidades-y-empresas/' },
 ]
 const zonas = hijosDe('/zonas/')
-const nombreDeZona = (slug: string) => zonas.find((z) => z.href === hrefZona(slug))?.label ?? slug
 
 // Cenefa del lienzo: cuatro baldosas que se repiten; en móvil, solo la primera fila de ocho.
 const cenefa = Array.from({ length: 16 }, (_, i) => [florAzul, estrellaOxblood, estrellaVerde, florVerdeMostaza][i % 4])
@@ -79,7 +78,7 @@ const legal = [
           <div class="text-tinta text-[15px] leading-snug">
             <span class="font-semibold">Base en {sede.localidad}</span>
             <br />
-            {sede.zonasAtendidas.map(nombreDeZona).join(', ')}
+            {sede.zonasAtendidas.map((z) => NOMBRE_ZONA[z]).join(', ')}
             <br />
             <a
               href={sede.mapsUrl}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { NOMBRE_ZONA } from '@/features/zonas/domain/zonas.constants'
+import { NOMBRE_ZONA } from '@/shared/domain/catalogo.constants'
 import { business } from '@/shared/infrastructure/config/business'
 import {
   breadcrumbLd,
