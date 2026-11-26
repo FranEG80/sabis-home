@@ -23,7 +23,7 @@ const href = buildWhatsAppUrl(business.whatsapp.e164, mensajeWhatsApp(localidad)
         href={href}
         target="_blank"
         rel="noopener"
-        aria-label="Escríbenos por WhatsApp"
+        aria-label={`Escríbenos por WhatsApp al ${business.whatsapp.display}`}
         class="font-archivo text-marino hover:text-rojo block text-[15vw] leading-[.86] font-semibold tracking-[.01em] whitespace-nowrap no-underline tabular-nums transition-colors duration-250 [font-stretch:78%] ancho:text-[150px]"
       >
         {business.whatsapp.display}
