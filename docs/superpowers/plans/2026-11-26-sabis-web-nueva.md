@@ -176,7 +176,7 @@ describe('filesToRemove', () => {
   - `buildWhatsAppUrl(e164: string, mensaje?: string): string` en `whatsapp.ts` (capa application, recibe el número por parámetro).
   - `mensajeWhatsApp(localidad?: string): string`
 
-Valores (spec §3b): razón social `Sabis Mantenimiento y Reparaciones, S.L.`, NIF `B10679108`, titular `Francisco Rodríguez González`, domicilio social `Calle Gabriela Mistral, 14, 18600 Motril (Granada)`, CNAE `4399`, email `sabislocalizacion@gmail.com`, WhatsApp `+34744475415` / `744 475 415`. Sede Motril: `C. Ancha`, `18600`, `Motril`, `https://maps.app.goo.gl/PMg7VPBw5P3FF7v37`, zonas `motril`, `salobrena`, `alpujarra`. Sede Almuñécar: `Av. Costa del Sol`, `18690`, `Almuñécar`, `https://maps.app.goo.gl/KBWZY1pgyDef3cB2A`, zonas `almunecar`, `la-herradura`, `castell-de-ferro`. Valores verosímiles (a confirmar): horario L–V 08:00–18:00, `geo` del centro de cada calle, `redes: []`, datos registrales `Inscrita en el Registro Mercantil de Granada`.
+Valores (spec §3b): razón social `Sabis Mantenimiento y Reparaciones, S.L.`, NIF `B10679108`, titular `Francisco Rodríguez González`, domicilio social `Calle Gabriela Mistral, 14, 18600 Motril (Granada)`, CNAE `4399`, email `sabislocalizacion@gmail.com`, WhatsApp `+34744475415` / `744 475 415`. Sede Motril: `C. Ancha`, `18600`, `Motril`, `https://maps.app.goo.gl/PMg7VPBw5P3FF7v37`, zonas `motril`, `salobrena`, `castell-de-ferro`, `alpujarra`. Sede Almuñécar: `Av. Costa del Sol`, `18690`, `Almuñécar`, `https://maps.app.goo.gl/KBWZY1pgyDef3cB2A`, zonas `almunecar`, `la-herradura`. Valores verosímiles (a confirmar): horario L–V 08:00–18:00, `geo` del centro de cada calle, `redes: []`, datos registrales `Inscrita en el Registro Mercantil de Granada`.
 
 - [ ] **Step 1: Write the failing test** `whatsapp.test.ts`:
 
@@ -264,8 +264,8 @@ describe('WhatsApp', () => {
   - Constante `NOMBRE_ZONA: Record<ZonaSlug, string>` = Motril, Salobreña, Almuñécar, La Herradura, Castell de Ferro, Alpujarra (en `src/features/zonas/domain/zonas.constants.ts`, creado aquí).
 
 - [ ] **Step 1: Write the failing tests** `json-ld.test.ts`:
-  - `plumberLd` de la sede Motril: `address.streetAddress === 'C. Ancha'`, `address.postalCode === '18600'`, `telephone === '+34744475415'`, `sameAs` contiene `https://maps.app.goo.gl/PMg7VPBw5P3FF7v37`, `areaServed.map(a => a.name)` igual a `['Motril', 'Salobreña', 'Alpujarra']`.
-  - Sede Almuñécar: `areaServed` `['Almuñécar', 'La Herradura', 'Castell de Ferro']`.
+  - `plumberLd` de la sede Motril: `address.streetAddress === 'C. Ancha'`, `address.postalCode === '18600'`, `telephone === '+34744475415'`, `sameAs` contiene `https://maps.app.goo.gl/PMg7VPBw5P3FF7v37`, `areaServed.map(a => a.name)` igual a `['Motril', 'Salobreña', 'Castell de Ferro', 'Alpujarra']`.
+  - Sede Almuñécar: `areaServed` `['Almuñécar', 'La Herradura']`.
   - NAP: para cada sede, `plumberLd(...).address` coincide campo a campo con `business.sedes[i]`.
   - `JSON.stringify(organizationLd(...)).toLowerCase()` no contiene `mapfre` ni `aseguradora`.
   - `breadcrumbLd` con 3 migas: `itemListElement[2].position === 3` e `item` absoluto con barra final.

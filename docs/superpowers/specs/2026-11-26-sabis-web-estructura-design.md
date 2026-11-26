@@ -185,9 +185,9 @@ menos 3 preguntas frecuentes (red de seguridad, no filtro de publicación).
     (`subOrganization`). Nombre, dirección y teléfono idénticos a los
     perfiles de Google. El teléfono va en los datos estructurados por
     coherencia con los perfiles, pero la web no muestra botón «Llamar».
-  - `areaServed`: Motril y Salobreña para la sede de Motril; Almuñécar, La
-    Herradura y Castell de Ferro para la de Almuñécar; la Alpujarra para la
-    de Motril (decisión mía).
+  - `areaServed`: Motril, Salobreña, Castell de Ferro y la Alpujarra para la
+    sede de Motril; Almuñécar y La Herradura para la de Almuñécar (corregido
+    por el cliente: Castell de Ferro depende de Motril).
   - `Service` en cada servicio, con `provider` y `areaServed`.
   - `BreadcrumbList` en todas las páginas internas.
   - `FAQPage` en localidades, servicios e instrumentos (Google limita su
