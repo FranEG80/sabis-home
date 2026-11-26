@@ -1,0 +1,42 @@
+import type { Business } from '@/shared/infrastructure/config/business.type'
+
+export const business: Business = {
+  nombreComercial: 'Sabis Home',
+  razonSocial: 'Sabis Mantenimiento y Reparaciones, S.L.',
+  nif: 'B10679108',
+  titular: 'Francisco Rodríguez González',
+  domicilioSocial: 'Calle Gabriela Mistral, 14, 18600 Motril (Granada)',
+  cnae: '4399',
+  email: 'sabislocalizacion@gmail.com',
+  whatsapp: { e164: '+34744475415', display: '744 475 415' },
+  sedes: [
+    {
+      id: 'motril',
+      nombre: 'Sabis Home Motril',
+      calle: 'C. Ancha',
+      codigoPostal: '18600',
+      localidad: 'Motril',
+      provincia: 'Granada',
+      pais: 'ES',
+      mapsUrl: 'https://maps.app.goo.gl/PMg7VPBw5P3FF7v37',
+      geo: { lat: 36.7451, lng: -3.5196 },
+      zonasAtendidas: ['motril', 'salobrena', 'alpujarra'],
+    },
+    {
+      id: 'almunecar',
+      nombre: 'Sabis Home Almuñécar',
+      calle: 'Av. Costa del Sol',
+      codigoPostal: '18690',
+      localidad: 'Almuñécar',
+      provincia: 'Granada',
+      pais: 'ES',
+      mapsUrl: 'https://maps.app.goo.gl/KBWZY1pgyDef3cB2A',
+      geo: { lat: 36.7317, lng: -3.6905 },
+      zonasAtendidas: ['almunecar', 'la-herradura', 'castell-de-ferro'],
+    },
+  ],
+  horario: [{ dias: 'Lunes a viernes', abre: '08:00', cierra: '18:00' }],
+  redes: [],
+  datosRegistrales: 'Inscrita en el Registro Mercantil de Granada',
+  experienciaAnios: 20,
+}
