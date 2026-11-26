@@ -110,7 +110,7 @@ describe('validate', () => {
 - [ ] **Step 6:** `pnpm test` → Expected: FAIL (módulo no existe).
 - [ ] **Step 7:** Implementar `validation.ts` / `validation.type.ts` importando de `astro/zod` (usar la API de aplanado de errores de la versión de Zod que traiga Astro).
 - [ ] **Step 8:** `vitest.config.ts` con `getViteConfig` de `astro/config`. `pnpm test` → PASS.
-- [ ] **Step 9:** `eslint.config.mjs`: `typescript-eslint` recomendado + `eslint-plugin-astro` recomendado + `no-restricted-imports` por capa (apéndice A de `ARCHITECTURE.astro.v2.md`, ruta en el spec): `src/features/*/domain/**` y `src/shared/domain/**` no importan `astro`, `astro:*`, `astro/zod`, `zod`, `@/shared/application/validation/*`, `**/infrastructure/**`, `**/presentation/**`; `src/**/application/**` no importa `astro:*`, `**/infrastructure/**`, `**/presentation/**`; `zod` y `astro/zod` prohibidos en todo `src/` salvo `src/shared/application/validation/validation.ts` y `validation.type.ts`; `src/features/*/presentation/**` solo importa de `application` los `**/application/dto/**` (las piezas de `src/shared/presentation/**` pueden importar `@/shared/application/**` y `@/shared/infrastructure/config/**`).
+- [ ] **Step 9:** `eslint.config.mjs`: `typescript-eslint` recomendado + `eslint-plugin-astro` recomendado + `no-restricted-imports` por capa (apéndice A de `ARCHITECTURE.astro.v2.md`, ruta en el spec): `src/features/*/domain/**` y `src/shared/domain/**` no importan `astro`, `astro:*`, `astro/zod`, `zod`, `@/shared/application/validation/*`, `**/infrastructure/**`, `**/presentation/**`; `src/**/application/**` no importa `astro:*`, `**/infrastructure/**`, `**/presentation/**`; `zod` y `astro/zod` prohibidos en todo `src/` salvo `src/shared/application/validation/validation.ts` y `validation.type.ts`; `src/features/*/presentation/**` solo importa de `application` los `**/application/dto/**` (las piezas de `src/layouts/**` y `src/components/**` pueden importar `@/shared/application/**` y `@/shared/infrastructure/config/**`).
 - [ ] **Step 10:** Verificar que el lint falla: añadir temporalmente `import 'astro/zod'` en un fichero `src/features/zonas/domain/_tmp.ts` → `pnpm lint` debe fallar; borrar el fichero → `pnpm lint` pasa.
 - [ ] **Step 11:** `pnpm check && pnpm lint && pnpm test && pnpm build` → todo OK.
 - [ ] **Step 12:** Commit `feat: base del proyecto con Tailwind, fuentes, lint, tests y validación`.
@@ -222,7 +222,7 @@ describe('WhatsApp', () => {
 ### Task 5: Piezas compartidas de presentación y layout
 
 **Files:**
-- Create en `src/shared/presentation/`: `layouts/base-layout.astro`, `ui/celda.astro`, `ui/reticula.astro`, `ui/boton.astro`, `ui/whatsapp-boton.astro`, `ui/whatsapp-fijo.astro`, `ui/migas.astro`, `ui/faq.astro`, `ui/cierre-whatsapp.astro`, `ui/baldosa.astro`, `site/site-header.astro`, `site/site-footer.astro`, `site/nav.type.ts`, `site/nav.ts`, `site/menu.client.ts`, `site/menu.client.test.ts`, `site/site-header.test.ts`, `ui/migas.test.ts`
+- Create en `src/` (convención Astro: `layouts/`, `components/`): `layouts/base-layout.astro`, `ui/celda.astro`, `ui/reticula.astro`, `ui/boton.astro`, `ui/whatsapp-boton.astro`, `ui/whatsapp-fijo.astro`, `ui/migas.astro`, `ui/faq.astro`, `ui/cierre-whatsapp.astro`, `ui/baldosa.astro`, `site/site-header.astro`, `site/site-footer.astro`, `site/nav.type.ts`, `site/nav.ts`, `site/menu.client.ts`, `site/menu.client.test.ts`, `site/site-header.test.ts`, `ui/migas.test.ts`
 
 **Interfaces:**
 - Consumes: `business`, `buildWhatsAppUrl`, `mensajeWhatsApp` (Task 3); assets (Task 4).
@@ -376,7 +376,7 @@ El schema vive en `src/features/zonas/application/schemas/zona-schema.ts` (const
 ### Task 12: Páginas legales
 
 **Files:**
-- Create: `src/pages/aviso-legal.astro`, `src/pages/politica-de-privacidad.astro`, `src/pages/politica-de-cookies.astro`, `src/shared/presentation/ui/texto-legal.astro`
+- Create: `src/pages/aviso-legal.astro`, `src/pages/politica-de-privacidad.astro`, `src/pages/politica-de-cookies.astro`, `src/components/ui/texto-legal.astro`
 
 - [ ] **Step 1:** Aviso legal (LSSI art. 10): titular `Sabis Mantenimiento y Reparaciones, S.L.`, NIF, domicilio social, correo, datos registrales, actividad; propiedad intelectual; responsabilidad; legislación. Todo leído de `business`.
 - [ ] **Step 2:** Privacidad (RGPD/LOPDGDD): responsable (mismos datos), datos tratados vía WhatsApp (nombre, teléfono, localidad, fotos), finalidad (atender la consulta y prestar el servicio), base jurídica (consentimiento y medidas precontractuales), conservación, destinatarios (WhatsApp/Meta como encargado, transferencia internacional), derechos y reclamación ante la AEPD.
