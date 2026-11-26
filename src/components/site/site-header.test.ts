@@ -1,8 +1,8 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import { Window } from 'happy-dom'
 import { describe, expect, it } from 'vitest'
-import SiteHeader from '@/shared/presentation/site/site-header.astro'
-import { NAV } from '@/shared/presentation/site/nav'
+import SiteHeader from '@/components/site/site-header.astro'
+import { NAV } from '@/components/site/nav'
 
 describe('SiteHeader', () => {
   it('cada ítem con hijos es un botón que controla un id existente (aria-expanded lo pone initMenu)', async () => {

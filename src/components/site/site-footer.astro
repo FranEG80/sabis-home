@@ -6,9 +6,9 @@ import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
 import estrellaVerde from '@/assets/baldosas/estrella-verde.jpg'
 import florAzul from '@/assets/baldosas/flor-azul.jpg'
 import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
-import { NAV } from '@/shared/presentation/site/nav'
-import Baldosa from '@/shared/presentation/ui/baldosa.astro'
-import WhatsAppBoton from '@/shared/presentation/ui/whatsapp-boton.astro'
+import { NAV } from '@/components/site/nav'
+import Baldosa from '@/components/ui/baldosa.astro'
+import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 
 const hijosDe = (href: string) => NAV.find((item) => item.href === href)?.hijos ?? []
 // El pie lista los servicios concretos: «Todos los servicios» solo tiene sentido en el desplegable.

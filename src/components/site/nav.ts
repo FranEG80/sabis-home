@@ -1,4 +1,4 @@
-import type { NavItem } from '@/shared/presentation/site/nav.type'
+import type { NavItem } from '@/components/site/nav.type'
 
 export const NAV: NavItem[] = [
   {

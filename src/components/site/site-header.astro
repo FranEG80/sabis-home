@@ -3,8 +3,8 @@ import { Image } from 'astro:assets'
 import { buildWhatsAppUrl, mensajeWhatsApp } from '@/shared/application/contact/whatsapp'
 import { business } from '@/shared/infrastructure/config/business'
 import logo from '@/assets/brand/logo-transparente.png'
-import { NAV } from '@/shared/presentation/site/nav'
-import IconoWhatsApp from '@/shared/presentation/ui/icono-whatsapp.astro'
+import { NAV } from '@/components/site/nav'
+import IconoWhatsApp from '@/components/ui/icono-whatsapp.astro'
 
 type Props = { localidad?: string }
 
@@ -141,7 +141,7 @@ const enlaceNav =
 </header>
 
 <script>
-  import { initMenu } from '@/shared/presentation/site/menu.client'
+  import { initMenu } from '@/components/site/menu.client'
 
   document.querySelectorAll<HTMLElement>('[data-menu]').forEach(initMenu)
 </script>

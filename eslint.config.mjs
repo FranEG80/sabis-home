@@ -15,7 +15,7 @@ const LAYERS = {
   domain: ['src/features/*/domain/**/*.ts', 'src/shared/domain/**/*.ts'],
   application: ['src/features/*/application/**/*.ts', 'src/shared/application/**/*.ts'],
   featurePresentation: ['src/features/*/presentation/**/*.{ts,astro}'],
-  sharedPresentation: ['src/shared/presentation/**/*.{ts,astro}'],
+  sharedPresentation: ['src/layouts/**/*.{ts,astro}', 'src/components/**/*.{ts,astro}'],
 }
 
 // Cada capa tiene su bloque propio sin solapes: en flat config, si dos bloques
@@ -37,13 +37,13 @@ export default [
   restrict(LAYERS.domain, [
     { group: FRAMEWORK, message: 'domain/ es TypeScript puro: sin Astro.' },
     { group: ['@/shared/application/validation/*'], message: 'domain/ no valida forma: usa value objects.' },
-    { group: ['**/infrastructure/**', '**/presentation/**'], message: 'domain/ solo depende de domain/.' },
+    { group: ['**/infrastructure/**', '**/presentation/**', '@/components/**', '@/layouts/**'], message: 'domain/ solo depende de domain/.' },
   ]),
 
   // 2. Aplicación: sin Astro, infraestructura ni presentación.
   restrict(LAYERS.application, [
     { group: ['astro:*'], message: 'application/ no depende de Astro.' },
-    { group: ['**/infrastructure/**', '**/presentation/**'], message: 'application/ no depende de infrastructure/ ni de presentation/.' },
+    { group: ['**/infrastructure/**', '**/presentation/**', '@/components/**', '@/layouts/**'], message: 'application/ no depende de infrastructure/, presentation/, components/ ni layouts/.' },
   ]),
 
   // 3. Presentación de las features: de application solo importa DTO.
@@ -57,8 +57,8 @@ export default [
 
   // 4. UI compartida: puede usar application/ y la configuración compartida.
   restrict(LAYERS.sharedPresentation, [
-    { group: ['@/features/**'], message: 'shared/presentation es genérico: no conoce features.' },
-    { group: ['@/shared/infrastructure/**', '!@/shared/infrastructure/config', '!@/shared/infrastructure/config/**'], message: 'shared/presentation solo lee la configuración.' },
+    { group: ['@/features/**'], message: 'layouts/ y components/ son genéricos: no conocen features.' },
+    { group: ['@/shared/infrastructure/**', '!@/shared/infrastructure/config', '!@/shared/infrastructure/config/**'], message: 'layouts/ y components/ solo leen la configuración.' },
   ]),
 
   // 5. Resto de src/: Zod solo por el wrapper.

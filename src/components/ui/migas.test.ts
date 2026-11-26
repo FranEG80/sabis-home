@@ -1,7 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import { Window } from 'happy-dom'
 import { describe, expect, it } from 'vitest'
-import Migas from '@/shared/presentation/ui/migas.astro'
+import Migas from '@/components/ui/migas.astro'
 
 describe('Migas', () => {
   it('renderiza una lista ordenada con la última miga como página actual sin enlace', async () => {

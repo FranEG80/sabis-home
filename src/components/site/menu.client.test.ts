@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it } from 'vitest'
-import { initMenu } from '@/shared/presentation/site/menu.client'
+import { initMenu } from '@/components/site/menu.client'
 
 function montar() {
   document.body.innerHTML = `
