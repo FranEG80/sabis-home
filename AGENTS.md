@@ -311,6 +311,28 @@ UI del sitio es `src/components/site/`; ver «Desviaciones».)
    JSON-LD y enlaces internos van sin barra (`/fontanero-motril`); la
    portada es `/`. `check-dist` lo exige. **Despliegue:** el hosting debe
    servir `/x` desde `x.html` (Netlify, Cloudflare Pages y Vercel lo hacen
-   por defecto; Apache necesita una regla de reescritura, p. ej.
-   `RewriteCond %{REQUEST_FILENAME}.html -f` + `RewriteRule ^(.+)$ $1.html [L]`,
-   y redirigir `/x/` a `/x`).
+   por defecto). En Apache hay un caso especial: `/servicios` es a la vez
+   `servicios.html` y el directorio `servicios/`, así que mod_dir
+   redirigiría `/servicios` a `/servicios/`. Hace falta `DirectorySlash Off`
+   y este `.htaccess` (el orden importa: primero la 301 de `/x/` a `/x`,
+   después la reescritura a `.html`; la reescritura no lleva `!-d`
+   precisamente porque `/servicios` también es un directorio, y se
+   condiciona a que exista el fichero `.html`):
+
+   ```apache
+   Options -MultiViews
+   DirectorySlash Off
+   RewriteEngine On
+
+   # 1. /x/ -> /x (301), salvo la portada
+   RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+   # 2. /x -> x.html, si existe ese fichero (también cuando /x es un directorio)
+   RewriteCond %{REQUEST_FILENAME}.html -f
+   RewriteRule ^(.+)$ $1.html [L]
+   ```
+
+   Con `DirectorySlash Off`, una petición a `/servicios/` no sirve el
+   directorio: la regla 1 la manda a `/servicios`, que la regla 2 resuelve
+   a `servicios.html`. Comprobar tras desplegar `/servicios`, `/servicios/`
+   y `/servicios/reparaciones`.

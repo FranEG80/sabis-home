@@ -31,7 +31,7 @@
 
 1. **Móvil y menú desplegable con teclado** — al tabular por «Servicios ▾» en 375 px, el submenú se abre con Enter/Espacio, se cierra con Escape y el foco vuelve al botón. Test en Task 5.
 2. **Mensaje de WhatsApp con tildes y signos** — el texto precargado («Hola, escribo desde Almuñécar…») llega bien codificado en la URL. Test en Task 3.
-3. **Modo en construcción con rutas profundas** — con `UNDER_CONSTRUCTION=true`, `dist/` no contiene `fontanero-motril/index.html` ni `sitemap.xml` ni `llms.txt`, y `robots.txt` es `Disallow: /`. Test en Task 2.
+3. **Modo en construcción con rutas profundas** — con `UNDER_CONSTRUCTION=true`, `dist/` no contiene `fontanero-motril.html` ni `sitemap.xml` ni `llms.txt`, y `robots.txt` es `Disallow: /`. Test en Task 2.
 4. **Contenido prohibido colado en el texto definitivo** — un redactor escribe «atendemos urgencias» en una zona: el test de contenido falla. Test en Task 14.
 5. **Coherencia NAP** — nombre, dirección y teléfono de cada sede idénticos en JSON-LD, `/contacto/`, pie y `llms.txt`, todos leídos de `business.ts`. Test en Task 6.
 
@@ -139,11 +139,11 @@ describe('filesToRemove', () => {
   const built = [
     'index.html', '404.html', 'robots.txt', 'favicon.svg', 'brand/logo.png',
     '_astro/index.abc.css', '_astro/fonts/archivo.woff2',
-    'fontanero-motril/index.html', 'servicios/index.html', 'sitemap.xml', 'llms.txt',
+    'fontanero-motril.html', 'servicios/localizacion-de-fugas.html', 'servicios.html', 'sitemap.xml', 'llms.txt',
   ]
   it('conserva solo portada, 404, robots y recursos estáticos', () => {
     expect(filesToRemove(built)).toEqual([
-      'fontanero-motril/index.html', 'servicios/index.html', 'sitemap.xml', 'llms.txt',
+      'fontanero-motril.html', 'servicios/localizacion-de-fugas.html', 'servicios.html', 'sitemap.xml', 'llms.txt',
     ])
   })
 })
@@ -303,7 +303,7 @@ El schema vive en `src/features/zonas/application/schemas/zona-schema.ts` (const
 - [ ] **Step 4:** Redactar las 6 zonas con los ángulos de la tabla del spec §5 (Motril: sede y particulares, pisos, casas y locales; La Herradura: comunidades, urbanizaciones, redes comunitarias y arquetas; Almuñécar: apartamentos y segundas residencias, fugas con el piso cerrado; Salobreña: casco antiguo e instalaciones viejas; Castell de Ferro: casas y urbanizaciones de costa; Alpujarra: cortijos y casas rurales, depósitos y tramos largos). Títulos `Fontanero en <Nombre> · Localización de fugas`. Sin hechos inventados (ni cifras, ni clientes, ni reseñas). Respetar Global Constraints.
 - [ ] **Step 5:** `src/pages/[zona].astro`: `getStaticPaths` desde `getZonasModule().queries.listar()` con `params.zona = 'fontanero-' + slug`; frontmatter ≤ 30 líneas; pasa DTO a `zona-template.astro` (estructura spec §5: H1 «Fontanero en <Nombre>», entradilla, síntomas, instrumentos con enlace, servicios con enlace, FAQ, zonas cercanas, `CierreWhatsApp` con la localidad). JSON-LD: `plumberLd` de su sede + `breadcrumbLd` + `faqLd`. Migas: Inicio › Zonas › Fontanero en <Nombre>.
 - [ ] **Step 6:** `/zonas/`: H1 «Zonas donde trabajamos», dos grupos (Costa Tropical: Motril, Salobreña, Almuñécar, La Herradura, Castell de Ferro; Alpujarra), `zona-mapa.astro` (SVG propio estático de la costa de Granada y la Alpujarra con puntos rojos en las 6 zonas, `role="img"` con `aria-label` que nombra las zonas), las dos sedes con enlace a Maps.
-- [ ] **Step 7:** `pnpm test && pnpm build` → PASS; `dist/fontanero-salobrena/index.html` existe.
+- [ ] **Step 7:** `pnpm test && pnpm build` → PASS; `dist/fontanero-salobrena.html` existe.
 - [ ] **Step 8:** Commit `feat: páginas de zona con contenido propio`.
 
 ---
