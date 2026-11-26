@@ -1,0 +1,56 @@
+---
+import type { BaseServicioDTO } from '@/features/servicios/application/dto/servicio-dto.type'
+import Baldosa from '@/components/ui/baldosa.astro'
+import Celda from '@/components/ui/celda.astro'
+import florAzul from '@/assets/baldosas/flor-azul.jpg'
+
+type Props = { bases: BaseServicioDTO[]; titulo?: string; texto?: string }
+
+const {
+  bases,
+  titulo = 'Dónde trabajamos',
+  texto = 'Vamos a tu casa, tu local o tu comunidad. Escríbenos por WhatsApp y nos movemos desde la base más cercana.',
+} = Astro.props
+
+const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
+---
+
+<section aria-labelledby="bases-titulo" class="grid gap-2">
+  <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
+    <div class="grid gap-3.5">
+      <span class={etiqueta}>Zonas</span>
+      <h2
+        id="bases-titulo"
+        class="font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]"
+      >
+        {titulo}
+      </h2>
+    </div>
+    <p class="text-gris max-w-[40ch] text-[19px] leading-[1.45] ancho:text-[21px]">{texto}</p>
+  </Celda>
+  <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.6fr)]">
+    {
+      bases.map((b) => (
+        <Celda class="grid content-start gap-4 px-6 py-9 ancho:px-9">
+          <span class={etiqueta}>Desde nuestra base en</span>
+          <h3 class="font-archivo text-marino text-[44px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[52px]">
+            {b.localidad}
+          </h3>
+          <ul class="grid">
+            {b.zonas.map((z) => (
+              <li>
+                <a
+                  href={z.href}
+                  class="font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center text-[22px] leading-tight font-semibold no-underline [font-stretch:84%]"
+                >
+                  Fontanero en {z.locativo} →
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Celda>
+      ))
+    }
+    <Baldosa baldosa={florAzul} ancho={300} sizes="(min-width: 900px) 20vw, 0px" class="hidden ancho:block" />
+  </div>
+</section>

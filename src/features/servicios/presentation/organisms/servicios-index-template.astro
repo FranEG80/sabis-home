@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets'
+import type { BaseServicioDTO, ServicioResumenDTO } from '@/features/servicios/application/dto/servicio-dto.type'
+import Baldosa from '@/components/ui/baldosa.astro'
+import Celda from '@/components/ui/celda.astro'
+import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
+import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
+import ServicioBases from '@/features/servicios/presentation/molecules/servicio-bases.astro'
+import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
+import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
+import baldosaLevantada from '@/assets/fotos/baldosa-levantada-tuberia.jpg'
+import geofonoCascos from '@/assets/fotos/geofono-cascos.jpg'
+
+type Props = { servicios: ServicioResumenDTO[]; bases: BaseServicioDTO[] }
+const { servicios, bases } = Astro.props
+
+const destacado = servicios.find((s) => s.destacado)
+const resto = servicios.filter((s) => !s.destacado)
+
+const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
+const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
+---
+
+<section aria-labelledby="servicios-titulo" class="grid gap-2 ancho:min-h-[560px] ancho:grid-cols-[.87fr_1fr]">
+  <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:py-16 ancho:pr-8 ancho:pl-13">
+    <span class={etiqueta}>Servicios</span>
+    <h1 id="servicios-titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
+      Servicios de <span class="text-rojo">fontanería</span>
+    </h1>
+    <p class="max-w-[38ch] text-[20px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">
+      Localizamos fugas antes de romper, reparamos, mantenemos y hacemos instalaciones nuevas en la Costa Tropical y la Alpujarra. ¿Tienes
+      un problema? Escríbenos y te lo solucionamos.
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <WhatsAppBoton />
+    </div>
+  </Celda>
+  <Celda secundaria class="min-h-[300px]">
+    <Image
+      src={baldosaLevantada}
+      alt="Suelo de baldosas hidráulicas con una baldosa levantada que deja ver una tubería de cobre sobre arena"
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 1440px) 750px, (min-width: 900px) 53vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 size-full object-cover"
+    />
+  </Celda>
+</section>
+
+{
+  destacado && (
+    <section aria-labelledby="destacado-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-12 ancho:px-13 ancho:py-14">
+        <span class={etiqueta}>Servicio principal</span>
+        <h2 id="destacado-titulo" class={h2}>
+          <a href={destacado.href} class="hover:text-rojo no-underline transition-colors">
+            {destacado.nombre}
+          </a>
+        </h2>
+        <p class="max-w-[40ch] text-[20px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">{destacado.entradilla}</p>
+        <a
+          href={destacado.href}
+          class="font-archivo text-rojo hover:text-rojo-hover inline-flex min-h-11 items-center self-start text-[22px] font-bold [font-stretch:84%]"
+        >
+          Cómo localizamos tu fuga →
+        </a>
+      </Celda>
+      <Celda secundaria class="min-h-[300px] ancho:min-h-[480px]">
+        <Image
+          src={geofonoCascos}
+          alt="Técnico de Sabis Home con cascos verdes y geófono"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1440px) 760px, (min-width: 900px) 53vw, 100vw"
+          class="absolute inset-0 size-full object-cover object-top"
+        />
+      </Celda>
+    </section>
+  )
+}
+
+<section aria-labelledby="resto-titulo" class="grid gap-2">
+  <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
+    <div class="grid gap-3.5">
+      <span class={etiqueta}>Además</span>
+      <h2 id="resto-titulo" class={h2}>Qué más <span class="text-rojo">hacemos</span></h2>
+    </div>
+    <p class="text-gris max-w-[36ch] text-[19px] leading-[1.45] ancho:text-[21px]">Llevamos 20 años de experiencia. Nuestra experiencia nos avala.</p>
+  </Celda>
+  <ul class="grid gap-2 ancho:grid-cols-3">
+    {
+      resto.map((s, i) => (
+        <>
+          <Celda as="li" class="flex">
+            <a href={s.href} class="group flex min-h-[220px] w-full flex-col justify-end gap-3 px-7 py-9 no-underline ancho:min-h-[300px] ancho:px-9">
+              <h3 class="font-archivo text-marino group-hover:text-rojo text-[44px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] transition-colors">
+                {s.nombre}
+              </h3>
+              <p class="max-w-[36ch] text-[19px] leading-[1.4] text-[#4a4843]">{s.entradilla}</p>
+              <span class="font-archivo text-marino group-hover:text-rojo mt-1 text-lg font-bold [font-stretch:84%]">Ver servicio →</span>
+            </a>
+          </Celda>
+          {i === 0 && (
+            <li aria-hidden="true" class="hidden ancho:block">
+              <Baldosa baldosa={florVerdeMostaza} ancho={460} sizes="(min-width: 900px) 33vw, 0px" class="size-full" />
+            </li>
+          )}
+          {i === 2 && (
+            <li aria-hidden="true" class="hidden ancho:block">
+              <Baldosa baldosa={estrellaOxblood} ancho={460} sizes="(min-width: 900px) 33vw, 0px" class="size-full" />
+            </li>
+          )}
+        </>
+      ))
+    }
+  </ul>
+</section>
+
+<ServicioBases bases={bases} />
+
+<CierreWhatsApp />

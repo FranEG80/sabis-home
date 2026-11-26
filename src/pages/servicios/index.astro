@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import ServiciosIndexTemplate from '@/features/servicios/presentation/organisms/servicios-index-template.astro'
+import { getServiciosModule } from '@/features/servicios/infrastructure/di/servicios-container'
+import { breadcrumbLd } from '@/shared/infrastructure/seo/json-ld'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+
+const { queries } = getServiciosModule()
+const [servicios, bases] = await Promise.all([queries.listar(), queries.bases()])
+const site = Astro.site?.origin ?? 'https://sabis.pro'
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Servicios', href: '/servicios/' },
+]
+---
+
+<BaseLayout
+  title={pageTitle('Servicios de fontanería en la Costa Tropical')}
+  description="Localización de fugas, reparaciones, mantenimiento e instalaciones de fontanería en la Costa Tropical y la Alpujarra. Escríbenos por WhatsApp."
+  canonicalPath="/servicios/"
+  migas={migas}
+  jsonLd={[breadcrumbLd(migas, site)]}
+>
+  <ServiciosIndexTemplate servicios={servicios} bases={bases} />
+</BaseLayout>

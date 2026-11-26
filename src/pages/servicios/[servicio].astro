@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro'
+import ServicioTemplate from '@/features/servicios/presentation/organisms/servicio-template.astro'
+import { getServiciosModule } from '@/features/servicios/infrastructure/di/servicios-container'
+import { NOMBRE_ZONA } from '@/features/zonas/domain/zonas.constants'
+import type { ServicioSlug } from '@/shared/domain/catalogo.type'
+import { breadcrumbLd, faqLd, serviceLd } from '@/shared/infrastructure/seo/json-ld'
+import { pageTitle } from '@/shared/infrastructure/seo/meta'
+
+export async function getStaticPaths() {
+  const servicios = await getServiciosModule().queries.listar()
+  return servicios.map((s) => ({ params: { servicio: s.slug }, props: { slug: s.slug } }))
+}
+
+const { slug } = Astro.props as { slug: ServicioSlug }
+const servicio = await getServiciosModule().queries.obtener(slug)
+if (!servicio) throw new Error(`Servicio sin contenido: ${slug}`)
+const site = Astro.site?.origin ?? 'https://sabis.pro'
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Servicios', href: '/servicios/' },
+  { nombre: servicio.nombre, href: servicio.href },
+]
+const jsonLd = [
+  serviceLd({ nombre: servicio.nombre, descripcion: servicio.descripcion, url: servicio.href }, site, NOMBRE_ZONA),
+  breadcrumbLd(migas, site),
+  faqLd(servicio.faq),
+]
+---
+
+<BaseLayout title={pageTitle(servicio.titulo)} description={servicio.descripcion} canonicalPath={servicio.href} migas={migas} jsonLd={jsonLd}>
+  <ServicioTemplate servicio={servicio} />
+</BaseLayout>
