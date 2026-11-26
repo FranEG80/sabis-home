@@ -1,0 +1,98 @@
+import { describe, expect, it } from 'vitest'
+import { NOMBRE_ZONA } from '@/features/zonas/domain/zonas.constants'
+import { business } from '@/shared/infrastructure/config/business'
+import {
+  breadcrumbLd,
+  faqLd,
+  organizationLd,
+  plumberLd,
+  serviceLd,
+} from '@/shared/infrastructure/seo/json-ld'
+
+const site = 'https://sabis.pro'
+const j = (x: object) => JSON.parse(JSON.stringify(x))
+
+describe('plumberLd', () => {
+  const [motril, almunecar] = business.sedes
+  const m = j(plumberLd(business, motril, site, NOMBRE_ZONA))
+  const a = j(plumberLd(business, almunecar, site, NOMBRE_ZONA))
+
+  it('datos de la sede Motril', () => {
+    expect(m['@type']).toBe('Plumber')
+    expect(m['@id']).toBe('https://sabis.pro/#sede-motril')
+    expect(m.address.streetAddress).toBe('C. Ancha')
+    expect(m.address.postalCode).toBe('18600')
+    expect(m.telephone).toBe('+34744475415')
+    expect(m.sameAs).toContain('https://maps.app.goo.gl/PMg7VPBw5P3FF7v37')
+    expect(m.areaServed.map((x: { name: string }) => x.name)).toEqual(['Motril', 'Salobreña', 'Alpujarra'])
+    expect(m.parentOrganization).toEqual({ '@id': 'https://sabis.pro/#organizacion' })
+    expect(m.openingHoursSpecification[0].dayOfWeek).toEqual([
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+    ])
+  })
+
+  it('areaServed de Almuñécar', () => {
+    expect(a.areaServed.map((x: { name: string }) => x.name)).toEqual([
+      'Almuñécar',
+      'La Herradura',
+      'Castell de Ferro',
+    ])
+  })
+
+  it('NAP coincide con la configuración', () => {
+    business.sedes.forEach((s) => {
+      const ld = j(plumberLd(business, s, site, NOMBRE_ZONA))
+      expect(ld.address.streetAddress).toBe(s.calle)
+      expect(ld.address.postalCode).toBe(s.codigoPostal)
+      expect(ld.address.addressLocality).toBe(s.localidad)
+      expect(ld.address.addressRegion).toBe(s.provincia)
+      expect(ld.address.addressCountry).toBe(s.pais)
+    })
+  })
+})
+
+describe('organizationLd', () => {
+  const o = j(organizationLd(business, site))
+  it('identidad', () => {
+    expect(o['@id']).toBe('https://sabis.pro/#organizacion')
+    expect(o.name).toBe('Sabis Home')
+    expect(o.logo).toBe('https://sabis.pro/brand/logo.png')
+    expect(o.subOrganization).toEqual([
+      { '@id': 'https://sabis.pro/#sede-motril' },
+      { '@id': 'https://sabis.pro/#sede-almunecar' },
+    ])
+  })
+  it('sin aseguradoras', () => {
+    const t = JSON.stringify(o).toLowerCase()
+    expect(t).not.toContain('mapfre')
+    expect(t).not.toContain('aseguradora')
+  })
+})
+
+describe('otros', () => {
+  it('breadcrumbLd', () => {
+    const ld = j(breadcrumbLd(
+      [
+        { nombre: 'Inicio', href: '/' },
+        { nombre: 'Servicios', href: '/servicios/' },
+        { nombre: 'Fugas', href: '/servicios/fugas/' },
+      ],
+      site,
+    ))
+    expect(ld.itemListElement[2].position).toBe(3)
+    expect(ld.itemListElement[2].item).toBe('https://sabis.pro/servicios/fugas/')
+  })
+  it('serviceLd', () => {
+    const ld = j(serviceLd({ nombre: 'X', descripcion: 'Y', url: '/x/' }, site))
+    expect(ld.provider).toEqual({ '@id': 'https://sabis.pro/#organizacion' })
+    expect(ld.areaServed).toHaveLength(6)
+  })
+  it('faqLd', () => {
+    const ld = j(faqLd([{ pregunta: 'p', respuesta: 'r' }]))
+    expect(ld.mainEntity[0].acceptedAnswer.text).toBe('r')
+  })
+})
