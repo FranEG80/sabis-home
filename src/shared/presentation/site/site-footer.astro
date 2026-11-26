@@ -10,9 +10,13 @@ import { NAV } from '@/shared/presentation/site/nav'
 import Baldosa from '@/shared/presentation/ui/baldosa.astro'
 import WhatsAppBoton from '@/shared/presentation/ui/whatsapp-boton.astro'
 
-// Sin la entrada que repite la página índice («Todos los servicios»).
-const hijosDe = (href: string) => (NAV.find((item) => item.href === href)?.hijos ?? []).filter((h) => h.href !== href)
-const servicios = [...hijosDe('/servicios/'), { label: 'Comunidades y empresas', href: '/comunidades-y-empresas/' }]
+const hijosDe = (href: string) => NAV.find((item) => item.href === href)?.hijos ?? []
+// El pie lista los servicios concretos: «Todos los servicios» solo tiene sentido en el desplegable.
+const OMITIR_EN_PIE = new Set(['Todos los servicios'])
+const servicios = [
+  ...hijosDe('/servicios/').filter((h) => !OMITIR_EN_PIE.has(h.label)),
+  { label: 'Comunidades y empresas', href: '/comunidades-y-empresas/' },
+]
 const zonas = hijosDe('/zonas/')
 
 // Cenefa del lienzo: cuatro baldosas que se repiten; en móvil, solo la primera fila de ocho.

@@ -8,8 +8,8 @@ function montar() {
       <nav>
         <ul>
           <li>
-            <button type="button" aria-expanded="false" aria-controls="sub-servicios" data-desplegable>Servicios</button>
-            <ul id="sub-servicios" hidden><li><a href="/servicios/reparaciones/">Reparaciones</a></li></ul>
+            <button type="button" aria-controls="sub-servicios" data-desplegable>Servicios</button>
+            <ul id="sub-servicios"><li><a href="/servicios/reparaciones/">Reparaciones</a></li></ul>
           </li>
         </ul>
       </nav>
@@ -28,6 +28,12 @@ const tecla = (el: Element, key: string) =>
 describe('initMenu', () => {
   beforeEach(() => {
     document.body.innerHTML = ''
+  })
+
+  it('al iniciar pone aria-expanded="false" y oculta el submenú', () => {
+    const { boton, sub } = montar()
+    expect(boton.getAttribute('aria-expanded')).toBe('false')
+    expect(sub.hidden).toBe(true)
   })
 
   it('Enter en el botón abre el submenú', () => {

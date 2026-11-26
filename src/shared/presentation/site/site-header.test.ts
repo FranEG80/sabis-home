@@ -5,7 +5,7 @@ import SiteHeader from '@/shared/presentation/site/site-header.astro'
 import { NAV } from '@/shared/presentation/site/nav'
 
 describe('SiteHeader', () => {
-  it('cada ítem con hijos es un botón aria-expanded que controla un id existente', async () => {
+  it('cada ítem con hijos es un botón que controla un id existente (aria-expanded lo pone initMenu)', async () => {
     const container = await AstroContainer.create()
     const html = await container.renderToString(SiteHeader)
     const doc = new new Window().DOMParser().parseFromString(html, 'text/html')
@@ -20,7 +20,7 @@ describe('SiteHeader', () => {
     for (const [i, item] of conHijos.entries()) {
       const boton = botones[i]
       expect(boton.textContent).toContain(item.label)
-      expect(boton.getAttribute('aria-expanded')).toBe('false')
+      expect(boton.hasAttribute('aria-expanded')).toBe(false)
       const id = boton.getAttribute('aria-controls')
       expect(id).toBeTruthy()
       expect(doc.getElementById(id as string)).not.toBeNull()

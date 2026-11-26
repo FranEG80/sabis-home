@@ -23,6 +23,8 @@ const { title, description, canonicalPath, migas, jsonLd = [], localidad, noinde
 
 const ruta = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`
 const canonical = new URL(ruta, Astro.site ?? 'https://sabis.pro').href
+// El script inline de <head> marca `html.js` antes del primer pintado: el CSS
+// pliega el menú solo si hay JS, sin parpadeo ni salto de maquetación.
 // `<` escapado para que ningún texto pueda cerrar el <script>.
 const serializar = (objeto: object) => JSON.stringify(objeto).replace(/</g, '\\u003c')
 ---
@@ -31,6 +33,7 @@ const serializar = (objeto: object) => JSON.stringify(objeto).replace(/</g, '\\u
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>

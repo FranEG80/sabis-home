@@ -26,7 +26,7 @@ const enlaceNav =
   data-menu
   class="group grid grid-cols-[minmax(0,1fr)_auto] gap-2 cabecera:min-h-25 cabecera:grid-cols-[170px_minmax(0,1fr)_200px] cabecera-xl:grid-cols-[200px_minmax(0,1fr)_260px]"
 >
-  <div class="bg-celda col-span-2 flex min-w-0 items-center px-5 py-3 group-data-[estado]:col-span-1 cabecera:col-span-1 cabecera:justify-center">
+  <div class="bg-celda col-span-2 flex min-w-0 items-center px-5 py-3 [.js_&]:col-span-1 cabecera:col-span-1 cabecera:justify-center">
     <a href="/" aria-label="Sabis Home, inicio" class="leading-none">
       <Image
         src={logo}
@@ -40,8 +40,8 @@ const enlaceNav =
     </a>
   </div>
 
-  {/* Sin JS no hay botón «Menú»: la navegación se muestra abierta. */}
-  <div class="bg-celda hidden items-center px-2 max-cabecera:group-data-[estado]:flex">
+  {/* `html.js` lo pone un script inline en <head>, antes del primer pintado: sin JS no hay botón «Menú» y la navegación se muestra abierta. */}
+  <div class="bg-celda hidden items-center px-2 max-cabecera:[.js_&]:flex">
     <button
       type="button"
       data-menu-toggle
@@ -69,7 +69,7 @@ const enlaceNav =
   <nav
     id="menu-principal"
     aria-label="Principal"
-    class="bg-celda col-span-2 min-w-0 max-cabecera:group-data-[estado=cerrado]:hidden cabecera:col-span-1 cabecera:flex cabecera:items-center cabecera:justify-center cabecera:px-5 cabecera:py-3"
+    class="bg-celda col-span-2 min-w-0 max-cabecera:[.js_header:not([data-estado=abierto])_&]:hidden cabecera:col-span-1 cabecera:flex cabecera:items-center cabecera:justify-center cabecera:px-5 cabecera:py-3"
   >
     <ul
       class="divide-junta flex flex-col divide-y py-2 cabecera:flex-row cabecera:flex-wrap cabecera:items-center cabecera:justify-center cabecera:gap-x-6 cabecera:divide-y-0 cabecera:py-0 cabecera-xl:gap-x-[38px]"
@@ -81,7 +81,6 @@ const enlaceNav =
               <button
                 type="button"
                 data-desplegable
-                aria-expanded="false"
                 aria-controls={idSubmenu(item.label)}
                 class:list={[enlaceNav, 'cursor-pointer justify-between cabecera:justify-start']}
               >
@@ -104,7 +103,7 @@ const enlaceNav =
               </button>
               <ul
                 id={idSubmenu(item.label)}
-                class="pb-3 pl-5 cabecera:[header:not([data-estado])_&]:hidden cabecera:[header:not([data-estado])_li:is(:hover,:focus-within)>&]:block cabecera:border-junta cabecera:absolute cabecera:top-full cabecera:left-1/2 cabecera:z-30 cabecera:mt-2 cabecera:w-max cabecera:min-w-64 cabecera:-translate-x-1/2 cabecera:border-8 cabecera:bg-celda cabecera:py-3 cabecera:pl-0 cabecera:shadow-[0_18px_40px_rgb(28_27_26/0.18)]"
+                class="pb-3 pl-5 [.js_&]:hidden [.js_[aria-expanded=true]+&]:block cabecera:[html:not(.js)_&]:hidden cabecera:[html:not(.js)_li:is(:hover,:focus-within)>&]:block cabecera:border-junta cabecera:absolute cabecera:top-full cabecera:left-1/2 cabecera:z-30 cabecera:mt-2 cabecera:w-max cabecera:min-w-64 cabecera:-translate-x-1/2 cabecera:border-8 cabecera:bg-celda cabecera:py-3 cabecera:pl-0 cabecera:shadow-[0_18px_40px_rgb(28_27_26/0.18)]"
               >
                 {item.hijos.map((hijo) => (
                   <li>
