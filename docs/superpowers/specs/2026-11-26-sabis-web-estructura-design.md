@@ -75,7 +75,7 @@ tres objetivos:
 | Correo (solo aviso legal y privacidad) | sabislocalizacion@gmail.com |
 | Perfiles de empresa de Google | Dos: Motril («Sabis mantenimiento y reparaciones SLU») y Almuñécar («SABIS mantenimientos y reparaciones S.L.U.») |
 
-Las direcciones van sin número de portal, tal cual. En los datos
+Las direcciones van sin número de portal, tal cual, y **no se muestran en la web**: las sedes no son locales visitables (el fontanero va al cliente). En la web se habla de «nuestra base en Motril / Almuñécar». En los datos estructurados `PostalAddress` lleva solo localidad, código postal, provincia y país (sin calle ni coordenadas). El domicilio social sí aparece en las páginas legales porque la LSSI lo exige. En los datos
 estructurados: `name` «Sabis Home», `legalName` la razón social.
 
 Datos aún no facilitados (se rellenan con valores verosímiles y van a

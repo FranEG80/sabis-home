@@ -367,7 +367,7 @@ El schema vive en `src/features/zonas/application/schemas/zona-schema.ts` (const
 
 - [ ] **Step 1:** `/nosotros/`: H1 «Somos de aquí y trabajamos aquí», 20 años, forma de trabajar (localizar antes de abrir), las dos sedes. Sin cifras inventadas.
 - [ ] **Step 2:** `/comunidades-y-empresas/`: H1 «Fontanería para comunidades, administradores de fincas y empresas», redes comunitarias de presión y saneamiento, arquetas sin localizar, cámara de arquetas, mantenimiento, La Herradura destacada; FAQ ≥ 3 con `faqLd`; `serviceLd`.
-- [ ] **Step 3:** `/contacto/`: H1 «Contacto», «Solo por WhatsApp», qué contar (localidad, tipo de inmueble, síntomas, fotos), botón grande, las dos sedes con dirección y enlace a Maps. Sin teléfono visible ni correo.
+- [ ] **Step 3:** `/contacto/`: H1 «Contacto», «Solo por WhatsApp», qué contar (localidad, tipo de inmueble, síntomas, fotos), botón grande, las dos bases (Motril y Almuñécar) con las zonas que atiende cada una y enlace a su perfil de Google, sin dirección postal (no son locales visitables). Sin teléfono visible ni correo.
 - [ ] **Step 4:** `404.astro`: «Esta página no existe», enlaces a inicio, servicios, zonas y WhatsApp.
 - [ ] **Step 5:** `pnpm build` → PASS. Commit `feat: nosotros, comunidades, contacto y 404`.
 
@@ -393,7 +393,7 @@ El schema vive en `src/features/zonas/application/schemas/zona-schema.ts` (const
 **Interfaces:**
 - Produces: `rutasPublicas(zonas: ZonaResumenDTO[], servicios: ServicioResumenDTO[], instrumentos: InstrumentoResumenDTO[]): string[]` (paths con barra final, sin 404); `buildLlmsTxt(b: Business, secciones: { titulo: string; enlaces: { nombre: string; url: string; descripcion: string }[] }[]): string`.
 
-- [ ] **Step 1: Failing tests**: `rutasPublicas` devuelve 26 rutas (home, nosotros, comunidades, contacto, 3 legales, zonas + 6, servicios + 5, instrumentos + 5) y contiene `/fontanero-la-herradura/`; `buildLlmsTxt` empieza por `# Sabis Home`, incluye una línea `> ` de resumen, las dos sedes con dirección, `https://wa.me/34744475415` y una sección por bloque con enlaces absolutos; no contiene `mapfre`.
+- [ ] **Step 1: Failing tests**: `rutasPublicas` devuelve 26 rutas (home, nosotros, comunidades, contacto, 3 legales, zonas + 6, servicios + 5, instrumentos + 5) y contiene `/fontanero-la-herradura/`; `buildLlmsTxt` empieza por `# Sabis Home`, incluye una línea `> ` de resumen, las dos bases (Motril y Almuñécar) con sus zonas, sin dirección postal, `https://wa.me/34744475415` y una sección por bloque con enlaces absolutos; no contiene `mapfre`.
 - [ ] **Step 2:** `pnpm test` → FAIL.
 - [ ] **Step 3:** Implementar. `robots.txt`: `Allow: /` + `Sitemap: https://sabis.pro/sitemap.xml` (la Task 2 lo sobrescribe en modo construcción).
 - [ ] **Step 4:** `pnpm test && pnpm build && pnpm test:uc` → PASS (con el modo construcción, `sitemap.xml` y `llms.txt` desaparecen).
