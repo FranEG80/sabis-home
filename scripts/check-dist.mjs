@@ -1,0 +1,139 @@
+// Revisión del HTML construido en dist/. Se ejecuta tras `astro build` (web completa).
+// Falla (exit 1) si alguna página incumple las reglas de SEO, accesibilidad o contenido.
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { buscarProhibidos } from '../src/shared/domain/contenido-prohibido.ts'
+
+const SITE = 'https://sabis.pro'
+const dist = join(process.cwd(), 'dist')
+/** Únicas páginas donde se admite un enlace mailto: (la LSSI exige mostrar un correo). */
+const MAILTO_PERMITIDO = new Set(['/aviso-legal/', '/politica-de-privacidad/'])
+const PAGINA_404 = '/404/'
+
+if (!existsSync(join(dist, 'index.html'))) {
+  console.error('dist/index.html no existe: ejecuta `astro build` antes.')
+  process.exit(1)
+}
+
+const walk = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
+  )
+
+/** `dist/x/index.html` → `/x/`; `dist/404.html` → `/404/`. */
+const rutaDe = (file) => {
+  const rel = relative(dist, file).split('\\').join('/')
+  if (rel === 'index.html') return '/'
+  if (rel.endsWith('/index.html')) return '/' + rel.slice(0, -'index.html'.length)
+  return '/' + rel.replace(/\.html$/, '/')
+}
+
+const decodificar = (s) =>
+  s
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+
+const atributo = (tag, nombre) => {
+  const m = tag.match(new RegExp(`\\s${nombre}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'))
+  if (m) return decodificar(m[2] ?? m[3] ?? m[4] ?? '')
+  // Atributo booleano sin valor (`<img alt>` equivale a `alt=""`).
+  return new RegExp(`\\s${nombre}(?=[\\s/>])`, 'i').test(tag) ? '' : undefined
+}
+
+/** Texto que lee una persona o un buscador: cuerpo sin código, atributos legibles y JSON-LD. */
+const textoLegible = (html) => {
+  const jsonLd = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1])
+  const atributos = [...html.matchAll(/\s(?:alt|title|aria-label|content|placeholder)="([^"]*)"/gi)].map((m) => m[1])
+  const cuerpo = html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+  return decodificar([cuerpo, ...atributos, ...jsonLd].join('\n'))
+}
+
+/** Resuelve un enlace interno a un fichero de dist/, o devuelve null si no existe. */
+const existeEnDist = (ruta) => {
+  const limpia = decodeURI(ruta.split('#')[0].split('?')[0])
+  if (limpia === '') return true
+  const destino = join(dist, limpia)
+  if (limpia.endsWith('/')) return existsSync(join(destino, 'index.html'))
+  if (existsSync(destino) && statSync(destino).isFile()) return true
+  return existsSync(join(destino, 'index.html'))
+}
+
+const errores = []
+const titulos = new Map()
+const descripciones = new Map()
+const canonicas = new Map()
+
+const paginas = walk(dist).filter((f) => f.endsWith('.html'))
+
+for (const file of paginas) {
+  const ruta = rutaDe(file)
+  const html = readFileSync(file, 'utf8')
+  const fallo = (msg) => errores.push(`${ruta}: ${msg}`)
+
+  if (!/<html[^>]*\slang="es"/i.test(html)) fallo('falta <html lang="es">')
+
+  const h1 = html.match(/<h1[\s>]/gi)?.length ?? 0
+  if (h1 !== 1) fallo(`tiene ${h1} <h1> (debe haber exactamente 1)`)
+
+  const titulo = decodificar(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim()
+  if (!titulo) fallo('<title> vacío o ausente')
+  else titulos.set(titulo, [...(titulos.get(titulo) ?? []), ruta])
+
+  const metaDesc = [...html.matchAll(/<meta\s[^>]*>/gi)].map((m) => m[0]).find((t) => atributo(t, 'name') === 'description')
+  const descripcion = metaDesc ? (atributo(metaDesc, 'content') ?? '').trim() : ''
+  if (!descripcion) fallo('meta description vacía o ausente')
+  else descripciones.set(descripcion, [...(descripciones.get(descripcion) ?? []), ruta])
+
+  const canonTags = [...html.matchAll(/<link\s[^>]*>/gi)].map((m) => m[0]).filter((t) => atributo(t, 'rel') === 'canonical')
+  if (canonTags.length !== 1) fallo(`tiene ${canonTags.length} <link rel="canonical"> (debe haber 1)`)
+  else {
+    const canonica = atributo(canonTags[0], 'href') ?? ''
+    if (!canonica.startsWith(`${SITE}/`) || !canonica.endsWith('/')) fallo(`canónica no absoluta o sin barra final: ${canonica}`)
+    // La 404 no es una URL publicable: su canónica no tiene que existir ni ser única.
+    else if (ruta !== PAGINA_404) {
+      canonicas.set(canonica, [...(canonicas.get(canonica) ?? []), ruta])
+      if (!existeEnDist(canonica.slice(SITE.length))) fallo(`la canónica no corresponde a ninguna página: ${canonica}`)
+    }
+  }
+
+  for (const [img] of html.matchAll(/<img\s[^>]*>/gi)) {
+    if (atributo(img, 'alt') === undefined) fallo(`<img> sin atributo alt: ${atributo(img, 'src')}`)
+  }
+
+  for (const termino of buscarProhibidos(textoLegible(html))) fallo(`contiene un término prohibido: ${termino}`)
+
+  for (const [tag] of html.matchAll(/<(?:a|link|img|script|source)\s[^>]*>/gi)) {
+    if (tag.startsWith('<link') && atributo(tag, 'rel') === 'canonical') continue // revisada arriba
+    for (const attr of ['href', 'src']) {
+      const valor = atributo(tag, attr)
+      if (valor === undefined) continue
+      if (/^tel:/i.test(valor)) fallo(`enlace tel: no permitido (${valor})`)
+      if (/^mailto:/i.test(valor) && !MAILTO_PERMITIDO.has(ruta)) fallo(`enlace mailto: fuera de las páginas legales (${valor})`)
+      const interno = valor.startsWith(`${SITE}/`) ? valor.slice(SITE.length) : valor.startsWith('/') && !valor.startsWith('//') ? valor : null
+      if (interno === null) continue
+      if (!existeEnDist(interno)) fallo(`enlace interno roto: ${valor}`)
+      const sinExtension = !/\.[a-z0-9]+$/i.test(interno.split(/[?#]/)[0])
+      if (tag.startsWith('<a') && sinExtension && !interno.split(/[?#]/)[0].endsWith('/')) fallo(`enlace interno sin barra final: ${valor}`)
+    }
+  }
+}
+
+const duplicados = (mapa, que) => {
+  for (const [valor, rutas] of mapa) if (rutas.length > 1) errores.push(`${que} repetido en ${rutas.join(', ')}: «${valor}»`)
+}
+duplicados(titulos, '<title>')
+duplicados(descripciones, 'meta description')
+duplicados(canonicas, 'canónica')
+
+if (errores.length > 0) {
+  console.error(`check-dist: ${errores.length} problema(s)\n` + errores.join('\n'))
+  process.exit(1)
+}
+console.log(`check-dist: ${paginas.length} páginas HTML revisadas, sin problemas.`)

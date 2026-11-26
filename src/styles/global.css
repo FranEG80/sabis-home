@@ -47,8 +47,16 @@
   }
 
   :focus-visible {
-    outline: 2px solid #b8352a;
+    outline: 2px solid var(--color-foco);
     outline-offset: 3px;
+  }
+
+  /* Por debajo de la cabecera de escritorio hay un botón fijo de WhatsApp abajo a la derecha:
+     al tabular, el elemento enfocado se desplaza por encima para que no quede tapado. */
+  @media (width < 1100px) {
+    html {
+      scroll-padding-bottom: 6rem;
+    }
   }
 }
 

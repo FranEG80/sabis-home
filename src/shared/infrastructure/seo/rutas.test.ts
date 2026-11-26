@@ -30,7 +30,7 @@ describe('rutasPublicas', () => {
   })
 
   const dist = join(process.cwd(), 'dist')
-  const hayDist = existsSync(join(dist, 'index.html')) && !existsSync(join(dist, 'sitemap.xml')) === false
+  const hayDist = existsSync(join(dist, 'index.html')) && existsSync(join(dist, 'sitemap.xml'))
   it.skipIf(!hayDist)('coincide con las páginas HTML construidas en dist/ (se omite si no hay build)', async () => {
     const walk = (d: string): string[] =>
       readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]))

@@ -12,8 +12,8 @@ Origen "lienzo" = diseño B (Muestrario original). Origen "archivo" = `archivo-s
 | baldosas/flor-azul.jpg | lienzo d628c64b | baldosa decorativa (mosaico repetido) | |
 | baldosas/estrella-oxblood.jpg | lienzo fa6241cc | baldosa decorativa (mosaico repetido) | |
 | fotos/baldosa-levantada-tuberia.jpg | lienzo 678fd5fb | imagen de portada: baldosa levantada con tubería de cobre | Suelo de baldosas hidráulicas con una baldosa levantada que deja ver una tubería de cobre sobre arena |
-| fotos/mapa-costa-baldosas.jpg | lienzo ffb5bbeff | zona de servicio: costa de Granada sobre baldosas | Mapa de la costa de Granada dibujado sobre baldosas, con el mar en azul y la rosa de los vientos |
-| fotos/geofono-cascos.jpg | archivo 1704981254573-edited-2-scaled | técnica: escucha con geófono | Técnico de Sabis Home con cascos verdes y geófono escuchando el terreno |
+| fotos/mapa-costa-baldosas.jpg | lienzo ffb5bbef | zona de servicio: mapa de la costa sobre baldosas (sin uso ahora) | Mapa de una costa dibujado sobre baldosas, con la tierra en verde, el mar en azul y una rosa de los vientos |
+| fotos/geofono-cascos.jpg | archivo 1704981254573-edited-2-scaled | técnica: escucha con geófono | Técnico de Sabis Home con cascos verdes y un geófono en la mano |
 | fotos/pantalla-termografica.jpg | archivo 1704981254620-edited-scaled | técnica: termografía | Pantalla de cámara termográfica Rothenberger mostrando una imagen térmica de una pared |
 | fotos/maletin-camara-inspeccion.jpg | archivo 1705606784827-2048x1151 | técnica: videoinspección | Maletín rojo abierto con cámara de inspección de tuberías y su cable enrollado |
 | fotos/sonda-geofono-camino.jpg | archivo 1705606784849-edited-scaled | técnica: geófono en campo | Técnico recorriendo un camino con la sonda del geófono apoyada en el suelo |
