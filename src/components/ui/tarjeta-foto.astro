@@ -1,12 +1,14 @@
 ---
 import type { ImageMetadata } from 'astro'
 import { Image } from 'astro:assets'
+import Baldosa from '@/components/ui/baldosa.astro'
+import florAzulMostaza from '@/assets/baldosas/flor-azul-mostaza.jpg'
 
 /**
  * Tarjeta enlazada de la retícula (instrumentos en zonas, servicios e instrumentos), como `<li>`.
  * Escritorio (`ancho`): la del lienzo, foto a sangre con el texto en blanco sobre un degradado, o celda alta sin foto.
- * Móvil: fila compacta, miniatura recortada a la izquierda (si hay foto) y nombre y lema a la derecha; toda la fila
- * es el enlace. La acción («Cómo funciona →») solo se ve en escritorio; en móvil sigue en el nombre accesible.
+ * Móvil: fila compacta, miniatura recortada a la izquierda (sin foto, una baldosa en el mismo hueco para que la
+ * columna no se descuadre) y nombre y lema a la derecha; toda la fila es el enlace. La acción («Cómo funciona →») solo se ve en escritorio; en móvil sigue en el nombre accesible.
  */
 type Props = {
   href: string
@@ -60,7 +62,10 @@ const lemaMovil = 'text-[17px] leading-snug text-[#4a4843]'
       </a>
     </li>
   ) : (
-    <li class:list={['bg-celda relative flex min-w-0 ancho:min-h-[380px]', clase]}>
+    <li class:list={['bg-celda relative flex min-h-28 min-w-0 pl-[104px] ancho:min-h-[380px] ancho:pl-0', clase]}>
+      <div aria-hidden="true" class="absolute inset-y-0 left-0 w-[104px] ancho:hidden">
+        <Baldosa baldosa={florAzulMostaza} ancho={104} sizes="(max-width: 899px) 104px, 0px" class="size-full" />
+      </div>
       <a href={href} class:list={[enlaceMovil, 'w-full ancho:justify-end ancho:gap-3 ancho:px-9 ancho:py-9']}>
         <Titulo class:list={[tituloMovil, 'text-marino group-hover:text-rojo transition-colors ancho:text-[44px]']}>{titulo}</Titulo>
         <p class:list={[lemaMovil, 'max-w-[32ch] ancho:text-[21px] ancho:leading-[1.4]']}>{lema}</p>

@@ -53,18 +53,24 @@ describe.skipIf(!hayDist)('móvil compacto (dist/)', () => {
       const seccion = h.slice(h.indexOf(`id="${id}"`)).match(/<ul[\s\S]*?<\/ul>/)?.[0] ?? ''
       const tarjetas = [...seccion.matchAll(/<li class="([^"]*)"[^>]*>([\s\S]*?)<\/li>/g)].filter(([, , d]) => d.includes('<a '))
       expect(tarjetas.length, archivo).toBeGreaterThan(1)
+      let sinFoto = 0
       for (const [, clase, dentro] of tarjetas) {
+        if (dentro.includes('ancho:hidden">')) sinFoto++
         expect(clase, archivo).toMatch(/\brelative\b/)
         expect(clase, archivo).toMatch(/\bancho:min-h-\[380px\]/)
         expect(dentro, archivo).toMatch(/max-ancho:after:inset-0/)
         // La acción no se pierde: en móvil queda para lectores de pantalla.
         expect(dentro, archivo).toMatch(/max-ancho:sr-only[^>]*>Cómo funciona →/)
-        const img = dentro.match(/<img[^>]*>/)?.[0]
-        if (img) {
+        // Misma columna de 104 px en móvil: la foto recortada o, sin foto, una baldosa decorativa en su hueco.
+        expect(clase, archivo).toMatch(/\bpl-\[104px\][\s\S]*\bancho:pl-0\b/)
+        const hueco = dentro.match(/<div aria-hidden="true" class="absolute inset-y-0 left-0 w-\[104px\] ancho:hidden">/)
+        const img = dentro.match(/<img[^>]*>/)?.[0] ?? ''
+        if (!hueco) {
           expect(img, archivo).toMatch(/\salt="[^"]+"/)
           expect(img, archivo).toMatch(/w-\[104px\][^"]*ancho:w-full/)
         }
       }
+      if (archivo === 'fontanero-motril.html') expect(sinFoto, 'Motril: medidor de humedad sin foto').toBe(1)
     }
   })
 })

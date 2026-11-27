@@ -8,7 +8,7 @@ const { servicios, class: clase } = Astro.props
 const { principales, otros } = servicios
 ---
 
-<Celda class:list={['grid content-center gap-3 px-5 py-8 ancho:px-7.5', clase]}>
+<Celda class:list={['grid content-center gap-3 px-3.5 py-8 min-[360px]:px-5 ancho:px-7.5', clase]}>
   <h3 class={ETIQUETA}>Servicios</h3>
   <ul>
     {

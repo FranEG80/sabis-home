@@ -29,10 +29,11 @@ const { servicios, zonas, anios } = Astro.props
   <div class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] cabecera:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)]">
     <div class="grid gap-junta ancho:grid-rows-[auto_1fr]">
       <div class="grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-junta">
-        <Celda class="grid content-center gap-3 px-6 py-8 ancho:px-7.5">
+        {/* La cifra se mide con el ancho de su celda (cqi) para que «+20 años» quepa siempre en una línea. */}
+        <Celda class="@container grid content-center gap-3 px-6 py-8 ancho:px-7.5">
           <span class={ETIQUETA}>Experiencia</span>
           <p
-            class="font-archivo text-marino text-[56px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[clamp(64px,6.1vw,88px)]"
+            class="font-archivo text-marino text-[clamp(36px,28cqi,88px)] leading-[.9] font-extrabold tracking-[-0.012em] whitespace-nowrap [font-stretch:68%]"
           >
             {experienciaDestacada(anios)}
           </p>

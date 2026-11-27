@@ -17,13 +17,14 @@ const {
   class: clase,
 } = Astro.props
 
-// Posición (% del mapa) de la diana y lado de la etiqueta, copiados del lienzo.
-type Marca = { x: number; y: number; lado: 'arriba' | 'derecha' | 'abajo' }
+// Posición (% del mapa) de la diana y lado de la etiqueta, copiados del lienzo. `ladoMovil`: lado por debajo de
+// `ancho`, donde las placas no caben una junto a otra (Salobreña y Motril se tocaban a 320–375 px).
+type Lado = 'arriba' | 'derecha' | 'abajo'
+type Marca = { x: number; y: number; lado: Lado; ladoMovil?: Lado }
 const MARCAS: Partial<Record<ZonaSlug, Marca>> = {
   'la-herradura': { x: 16.4, y: 69.8, lado: 'abajo' },
   almunecar: { x: 28.8, y: 70.4, lado: 'arriba' },
-  salobrena: { x: 56.1, y: 65.6, lado: 'arriba' },
-  // Motril, algo desplazada a la derecha para no rozar «Salobreña» en móvil.
+  salobrena: { x: 56.1, y: 65.6, lado: 'arriba', ladoMovil: 'abajo' },
   motril: { x: 73.5, y: 65.8, lado: 'derecha' },
 }
 const marcas = zonas.flatMap((z) => {
@@ -33,20 +34,23 @@ const marcas = zonas.flatMap((z) => {
 const nombres = new Intl.ListFormat('es', { type: 'conjunction' }).format(marcas.map((m) => m.zona.nombre))
 const alt = `Mapa en azulejos de la Costa Tropical, con la tierra en verde y el mar en azul, que marca ${nombres}.`
 
-const marca = {
-  // El enlace es la etiqueta; la diana cuelga de él justo en el punto del mapa.
-  arriba: 'flex items-end pb-5 -translate-x-1/2 -translate-y-full',
-  derecha: 'flex items-end pb-5 -translate-x-[30%] -translate-y-full',
-  abajo: 'flex items-start pt-5 -translate-x-[35%]',
+// La diana va en el punto exacto del mapa; el enlace (objetivo de 44 px de alto con la placa dentro) se separa de
+// ella por encima o por debajo, así las cajas de dos marcas vecinas no se pisan aunque sus puntos estén a la par.
+// Clases literales por lado y por tramo para que Tailwind las genere.
+const enlaceMovil: Record<Lado, string> = {
+  arriba: 'max-ancho:-translate-x-1/2 max-ancho:translate-y-[calc(-100%-13px)]',
+  derecha: 'max-ancho:-translate-x-[30%] max-ancho:translate-y-[calc(-100%-13px)]',
+  abajo: 'max-ancho:-translate-x-[35%] max-ancho:translate-y-[13px]',
 }
-const diana = {
-  arriba: 'bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2',
-  derecha: 'bottom-0 left-[30%] -translate-x-1/2 translate-y-1/2',
-  abajo: 'top-0 left-[35%] -translate-x-1/2 -translate-y-1/2',
+const enlaceEscritorio: Record<Lado, string> = {
+  arriba: 'ancho:-translate-x-1/2 ancho:translate-y-[calc(-100%-max(13px,1.9cqw))]',
+  derecha: 'ancho:-translate-x-[30%] ancho:translate-y-[calc(-100%-max(13px,1.9cqw))]',
+  abajo: 'ancho:-translate-x-[35%] ancho:translate-y-[max(13px,1.9cqw)]',
 }
 // El azul del logo sobre el mapa no llega a 3:1 (≈2:1): cada nombre va sobre una placa de celda (azul sobre
-// celda ≈7:1, AA también para texto normal). Tamaño ≥19 px en negrita para que se lea a la escala del mapa.
-const placa = 'bg-celda/95 text-marino px-2 py-1.5 rounded-boton shadow-[0_1px_3px_rgb(28_27_26/.25)]'
+// celda ≈7:1, AA también para texto normal). En móvil, placa y letra algo menores (17 px) para que no se toquen.
+const placa =
+  'bg-celda/95 text-marino rounded-boton px-1.5 py-1 text-[17px] shadow-[0_1px_3px_rgb(28_27_26/.25)] ancho:px-2 ancho:py-1.5 ancho:text-[max(19px,3.25cqw)]'
 ---
 
 <div class:list={['@container grid', clase]}>
@@ -69,17 +73,7 @@ const placa = 'bg-celda/95 text-marino px-2 py-1.5 rounded-boton shadow-[0_1px_3
     />
     {
       marcas.map((m) => (
-        <a
-          href={m.zona.href}
-          class:list={[
-            'font-archivo absolute min-h-11 text-[max(19px,3.25cqw)] leading-none font-extrabold whitespace-nowrap no-underline [font-stretch:72%]',
-            'hover:underline hover:decoration-2 hover:underline-offset-[.12em] focus-visible:outline-offset-0',
-            marca[m.lado],
-          ]}
-          style={`left:${m.x}%;top:${m.y}%`}
-        >
-          <span class="sr-only">Fontanero en </span>
-          <span data-placa class={placa}>{m.zona.nombre}</span>
+        <>
           <svg
             viewBox="0 0 40 40"
             aria-hidden="true"
@@ -88,12 +82,26 @@ const placa = 'bg-celda/95 text-marino px-2 py-1.5 rounded-boton shadow-[0_1px_3
             stroke="currentColor"
             stroke-width="3.5"
             stroke-linecap="round"
-            class:list={['text-rojo absolute size-[max(26px,3.75cqw)]', diana[m.lado]]}
+            class="text-rojo pointer-events-none absolute size-[max(26px,3.75cqw)] -translate-1/2"
+            style={`left:${m.x}%;top:${m.y}%`}
           >
             <circle cx="20" cy="20" r="10" fill="#f2f0eb" fill-opacity=".9" />
             <path d="M20 2v10M20 28v10M2 20h10M28 20h10" />
           </svg>
-        </a>
+          <a
+            href={m.zona.href}
+            class:list={[
+              'font-archivo absolute flex min-h-11 items-center leading-none font-extrabold whitespace-nowrap no-underline [font-stretch:72%]',
+              'hover:underline hover:decoration-2 hover:underline-offset-[.12em] focus-visible:outline-offset-0',
+              enlaceMovil[m.ladoMovil ?? m.lado],
+              enlaceEscritorio[m.lado],
+            ]}
+            style={`left:${m.x}%;top:${m.y}%`}
+          >
+            <span class="sr-only">Fontanero en </span>
+            <span data-placa class={placa}>{m.zona.nombre}</span>
+          </a>
+        </>
       ))
     }
   </div>
