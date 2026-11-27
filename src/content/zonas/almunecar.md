@@ -4,7 +4,7 @@ nombre: Almuñécar
 comarca: Costa Tropical
 titulo: Fontanero en Almuñécar · Localización de fugas
 descripcion: Fontanero en Almuñécar, con base propia en el pueblo. Fugas en apartamentos y segundas residencias, también cuando el piso está cerrado.
-entradilla: Tu apartamento en Almuñécar lleva semanas cerrado y el vecino de abajo te avisa de una mancha. Vamos, localizamos la fuga y te lo contamos.
+entradilla: Tu apartamento lleva semanas cerrado y el vecino de abajo te avisa de una mancha. Desde Almuñécar vamos y localizamos la fuga.
 enfoque: "Apartamentos y segundas residencias: fugas que aparecen mientras el piso está cerrado."
 publico: particulares
 sede: almunecar

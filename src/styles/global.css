@@ -105,15 +105,14 @@
   .prosa p:last-child {
     margin-bottom: 0;
   }
+  /* Entrada visible: una o dos frases, a tamaño de cuerpo y con medida corta. */
   .prosa > p:first-child {
-    font-size: 22px;
-    line-height: 1.5;
+    max-width: 34em;
     color: var(--color-azul);
   }
   /* Dentro de un «Saber más» no hay entradilla: todos los párrafos son cuerpo. */
   .saber-mas .prosa > p:first-child {
-    font-size: 19px;
-    line-height: 1.65;
+    max-width: 64ch;
     color: inherit;
   }
   .prosa a {
@@ -132,8 +131,34 @@
   }
 }
 
+/* Botón fijo de WhatsApp (móvil y tableta): no aparece hasta que el hero, con sus propios botones, ha subido;
+   así no tapa los botones de la primera pantalla. Es un cambio en seco ligado al scroll, sin movimiento, y
+   por eso sigue activo con movimiento reducido. Sin `animation-timeline` el botón se ve siempre. */
+@keyframes wa-fijo-aparece {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+  to {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .wa-fijo {
+    /* Longhands y variable: el minificador no debe juntarlos en el shorthand `animation`, que no admite timeline. */
+    --wa-fijo-timeline: scroll(root);
+    animation-name: wa-fijo-aparece !important;
+    animation-timing-function: steps(1, end) !important;
+    animation-fill-mode: both !important;
+    animation-duration: auto !important;
+    animation-timeline: var(--wa-fijo-timeline) !important;
+    animation-range: 0 40vh !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.wa-fijo),
   *::before,
   *::after {
     animation: none !important;

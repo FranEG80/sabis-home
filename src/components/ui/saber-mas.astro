@@ -1,42 +1,55 @@
 ---
 /**
  * Desplegable «Saber más» para el texto largo: cerrado por defecto, sin JS, con el contenido en el HTML.
- * El título va dentro del `summary` como encabezado (`nivel`) para que siga en el índice de encabezados.
+ * El título va como encabezado FUERA del `summary` (VoiceOver iOS no anuncia bien un encabezado dentro de un
+ * `summary`); el `summary` dice «Saber más: <título>» (el título, solo para lectores de pantalla).
  */
 type Props = {
+  /** HTML del título (puede traer entidades de Markdown). */
   titulo: string
-  /** Encabezado del título dentro del `summary`. */
-  nivel?: 'h2' | 'h3'
+  /** Encabezado del título; `ninguno` cuando la celda ya tiene su propio título visible. */
+  nivel?: 'h2' | 'h3' | 'ninguno'
   /** id del encabezado (el de Markdown, para no romper anclas). */
   id?: string
+  /** Fila con línea de junta arriba (lista de desplegables) o suelto dentro de una tarjeta. */
+  fila?: boolean
+  /** Muestra el título junto a «Saber más» (por defecto, solo si no hay encabezado). */
+  tituloVisible?: boolean
   class?: string
 }
 
-const { titulo, nivel: Nivel = 'h2', id, class: clase } = Astro.props
+const { titulo, nivel = 'h2', id, fila = true, tituloVisible, class: clase } = Astro.props
+const Nivel = nivel === 'ninguno' ? undefined : nivel
+const verTitulo = tituloVisible ?? !Nivel
+const tituloTexto = titulo.replace(/<[^>]+>/g, '')
 ---
 
-<details data-saber-mas class:list={['saber-mas group border-junta border-t-2', clase]}>
-  <summary
-    class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 py-6 [&::-webkit-details-marker]:hidden"
-  >
-    <span class="grid gap-1.5">
-      <span class="text-gris text-[14px] font-semibold tracking-[.18em] uppercase">Saber más</span>
+<div class:list={['saber-mas', fila && 'border-junta border-t-2 pt-6 pb-3', clase]}>
+  {
+    Nivel && (
       <Nivel
         id={id}
-        class="font-archivo text-marino group-hover:text-rojo text-[26px] leading-[1.05] font-bold tracking-[-0.01em] text-balance [font-stretch:76%] transition-colors ancho:text-[30px]"
+        class="font-archivo text-marino scroll-mt-4 text-[26px] leading-[1.05] font-bold tracking-[-0.01em] text-balance [font-stretch:76%] ancho:text-[30px]"
         set:html={titulo}
       />
-    </span>
-    <span
-      aria-hidden="true"
-      class="border-marino text-marino grid size-11 shrink-0 place-items-center rounded-boton border-2 transition-transform duration-250 group-open:rotate-180"
+    )
+  }
+  <details data-saber-mas class="group">
+    <summary
+      class="font-archivo text-marino hover:text-rojo inline-flex min-h-11 cursor-pointer list-none items-center gap-3 text-[19px] font-bold [font-stretch:84%] transition-colors [&::-webkit-details-marker]:hidden"
     >
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M5 8l5 5 5-5" />
-      </svg>
-    </span>
-  </summary>
-  <div class="prosa pb-8">
-    <slot />
-  </div>
-</details>
+      <span>Saber más<span class:list={[!verTitulo && 'sr-only']} set:html={`: ${tituloTexto}`} /></span>
+      <span
+        aria-hidden="true"
+        class="border-marino grid size-8 shrink-0 place-items-center rounded-boton border-2 transition-transform duration-250 group-open:rotate-180 group-hover:border-rojo"
+      >
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 8l5 5 5-5" />
+        </svg>
+      </span>
+    </summary>
+    <div class="prosa pt-3 pb-5">
+      <slot />
+    </div>
+  </details>
+</div>

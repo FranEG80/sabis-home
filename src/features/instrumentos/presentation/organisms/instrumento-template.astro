@@ -7,6 +7,8 @@ import Celda from '@/components/ui/celda.astro'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import Faq from '@/components/ui/faq.astro'
 import ProsaDesplegable from '@/components/ui/prosa-desplegable.astro'
+import SaberMas from '@/components/ui/saber-mas.astro'
+import { apartarSeccion } from '@/components/ui/secciones-prosa'
 import { experienciaDestacada } from '@/shared/domain/experiencia'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 import InstrumentoTarjeta from '@/features/instrumentos/presentation/molecules/instrumento-tarjeta.astro'
@@ -21,6 +23,9 @@ const { instrumento, anios } = Astro.props
 const portada = fotoInstrumento(instrumento.foto)
 const suelo = portada ? undefined : (await getImage({ src: florAzul, width: 400 })).src
 const mosaico = (await getImage({ src: florAzulMostaza, width: 480 })).src
+
+// «En qué averías lo usamos» cuenta lo mismo que «Cuándo lo usamos»: va dentro de esa sección.
+const { html: cuerpo, seccion: averias } = apartarSeccion(instrumento.html, /^En qué averías/i)
 
 // Usos en dos columnas: si quedan impares, una baldosa cierra la fila.
 const usoImpar = instrumento.cuandoSeUsa.length % 2 === 1
@@ -79,7 +84,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
 <section aria-label={instrumento.nombre} class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
   <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
     <span class={etiqueta}>{instrumento.nombre}</span>
-    <ProsaDesplegable html={instrumento.html} class="mt-6" />
+    <ProsaDesplegable html={cuerpo} class="mt-6" />
   </Celda>
   <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
     <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
@@ -123,6 +128,15 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
       )
     }
   </ol>
+  {
+    averias && (
+      <Celda class="px-6 py-4 ancho:px-13">
+        <SaberMas titulo={averias.titulo} nivel="ninguno" fila={false}>
+          <Fragment set:html={averias.cuerpo} />
+        </SaberMas>
+      </Celda>
+    )
+  }
 </section>
 
 <section aria-labelledby="servicios-titulo" class="grid gap-2 ancho:grid-cols-[.87fr_1fr]">

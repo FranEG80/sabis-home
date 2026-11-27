@@ -152,7 +152,7 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
     <ProsaDesplegable html={zona.html} class="mt-8" />
   </Celda>
   <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
-    <ZonaSede sede={zona.sede} actual={zona.slug} />
+    <ZonaSede sede={zona.sede} actual={zona.slug} cercanas={zona.cercanas} hrefTodas="/zonas" />
     <div
       aria-hidden="true"
       class="bg-celda-2 hidden min-h-[320px] bg-size-[100%_auto] bg-top bg-repeat-y ancho:block"
@@ -256,34 +256,6 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
 </section>
 
 <Faq titulo={`Preguntas frecuentes en ${zona.locativo}`} preguntas={zona.faq} />
-
-<section aria-labelledby="cercanas-titulo" class="grid gap-2">
-  <Celda class="px-6 pt-10 pb-8 ancho:px-13 ancho:pt-11 ancho:pb-12">
-    <h2 id="cercanas-titulo" class={h2}>Zonas cercanas</h2>
-  </Celda>
-  <ul class="grid grid-cols-1 gap-2 ancho:grid-cols-4">
-    {
-      zona.cercanas.map((c) => (
-        <Celda as="li" class="flex">
-          <a href={c.href} class="group flex min-h-[150px] w-full flex-col justify-end gap-1 px-7 py-7 no-underline">
-            <span class="text-gris text-[15px]">Fontanero en</span>
-            <span class="font-archivo text-marino group-hover:text-rojo text-[36px] leading-none font-extrabold [font-stretch:68%] transition-colors">
-              {c.locativo} →
-            </span>
-          </a>
-        </Celda>
-      ))
-    }
-    <Celda as="li" class="flex">
-      <a href="/zonas" class="group flex min-h-[150px] w-full flex-col justify-end gap-1 px-7 py-7 no-underline">
-        <span class="text-gris text-[15px]">Costa Tropical y Alpujarra</span>
-        <span class="font-archivo text-rojo group-hover:text-rojo-hover text-[36px] leading-none font-extrabold [font-stretch:68%] transition-colors">
-          Todas las zonas →
-        </span>
-      </a>
-    </Celda>
-  </ul>
-</section>
 
 <CierreWhatsApp localidad={zona.locativo} />
 

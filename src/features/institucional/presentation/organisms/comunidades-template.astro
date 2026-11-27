@@ -13,7 +13,6 @@ import { CABECERA, ENLACE, ENTRADILLA, ETIQUETA, FRASE, H1, H2, H3, PORTADA, TEX
 import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
 import florAzul from '@/assets/baldosas/flor-azul.jpg'
 import lisoAzul from '@/assets/baldosas/liso-azul.jpg'
-import maletinCamara from '@/assets/fotos/maletin-camara-inspeccion.jpg'
 import sondaGeofono from '@/assets/fotos/sonda-geofono-camino.jpg'
 
 type Props = {
@@ -32,11 +31,13 @@ type Props = {
 }
 const { faq, enlaces, anios } = Astro.props
 
-const trabajos = [
+// Cada tarjeta: una frase a la vista y el resto en un «Saber más».
+type Trabajo = { titulo: string; texto: string; mas: string[]; tituloMas?: string; enlaces: { nombre: string; href: string }[] }
+const trabajos: Trabajo[] = [
   {
     titulo: 'Redes comunitarias de presión',
-    texto:
-      'El tramo entre el contador general y los de cada vivienda va bajo jardines, viales y garajes. Cuando el contador general marca más de lo que suman los vecinos, buscamos la fuga con geófono y gas trazador.',
+    texto: 'El tramo entre el contador general y los de cada vivienda va bajo jardines, viales y garajes.',
+    mas: ['Cuando el contador general marca más de lo que suman los vecinos, buscamos la fuga con geófono y gas trazador.'],
     enlaces: [
       { nombre: 'Geófono', href: enlaces.geofono },
       { nombre: 'Gas trazador', href: enlaces.gasTrazador },
@@ -44,20 +45,24 @@ const trabajos = [
   },
   {
     titulo: 'Saneamiento',
-    texto:
-      'Atascos que vuelven, malos olores en zonas comunes, bajantes y colectores que pierden. Recorremos la tubería por dentro y vemos qué le pasa antes de abrir.',
+    texto: 'Atascos que vuelven, malos olores en zonas comunes, bajantes y colectores que pierden.',
+    mas: ['Recorremos la tubería por dentro y vemos qué le pasa antes de abrir.'],
     enlaces: [{ nombre: 'Cámara de arquetas', href: enlaces.camaraDeArquetas }],
   },
   {
     titulo: 'Arquetas sin localizar',
-    texto:
-      'Arquetas y registros tapados por una solera, un jardín o una reforma, que nadie sabe dónde están. Entramos con la cámara por un acceso conocido y marcamos desde fuera dónde aparecen.',
-    enlaces: [{ nombre: 'Cámara de arquetas', href: enlaces.camaraDeArquetas }],
+    texto: 'Arquetas y registros tapados por una solera, un jardín o una reforma, que nadie sabe dónde están.',
+    tituloMas: 'Ver el saneamiento por dentro',
+    mas: [
+      'Entramos con la cámara por un acceso conocido y marcamos desde fuera dónde aparecen.',
+      'Metemos la cámara por una arqueta o un registro y recorremos la tubería. La cabeza lleva un emisor: con un localizador inalámbrico marcamos en el suelo el punto exacto, aunque vaya bajo una solera o un jardín. Grabamos el recorrido para que puedas enseñarlo en la junta.',
+    ],
+    enlaces: [{ nombre: 'Cómo funciona la cámara', href: enlaces.camaraDeArquetas }],
   },
   {
     titulo: 'Mantenimiento',
-    texto:
-      'Revisamos arquetas, llaves de paso, grupos de presión y redes de riego de zonas comunes para adelantarnos a las averías. Si algo falla, lo reparamos.',
+    texto: 'Revisamos arquetas, llaves de paso, grupos de presión y redes de riego de zonas comunes para adelantarnos a las averías.',
+    mas: ['Si algo falla, lo reparamos.'],
     enlaces: [
       { nombre: 'Mantenimiento', href: enlaces.mantenimiento },
       { nombre: 'Reparaciones', href: enlaces.reparaciones },
@@ -108,9 +113,12 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
   <ul class="grid gap-2 ancho:grid-cols-2">
     {
       trabajos.map((t) => (
-        <Celda as="li" class="grid content-start gap-4 px-6 pt-9 pb-10 ancho:min-h-[300px] ancho:px-11 ancho:pt-11">
+        <Celda as="li" class="grid content-start gap-4 px-6 pt-9 pb-10 ancho:px-11 ancho:pt-11">
           <h3 class={H3}>{t.titulo}</h3>
           <p class:list={[TEXTO, 'max-w-[52ch]']}>{t.texto}</p>
+          <SaberMas titulo={t.tituloMas ?? t.titulo} nivel="ninguno" fila={false} tituloVisible={Boolean(t.tituloMas)}>
+            {t.mas.map((m) => <p>{m}</p>)}
+          </SaberMas>
           <ul class="flex flex-wrap gap-x-7">
             {t.enlaces.map((e) => (
               <li>
@@ -126,30 +134,6 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
   </ul>
 </section>
 
-<section aria-labelledby="camara-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-  <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-12 ancho:px-13 ancho:py-14">
-    <span class={ETIQUETA}>Cámara de arquetas</span>
-    <h2 id="camara-titulo" class={H2}>
-      Ver el saneamiento <span class="text-rojo">por dentro</span>
-    </h2>
-    <p class="max-w-[44ch] text-[20px] leading-[1.45] text-[#4a4843] ancho:text-[22px]">
-      Metemos la cámara por una arqueta o un registro y recorremos la tubería. La cabeza lleva un emisor: con un localizador
-      inalámbrico marcamos en el suelo el punto exacto, aunque vaya bajo una solera o un jardín. Grabamos el recorrido para que puedas
-      enseñarlo en la junta.
-    </p>
-    <a href={enlaces.camaraDeArquetas} class={ENLACE}>Cómo funciona la cámara →</a>
-  </Celda>
-  <Celda secundaria class="min-h-[300px] ancho:min-h-[460px]">
-    <Image
-      src={maletinCamara}
-      alt="Maletín rojo abierto con cámara de inspección de tuberías y su cable enrollado"
-      widths={[480, 800, 1200]}
-      sizes="(min-width: 1440px) 760px, (min-width: 900px) 53vw, 100vw"
-      class="absolute inset-0 size-full object-cover"
-    />
-  </Celda>
-</section>
-
 <section aria-labelledby="administradores-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
   <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
     <span class={ETIQUETA}>Cómo trabajamos con vosotros</span>
@@ -160,20 +144,16 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
         exacto y te decimos si está en la red común o en la parte de un vecino, con fotos e imágenes de la cámara.
       </p>
     </div>
-    <div class="border-junta mt-6 border-b-2">
-      <SaberMas titulo="Si llevas varias comunidades" nivel="h3">
-        <p>
-          Si llevas varias comunidades, nos coordinamos contigo por WhatsApp para el acceso a las zonas comunes y te mandamos lo que
-          hemos visto en cada una.
-        </p>
-      </SaberMas>
-      <SaberMas titulo="Negocios, locales y apartamentos" nivel="h3">
-        <p>
-          Para negocios, locales y edificios de apartamentos hacemos lo mismo: localizar, abrir lo mínimo y reparar, buscando molestar lo
-          menos posible a tus clientes.
-        </p>
-      </SaberMas>
-    </div>
+    <ul class="mt-5 grid max-w-[64ch] list-disc gap-3 pl-6 text-[19px] leading-[1.6] marker:text-rojo">
+      <li>
+        Si llevas varias comunidades, nos coordinamos contigo por WhatsApp para el acceso a las zonas comunes y te mandamos lo que hemos
+        visto en cada una.
+      </li>
+      <li>
+        Para negocios, locales y edificios de apartamentos hacemos lo mismo: localizar, abrir lo mínimo y reparar, buscando molestar lo
+        menos posible a tus clientes.
+      </li>
+    </ul>
   </Celda>
   <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
     <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">

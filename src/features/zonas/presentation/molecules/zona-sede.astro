@@ -1,5 +1,5 @@
 ---
-import type { SedeDTO } from '@/features/zonas/application/dto/zona-dto.type'
+import type { SedeDTO, ZonaResumenDTO } from '@/features/zonas/application/dto/zona-dto.type'
 
 type Props = {
   sede: SedeDTO
@@ -8,10 +8,14 @@ type Props = {
   /** `h3` bajo el H2 «Nuestras bases»; `p` (rótulo, sin encabezado) dentro de una página de zona. */
   nivel?: 'h3' | 'p'
   etiqueta?: string
+  /** Zonas cercanas de la página: se suman a la lista (una sola lista, sin repetir). */
+  cercanas?: ZonaResumenDTO[]
+  /** Enlace a todas las zonas, al final de la lista. */
+  hrefTodas?: string
 }
 
-const { sede, actual, nivel: Titulo = 'p', etiqueta = 'Trabajamos desde' } = Astro.props
-const otras = sede.zonas.filter((z) => z.slug !== actual)
+const { sede, actual, nivel: Titulo = 'p', etiqueta = 'Trabajamos desde', cercanas = [], hrefTodas } = Astro.props
+const otras = [...sede.zonas, ...cercanas].filter((z, i, todas) => z.slug !== actual && todas.findIndex((t) => t.slug === z.slug) === i)
 ---
 
 <div class="bg-celda grid min-w-0 content-start gap-4 px-6 py-9 ancho:px-9">
@@ -30,7 +34,7 @@ const otras = sede.zonas.filter((z) => z.slug !== actual)
   {
     otras.length > 0 && (
       <div class="grid gap-1">
-        <p class="text-gris text-[15px]">{actual ? "Desde aquí también vamos a" : "Desde aquí vamos a"}</p>
+        <p class="text-gris text-[15px]">{cercanas.length > 0 ? "Zonas cercanas" : actual ? "Desde aquí también vamos a" : "Desde aquí vamos a"}</p>
         <ul class="flex flex-wrap gap-x-5">
           {otras.map((z) => (
             <li>
@@ -39,6 +43,13 @@ const otras = sede.zonas.filter((z) => z.slug !== actual)
               </a>
             </li>
           ))}
+          {hrefTodas && (
+            <li>
+              <a href={hrefTodas} class="font-archivo text-rojo hover:text-rojo-hover inline-flex min-h-11 items-center text-[19px] font-bold no-underline [font-stretch:84%]">
+                Todas las zonas →
+              </a>
+            </li>
+          )}
         </ul>
       </div>
     )
