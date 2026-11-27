@@ -54,7 +54,7 @@ describe('recortarEntrada', () => {
 describe('ProsaDesplegable', () => {
   it('cada H2 queda fuera del summary y le sigue su «Saber más» cerrado, con el texto dentro', async () => {
     const container = await AstroContainer.create()
-    const html = await container.renderToString(ProsaDesplegable, { props: { html: HTML } })
+    const html = await container.renderToString(ProsaDesplegable, { props: { html: HTML, tema: 'fontanería en Motril' } })
     const detalles = [...html.matchAll(/<details[^>]*data-saber-mas[^>]*>[\s\S]*?<\/details>/g)].map(([d]) => d)
     expect(detalles).toHaveLength(2)
     expect(detalles[0]).not.toMatch(/<details[^>]*\sopen/)
@@ -63,5 +63,21 @@ describe('ProsaDesplegable', () => {
     expect(detalles[0].replace(/<[^>]+>/g, '')).toContain('Saber más: Primera parte')
     expect(detalles[1]).toContain('<p>Cierre.</p>')
     expect(html.indexOf('Entrada corta.')).toBeLessThan(html.indexOf('<details'))
+    // Entrada corta: no sobra nada, así que no hay «Saber más» del tema general.
+    expect(html).not.toContain('fontanería en Motril')
+  })
+
+  it('el resto de la entrada larga va en su propio «Saber más» con el tema de la página, no bajo el primer H2', async () => {
+    const larga = `<p>${'Palabra '.repeat(30).trim()}. Segunda frase que ya no cabe en la entrada visible.</p>\n${HTML.replace('<p>Entrada corta.</p>\n', '')}`
+    const container = await AstroContainer.create()
+    const html = await container.renderToString(ProsaDesplegable, { props: { html: larga, tema: 'fontanería en Motril' } })
+    const detalles = [...html.matchAll(/<details[^>]*data-saber-mas[^>]*>[\s\S]*?<\/details>/g)].map(([d]) => d)
+    expect(detalles).toHaveLength(3)
+    expect(detalles[0].replace(/<[^>]+>/g, '')).toContain('Saber más: fontanería en Motril')
+    expect(detalles[0]).toContain('Segunda frase que ya no cabe')
+    expect(detalles[1]).not.toContain('Segunda frase que ya no cabe')
+    // El summary del tema general enseña el título (no hay encabezado encima).
+    expect(detalles[0].match(/<summary[\s\S]*?<\/summary>/)?.[0]).not.toContain('sr-only')
+    expect(html.slice(0, html.indexOf('<details'))).not.toContain('Segunda frase que ya no cabe')
   })
 })

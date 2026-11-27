@@ -84,7 +84,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
 <section aria-label={instrumento.nombre} class="grid gap-junta ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
   <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
     <span class={etiqueta}>{instrumento.nombre}</span>
-    <ProsaDesplegable html={cuerpo} class="mt-6" />
+    <ProsaDesplegable html={cuerpo} tema={conArticulo} class="mt-6" />
   </Celda>
   <div class="grid gap-junta ancho:grid-rows-[auto_1fr]">
     <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">

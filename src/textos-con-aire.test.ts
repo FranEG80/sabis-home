@@ -86,6 +86,22 @@ describe.skipIf(!hayDist)('textos con aire (dist/)', () => {
     }
   })
 
+  it('el resto de la entrada va en su propio «Saber más» del tema de la página, antes de los de cada H2', () => {
+    const conMarkdown = paginas().filter((f) => !['comunidades-y-empresas.html', 'nosotros.html'].includes(f))
+    let conResto = 0
+    for (const archivo of conMarkdown) {
+      const articulo = html(archivo).match(/<article[\s\S]*?<\/article>/)?.[0] ?? ''
+      // Desplegables que no siguen a un H2: solo puede haber uno, el primero, con el título a la vista.
+      const sueltos = [...articulo.matchAll(/(<\/h2>\s*)?<details[^>]*data-saber-mas[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>/g)].filter(([, h2]) => !h2)
+      expect(sueltos.length, archivo).toBeLessThanOrEqual(1)
+      if (sueltos.length === 0) continue
+      conResto++
+      expect(articulo.indexOf(sueltos[0][0]), archivo).toBeLessThan(articulo.search(/<\/h2>\s*<details/))
+      expect(sueltos[0][2], archivo).not.toContain('sr-only')
+    }
+    expect(conResto).toBeGreaterThan(0)
+  })
+
   it('la entrada visible del texto largo es corta (≤ 35 palabras)', () => {
     const conMarkdown = paginas().filter((f) => !['comunidades-y-empresas.html', 'nosotros.html'].includes(f))
     for (const archivo of conMarkdown) {

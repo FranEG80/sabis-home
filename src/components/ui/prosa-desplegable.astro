@@ -3,23 +3,33 @@ import SaberMas from '@/components/ui/saber-mas.astro'
 import { recortarEntrada, seccionesProsa } from '@/components/ui/secciones-prosa'
 
 /**
- * Texto largo de Markdown ya renderizado: a la vista solo las primeras frases de la entrada (≤ 35 palabras);
- * el resto de la entrada va al principio del primer «Saber más» y cada H2 es un «Saber más» con su sección.
- * No se borra nada: todo sigue en el HTML.
+ * Texto largo de Markdown ya renderizado: a la vista solo las primeras frases de la entrada (≤ 35 palabras).
+ * El resto de la entrada abre la lista de desplegables con su propio «Saber más» sobre el tema general de la
+ * página (`tema`), para que no caiga bajo una sección que no tiene que ver; después, cada H2 es un «Saber más»
+ * con su sección. No se borra nada: todo sigue en el HTML.
  */
-type Props = { html: string; class?: string }
-const { html, class: clase } = Astro.props
+type Props = {
+  html: string
+  /** Tema general de la página para el «Saber más» del resto de la entrada (p. ej. «fontanería en Motril»). */
+  tema: string
+  class?: string
+}
+const { html, tema, class: clase } = Astro.props
 const { entrada, secciones } = seccionesProsa(html)
 const { visible, resto } = secciones.length > 0 ? recortarEntrada(entrada, 35) : { visible: entrada, resto: '' }
-const conResto = secciones.map((s, i) => (i === 0 && resto ? { ...s, cuerpo: `${resto}\n${s.cuerpo}` } : s))
 ---
 
 <div class={clase}>
   {visible && <div class="prosa" set:html={visible} />}
   {
-    conResto.length > 0 && (
+    secciones.length > 0 && (
       <div class:list={['border-junta border-b-2', visible && 'mt-6']}>
-        {conResto.map((s) => (
+        {resto && (
+          <SaberMas titulo={tema} nivel="ninguno" tituloVisible>
+            <Fragment set:html={resto} />
+          </SaberMas>
+        )}
+        {secciones.map((s) => (
           <SaberMas titulo={s.titulo} id={s.id}>
             <Fragment set:html={s.cuerpo} />
           </SaberMas>

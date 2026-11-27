@@ -152,7 +152,7 @@ const tarjeta = 'font-archivo text-marino text-[20px] leading-[1.15] font-semibo
     <p class="font-archivo text-marino mt-4 max-w-[30ch] text-[30px] leading-[1.1] font-semibold [font-stretch:84%] text-balance ancho:text-[36px]">
       {zona.enfoque}
     </p>
-    <ProsaDesplegable html={zona.html} class="mt-8" />
+    <ProsaDesplegable html={zona.html} tema={`fontanería en ${zona.locativo}`} class="mt-8" />
   </Celda>
   <div class="grid gap-junta ancho:grid-rows-[auto_1fr]">
     <ZonaSede sede={zona.sede} actual={zona.slug} cercanas={zona.cercanas} hrefTodas="/zonas" />
