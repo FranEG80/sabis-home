@@ -39,6 +39,8 @@
 
 /* Hero a pantalla completa: la primera sección de cada página llena lo que queda de la ventana bajo la
    cabecera (y las migas, si las hay). Es min-height: en pantallas bajas el contenido manda y no se corta.
+   En escritorio (`cabecera:`) el hero cabe entero en la primera vista: la celda de texto ajusta relleno, separación
+   y tamaño del H1 al alto de la ventana (`dvh`) en cada plantilla, así que el alto queda igual al de la ventana.
    Dos juntas = relleno superior de la retícula + junta bajo la cabecera. `100vh` es el respaldo sin `dvh`. */
 @utility hero-pantalla {
   min-height: calc(100vh - var(--alto-cabecera) - var(--alto-migas, 0px) - 2 * var(--spacing-junta));

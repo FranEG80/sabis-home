@@ -42,10 +42,10 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
 ---
 
 <section aria-labelledby="instrumento-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
-  <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-10 ancho:gap-7 ancho:py-16 ancho:pr-8 ancho:pl-13">
+  <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-10 ancho:gap-7 ancho:py-16 cabecera:gap-[clamp(16px,2.8dvh,28px)] cabecera:py-[clamp(24px,4.5dvh,64px)] ancho:pr-8 ancho:pl-13 cabecera:pr-6">
     <span class={etiqueta}>Cómo localizamos</span>
     <div class="grid gap-4">
-      <h1 id="instrumento-titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
+      <h1 id="instrumento-titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] cabecera:text-[clamp(2.75rem,min(5.6vw,9dvh),5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
         {instrumento.nombre}
       </h1>
       <p class="font-archivo text-rojo max-w-[24ch] text-[28px] leading-[1.1] font-bold [font-stretch:76%] ancho:text-[34px]">
@@ -53,7 +53,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
       </p>
     </div>
     <p data-resumen class="max-w-[38ch] text-[18px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">{instrumento.entradilla}</p>
-    <div class="flex flex-wrap gap-4">
+    <div class="flex flex-wrap gap-4 cabecera:gap-3">
       <WhatsAppBoton />
       <Boton href="#usos" variante="contorno">Cuándo lo usamos →</Boton>
     </div>
