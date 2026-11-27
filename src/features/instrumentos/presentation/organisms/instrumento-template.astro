@@ -41,7 +41,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
 const dosCifras = (n: number) => String(n).padStart(2, '0')
 ---
 
-<section aria-labelledby="instrumento-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="instrumento-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-10 ancho:gap-7 ancho:py-16 ancho:pr-8 ancho:pl-13">
     <span class={etiqueta}>Cómo localizamos</span>
     <div class="grid gap-4">
@@ -81,12 +81,12 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
   }
 </section>
 
-<section aria-label={instrumento.nombre} class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
+<section aria-label={instrumento.nombre} class="grid gap-junta ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
   <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
     <span class={etiqueta}>{instrumento.nombre}</span>
     <ProsaDesplegable html={cuerpo} class="mt-6" />
   </Celda>
-  <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
+  <div class="grid gap-junta ancho:grid-rows-[auto_1fr]">
     <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
       <span class={etiqueta}>Experiencia</span>
       <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">{experienciaDestacada(anios)}</p>
@@ -101,7 +101,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
   </div>
 </section>
 
-<section id="usos" aria-labelledby="usos-titulo" class="grid scroll-mt-4 gap-2">
+<section id="usos" aria-labelledby="usos-titulo" class="grid scroll-mt-4 gap-junta">
   <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
     <div class="grid gap-3.5">
       <span class={etiqueta}>Casos</span>
@@ -109,7 +109,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
     </div>
     <p class="text-gris max-w-[36ch] text-[19px] leading-[1.45] ancho:text-[21px]">{instrumento.paraQue}</p>
   </Celda>
-  <ol class="grid gap-2 ancho:grid-cols-2">
+  <ol class="grid gap-junta ancho:grid-cols-2">
     {
       instrumento.cuandoSeUsa.map((uso, i) => (
         <Celda as="li" class="grid content-start gap-4 px-7 py-9 ancho:grid-cols-[auto_1fr] ancho:items-baseline ancho:gap-7 ancho:px-9 ancho:py-11">
@@ -139,12 +139,12 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
   }
 </section>
 
-<section aria-labelledby="servicios-titulo" class="grid gap-2 ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="servicios-titulo" class="grid gap-junta ancho:grid-cols-[.87fr_1fr]">
   <Celda class="grid content-end gap-3.5 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
     <span class={etiqueta}>Servicios</span>
     <h2 id="servicios-titulo" class={h2}>Dónde lo <span class="text-rojo">usamos</span></h2>
   </Celda>
-  <ul class:list={['grid gap-2', columnasServicios]}>
+  <ul class:list={['grid gap-junta', columnasServicios]}>
     {
       instrumento.servicios.map((s) => (
         <Celda as="li" class="flex">
@@ -162,7 +162,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
 
 <Faq titulo={`Preguntas sobre ${conArticulo}`} preguntas={instrumento.faq} />
 
-<section aria-labelledby="otros-titulo" class="grid gap-2">
+<section aria-labelledby="otros-titulo" class="grid gap-junta">
   <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
     <div class="grid gap-3.5">
       <span class={etiqueta}>Cómo localizamos</span>
@@ -170,7 +170,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
     </div>
     <p class="text-gris max-w-[34ch] text-[19px] leading-[1.45] ancho:text-[21px]">Muchas veces combinamos dos para confirmar el punto.</p>
   </Celda>
-  <ul class="grid gap-2 ancho:grid-cols-2 cabecera-xl:grid-cols-4">
+  <ul class="grid gap-junta ancho:grid-cols-2 cabecera-xl:grid-cols-4">
     {instrumento.otros.map((i) => <InstrumentoTarjeta instrumento={i} sizes="(min-width: 1400px) 25vw, (min-width: 900px) 50vw, 100vw" />)}
   </ul>
 </section>

@@ -14,7 +14,7 @@ type Props = { servicios: ServiciosHomeDTO; zonas: ZonaResumenDTO[]; anios: numb
 const { servicios, zonas, anios } = Astro.props
 ---
 
-<section aria-labelledby="quienes-titulo" class="grid gap-2">
+<section aria-labelledby="quienes-titulo" class="grid gap-junta">
   <Celda class={CABECERA}>
     <div class="grid gap-3.5">
       <span class={ETIQUETA}>Quiénes somos</span>
@@ -25,9 +25,9 @@ const { servicios, zonas, anios } = Astro.props
     <p class={FRASE}>Somos de aquí y trabajamos aquí. ¿Tienes un problema? Escríbenos y te lo solucionamos.</p>
   </Celda>
   {/* En escritorio el mapa (6:5) se estrecha si hace falta para que la sección quepa en la ventana. */}
-  <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.29fr)] cabecera:grid-cols-[minmax(0,1fr)_min(56%,calc((100dvh-var(--alto-cabecera)-280px)*1.2))]">
-    <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
-      <div class="grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-2">
+  <div class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.29fr)] cabecera:grid-cols-[minmax(0,1fr)_min(56%,calc((100dvh-var(--alto-cabecera)-280px)*1.2))]">
+    <div class="grid gap-junta ancho:grid-rows-[auto_1fr]">
+      <div class="grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-junta">
         <Celda class="grid content-center gap-3 px-6 py-8 ancho:px-7.5">
           <span class={ETIQUETA}>Experiencia</span>
           <p
@@ -39,7 +39,7 @@ const { servicios, zonas, anios } = Astro.props
         </Celda>
         <Baldosa baldosa={estrellaOxblood} ancho={260} sizes="(min-width: 900px) 18vw, 40vw" class="min-h-[200px]" />
       </div>
-      <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] gap-2">
+      <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] gap-junta">
         <Baldosa baldosa={florVerdeMostaza} ancho={260} sizes="(min-width: 900px) 18vw, 40vw" class="min-h-[200px]" />
         <ServiciosLista servicios={servicios} />
       </div>

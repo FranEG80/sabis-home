@@ -115,7 +115,7 @@ const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
 const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
 ---
 
-<section aria-labelledby="servicio-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="servicio-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-10 ancho:gap-7 ancho:py-16 ancho:pr-8 ancho:pl-13">
     <span class={etiqueta}>{servicio.destacado ? 'Servicio principal' : 'Servicio'}</span>
     <h1
@@ -154,12 +154,12 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
   }
 </section>
 
-<section aria-label={servicio.nombre} class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
+<section aria-label={servicio.nombre} class="grid gap-junta ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
   <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
     <span class={etiqueta}>{servicio.nombre}</span>
     <ProsaDesplegable html={cuerpo} class="mt-6" />
   </Celda>
-  <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
+  <div class="grid gap-junta ancho:grid-rows-[auto_1fr]">
     <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
       <span class={etiqueta}>Experiencia</span>
       <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">{experienciaDestacada(anios)}</p>
@@ -174,7 +174,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
   </div>
 </section>
 
-<section id="como" aria-labelledby="como-titulo" class="grid scroll-mt-4 gap-2">
+<section id="como" aria-labelledby="como-titulo" class="grid scroll-mt-4 gap-junta">
   <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
     <div class="grid gap-3.5">
       <span class={etiqueta}>{como.etiqueta}</span>
@@ -184,7 +184,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
     </div>
     <p class="text-gris max-w-[34ch] text-[19px] leading-[1.45] ancho:text-[21px]">{como.texto}</p>
   </Celda>
-  <ul class:list={['grid gap-2', columnasInstrumentos]}>
+  <ul class:list={['grid gap-junta', columnasInstrumentos]}>
     {
       servicio.instrumentos.map((ins) => {
         const foto = fotoDe(ins.slug)
@@ -235,14 +235,14 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
 
 <ServicioBases bases={servicio.bases} />
 
-<section aria-labelledby="otros-titulo" class="grid gap-2">
+<section aria-labelledby="otros-titulo" class="grid gap-junta">
   <Celda class="px-6 pt-10 pb-8 ancho:px-13 ancho:pt-11 ancho:pb-12">
     <div class="grid gap-3.5">
       <span class={etiqueta}>Servicios</span>
       <h2 id="otros-titulo" class={h2}>Qué más hacemos</h2>
     </div>
   </Celda>
-  <ul class="grid gap-2 ancho:grid-cols-4">
+  <ul class="grid gap-junta ancho:grid-cols-4">
     {
       servicio.otros.map((s) => (
         <Celda as="li" class="flex">

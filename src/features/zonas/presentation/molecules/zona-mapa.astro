@@ -17,10 +17,10 @@ const {
   class: clase,
 } = Astro.props
 
-// Posición (% del mapa) de la diana y lado de la etiqueta, copiados del lienzo. `clara`: etiqueta sobre el mar.
-type Marca = { x: number; y: number; lado: 'arriba' | 'derecha' | 'abajo'; clara?: boolean }
+// Posición (% del mapa) de la diana y lado de la etiqueta, copiados del lienzo.
+type Marca = { x: number; y: number; lado: 'arriba' | 'derecha' | 'abajo' }
 const MARCAS: Partial<Record<ZonaSlug, Marca>> = {
-  'la-herradura': { x: 16.4, y: 69.8, lado: 'abajo', clara: true },
+  'la-herradura': { x: 16.4, y: 69.8, lado: 'abajo' },
   almunecar: { x: 28.8, y: 70.4, lado: 'arriba' },
   salobrena: { x: 56.1, y: 65.6, lado: 'arriba' },
   // Motril, algo desplazada a la derecha para no rozar «Salobreña» en móvil.
@@ -44,12 +44,9 @@ const diana = {
   derecha: 'bottom-0 left-[30%] -translate-x-1/2 translate-y-1/2',
   abajo: 'top-0 left-[35%] -translate-x-1/2 -translate-y-1/2',
 }
-// Tamaño de la etiqueta (`text-[max(19px,3.25cqw)]` + `font-extrabold`): debe seguir siendo ≥19px en negrita
-// (texto grande WCAG) para cumplir el contraste AA sobre el mapa. No bajarlo.
-const texto = {
-  oscura: 'text-marino [text-shadow:0_1px_0_rgb(242_240_235/.7),0_0_6px_rgb(242_240_235/.55)]',
-  clara: 'text-[#f4f1e8] [text-shadow:0_1px_2px_rgb(8_20_36/.6)]',
-}
+// El azul del logo sobre el mapa no llega a 3:1 (≈2:1): cada nombre va sobre una placa de celda (azul sobre
+// celda ≈7:1, AA también para texto normal). Tamaño ≥19 px en negrita para que se lea a la escala del mapa.
+const placa = 'bg-celda/95 text-marino px-2 py-1.5 rounded-boton shadow-[0_1px_3px_rgb(28_27_26/.25)]'
 ---
 
 <div class:list={['@container grid', clase]}>
@@ -76,23 +73,22 @@ const texto = {
           href={m.zona.href}
           class:list={[
             'font-archivo absolute min-h-11 text-[max(19px,3.25cqw)] leading-none font-extrabold whitespace-nowrap no-underline [font-stretch:72%]',
-            'hover:underline hover:decoration-2 hover:underline-offset-[.12em] focus-visible:bg-celda/90 focus-visible:text-marino focus-visible:outline-offset-0 focus-visible:[text-shadow:none]',
+            'hover:underline hover:decoration-2 hover:underline-offset-[.12em] focus-visible:outline-offset-0',
             marca[m.lado],
-            m.clara ? texto.clara : texto.oscura,
           ]}
           style={`left:${m.x}%;top:${m.y}%`}
         >
           <span class="sr-only">Fontanero en </span>
-          {m.zona.nombre}
+          <span data-placa class={placa}>{m.zona.nombre}</span>
           <svg
             viewBox="0 0 40 40"
             aria-hidden="true"
             focusable="false"
             fill="none"
-            stroke="#a8322a"
+            stroke="currentColor"
             stroke-width="3.5"
             stroke-linecap="round"
-            class:list={['absolute size-[max(26px,3.75cqw)]', diana[m.lado]]}
+            class:list={['text-rojo absolute size-[max(26px,3.75cqw)]', diana[m.lado]]}
           >
             <circle cx="20" cy="20" r="10" fill="#f2f0eb" fill-opacity=".9" />
             <path d="M20 2v10M20 28v10M2 20h10M28 20h10" />

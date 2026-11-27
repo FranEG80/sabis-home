@@ -13,7 +13,7 @@ const destinos = [
 ]
 ---
 
-<section aria-labelledby="no-encontrada-titulo" class="grid gap-2 ancho:min-h-[460px] ancho:grid-cols-[1.3fr_minmax(0,.7fr)]">
+<section aria-labelledby="no-encontrada-titulo" class="grid gap-junta ancho:min-h-[460px] ancho:grid-cols-[1.3fr_minmax(0,.7fr)]">
   <Celda class={PORTADA}>
     <span class={ETIQUETA}>Error 404</span>
     <h1 id="no-encontrada-titulo" class={H1}>
@@ -26,14 +26,14 @@ const destinos = [
       <WhatsAppBoton />
     </div>
   </Celda>
-  <div aria-hidden="true" class="grid grid-cols-2 gap-2">
+  <div aria-hidden="true" class="grid grid-cols-2 gap-junta">
     <Baldosa baldosa={florAzulMostaza} ancho={360} sizes="(min-width: 900px) 18vw, 50vw" class="min-h-[160px]" />
     <Baldosa baldosa={estrellaOxblood} ancho={360} sizes="(min-width: 900px) 18vw, 50vw" class="min-h-[160px]" />
   </div>
 </section>
 
 <nav aria-label="Seguir navegando">
-  <ul class="grid gap-2 ancho:grid-cols-3">
+  <ul class="grid gap-junta ancho:grid-cols-3">
     {
       destinos.map((d) => (
         <Celda as="li" class="flex">

@@ -25,7 +25,7 @@ const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
 const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
 ---
 
-<section aria-labelledby="instrumentos-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="instrumentos-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-10 ancho:gap-7 ancho:py-16 ancho:pr-8 ancho:pl-13">
     <span class={etiqueta}>Cómo localizamos</span>
     <h1 id="instrumentos-titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
@@ -53,7 +53,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
   </Celda>
 </section>
 
-<section id="instrumentos" aria-labelledby="lista-titulo" class="grid scroll-mt-4 gap-2">
+<section id="instrumentos" aria-labelledby="lista-titulo" class="grid scroll-mt-4 gap-junta">
   <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
     <div class="grid gap-3.5">
       <span class={etiqueta}>Instrumentos</span>
@@ -61,7 +61,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
     </div>
     <p class="text-gris max-w-[34ch] text-[19px] leading-[1.45] ancho:text-[21px]">Usamos la que mejor encaja con cada avería.</p>
   </Celda>
-  <ul class="grid gap-2 ancho:grid-cols-3">
+  <ul class="grid gap-junta ancho:grid-cols-3">
     {instrumentos.map((i) => <InstrumentoTarjeta instrumento={i} />)}
     {
       baldosas.map((b) => (
@@ -73,7 +73,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
   </ul>
 </section>
 
-<section aria-labelledby="eleccion-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
+<section aria-labelledby="eleccion-titulo" class="grid gap-junta ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
   <Celda class="grid content-start gap-6 px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
     <span class={etiqueta}>Cómo elegimos</span>
     <h2 id="eleccion-titulo" class={h2}>Ningún instrumento <span class="text-rojo">sirve para todo</span></h2>
@@ -88,7 +88,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
       Ver el servicio de localización de fugas →
     </a>
   </Celda>
-  <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
+  <div class="grid gap-junta ancho:grid-rows-[auto_1fr]">
     <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
       <span class={etiqueta}>Experiencia</span>
       <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">{experienciaDestacada(anios)}</p>

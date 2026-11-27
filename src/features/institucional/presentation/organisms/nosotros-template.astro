@@ -37,7 +37,7 @@ const pasos = [
 ]
 ---
 
-<section aria-labelledby="nosotros-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="nosotros-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
   <Celda class={PORTADA}>
     <span class={ETIQUETA}>Nosotros</span>
     <h1 id="nosotros-titulo" class={H1}>
@@ -63,8 +63,8 @@ const pasos = [
   </Celda>
 </section>
 
-<section aria-labelledby="experiencia-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,.94fr)_minmax(0,2.06fr)]">
-  <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
+<section aria-labelledby="experiencia-titulo" class="grid gap-junta ancho:grid-cols-[minmax(0,.94fr)_minmax(0,2.06fr)]">
+  <div class="grid gap-junta ancho:grid-rows-[auto_1fr]">
     <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
       <span class={ETIQUETA}>Experiencia</span>
       <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">
@@ -102,7 +102,7 @@ const pasos = [
   </Celda>
 </section>
 
-<section aria-labelledby="como-titulo" class="grid gap-2">
+<section aria-labelledby="como-titulo" class="grid gap-junta">
   <Celda class={CABECERA}>
     <div class="grid gap-3.5">
       <span class={ETIQUETA}>Cómo trabajamos</span>
@@ -112,7 +112,7 @@ const pasos = [
     </div>
     <p class={FRASE}>Levantamos lo mínimo. No todo el suelo.</p>
   </Celda>
-  <ol class="grid gap-2 ancho:grid-cols-4">
+  <ol class="grid gap-junta ancho:grid-cols-4">
     {
       pasos.map((p, i) => (
         <Celda as="li" class="grid content-start gap-4 px-6 pt-8 pb-10 ancho:min-h-[300px] ancho:px-8">
@@ -131,7 +131,7 @@ const pasos = [
   </Celda>
 </section>
 
-<section aria-labelledby="sedes-titulo" class="grid gap-2">
+<section aria-labelledby="sedes-titulo" class="grid gap-junta">
   <Celda class={CABECERA}>
     <div class="grid gap-3.5">
       <span class={ETIQUETA}>Desde dónde salimos</span>
@@ -139,7 +139,7 @@ const pasos = [
     </div>
     <p class={FRASE}>De nuestra base en Motril o en Almuñécar salimos hacia tu casa, tu comunidad o tu negocio.</p>
   </Celda>
-  <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.6fr)]">
+  <div class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.6fr)]">
     {sedes.map((s) => <ZonaSede sede={s} nivel="h3" etiqueta="Base" />)}
     <Baldosa baldosa={florAzul} ancho={300} sizes="(min-width: 900px) 20vw, 0px" class="hidden ancho:block" />
   </div>

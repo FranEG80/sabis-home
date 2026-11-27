@@ -14,7 +14,7 @@ instalada.
 | Persistencia | Ninguna en Astro (—, transacciones interactivas: —) |
 | Escrituras | Ninguna |
 | Framework de islas | Ninguno (`<script>` mínimo para el menú) |
-| Estilos | Tailwind (tokens del lienzo B como tema en `src/styles/global.css`) |
+| Estilos | Tailwind (tokens del lienzo B como tema en `src/styles/global.css`: azul `#10537F` y rojo `#B82F1D` del logo, junta de 4 px como token `--spacing-junta` → `gap-junta`/`p-junta`; no se escribe `gap-2` ni `8px` para la junta) |
 | Tenancy | No aplica (tenant: `—`) |
 | Autenticación | Ninguna |
 | Fronteras | `no-restricted-imports` + `eslint-plugin-astro` |

@@ -11,7 +11,7 @@ const { zonas } = Astro.props
 const listaZonas = new Intl.ListFormat('es', { type: 'conjunction' }).format(zonas)
 ---
 
-<section aria-labelledby="hero-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="hero-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:gap-8 ancho:py-16 ancho:pr-7 ancho:pl-13">
     <h1
       id="hero-titulo"
@@ -43,19 +43,19 @@ const listaZonas = new Intl.ListFormat('es', { type: 'conjunction' }).format(zon
     <svg
       viewBox="0 0 100 100"
       aria-hidden="true"
-      class="absolute top-[54.5%] left-[41%] size-[110px] -translate-1/2 overflow-visible ancho:size-[150px]"
+      class="text-rojo absolute top-[54.5%] left-[41%] size-[110px] -translate-1/2 overflow-visible ancho:size-[150px]"
     >
       <circle
         cx="50"
         cy="50"
         r="24"
         fill="none"
-        stroke="#a8322a"
+        stroke="currentColor"
         stroke-width="2"
         class="origin-center animate-diana motion-reduce:opacity-0"></circle>
-      <circle cx="50" cy="50" r="24" fill="none" stroke="#a8322a" stroke-width="3.5"></circle>
-      <path d="M50 4v28M50 68v28M4 50h28M68 50h28" stroke="#a8322a" stroke-width="3.5" stroke-linecap="round"></path>
-      <circle cx="50" cy="50" r="2.4" fill="#a8322a"></circle>
+      <circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="3.5"></circle>
+      <path d="M50 4v28M50 68v28M4 50h28M68 50h28" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"></path>
+      <circle cx="50" cy="50" r="2.4" fill="currentColor"></circle>
     </svg>
   </Celda>
 </section>

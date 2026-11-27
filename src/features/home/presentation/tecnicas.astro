@@ -27,7 +27,7 @@ const focoFoto = 'focus-visible:after:outline-white'
 const focoCelda = 'focus-visible:after:outline-foco'
 ---
 
-<section aria-labelledby="tecnicas-titulo" class="grid gap-2">
+<section aria-labelledby="tecnicas-titulo" class="grid gap-junta">
   <Celda class={CABECERA}>
     <div class="grid max-w-[860px] gap-3.5">
       <span class={ETIQUETA}>Técnicas</span>
@@ -38,14 +38,14 @@ const focoCelda = 'focus-visible:after:outline-foco'
     <p class={FRASE}>Usamos la que mejor encaja con cada avería.</p>
   </Celda>
   {/* En escritorio el cuadrante se ajusta a la ventana (entre 640 y 900 px) para que la sección quepa en una pantalla. */}
-  <div class="grid gap-2 ancho:min-h-[900px] ancho:grid-cols-[minmax(0,.86fr)_minmax(0,2.06fr)] cabecera:min-h-0 cabecera:h-[clamp(640px,calc(100dvh-280px),900px)]">
+  <div class="grid gap-junta ancho:min-h-[900px] ancho:grid-cols-[minmax(0,.86fr)_minmax(0,2.06fr)] cabecera:min-h-0 cabecera:h-[clamp(640px,calc(100dvh-280px),900px)]">
     <div
       aria-hidden="true"
       class="bg-celda-2 hidden bg-size-[100%_auto] bg-top bg-repeat-y ancho:block"
       style={`background-image:url(${mosaico})`}
     >
     </div>
-    <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] ancho:grid-rows-2">
+    <div class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] ancho:grid-rows-2">
       {
         fotos.map(({ instrumento, foto, posicion }) => (
           <article class:list={['bg-celda-2 relative isolate flex min-h-[320px] min-w-0 cabecera:min-h-0 flex-col justify-end overflow-hidden', posicion]}>
@@ -67,7 +67,7 @@ const focoCelda = 'focus-visible:after:outline-foco'
           </article>
         ))
       }
-      <div class="grid gap-2 ancho:col-start-2 ancho:row-start-2 ancho:grid-rows-2">
+      <div class="grid gap-junta ancho:col-start-2 ancho:row-start-2 ancho:grid-rows-2">
         {
           sinFoto.map((instrumento) => (
             <Celda as="article" class="group relative grid content-end gap-3 px-6 py-9 ancho:px-9 ancho:py-10 cabecera:gap-2 cabecera:py-6">

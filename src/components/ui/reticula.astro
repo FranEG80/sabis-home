@@ -1,12 +1,12 @@
 ---
 import type { HTMLTag } from 'astro/types'
 
-// Retícula del lienzo: celdas separadas por una junta de 8 px.
+// Retícula del lienzo: celdas separadas por una junta de 4 px (`--spacing-junta`).
 type Props = { as?: HTMLTag; class?: string }
 
 const { as: Etiqueta = 'div', class: clase } = Astro.props
 ---
 
-<Etiqueta class:list={['mx-auto grid max-w-[1440px] gap-2 p-2', clase]}>
+<Etiqueta class:list={['mx-auto grid max-w-[1440px] gap-junta p-junta', clase]}>
   <slot />
 </Etiqueta>

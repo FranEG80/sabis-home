@@ -15,7 +15,7 @@ const {
 const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
 ---
 
-<section aria-labelledby="bases-titulo" class="grid gap-2">
+<section aria-labelledby="bases-titulo" class="grid gap-junta">
   <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
     <div class="grid gap-3.5">
       <span class={etiqueta}>Zonas</span>
@@ -28,7 +28,7 @@ const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
     </div>
     <p class="text-gris max-w-[40ch] text-[19px] leading-[1.45] ancho:text-[21px]">{texto}</p>
   </Celda>
-  <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.6fr)]">
+  <div class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.6fr)]">
     {
       bases.map((b) => (
         <Celda class="grid content-start gap-4 px-6 py-9 ancho:px-9">

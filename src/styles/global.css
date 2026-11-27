@@ -4,16 +4,20 @@
   --color-junta: #d9d4c9;
   --color-celda: #f2f0eb;
   --color-celda-2: #e7e3da;
-  --color-marino: #0f2c4f;
-  --color-marino-boton: #173e6b;
-  --color-rojo: #a8322a;
-  --color-rojo-hover: #86261f;
+  /* Azul y rojo del logo (public/brand/logo.png). */
+  --color-marino: #10537f;
+  --color-marino-boton: #10537f;
+  --color-marino-hover: #0b3e60;
+  --color-rojo: #b82f1d;
+  --color-rojo-hover: #93251a;
   --color-tinta: #1c1b1a;
   --color-azul: #1e3550;
   --color-gris: #5a5853;
   --color-gris-claro: #77736b;
-  --color-foco: #b8352a;
+  --color-foco: #b82f1d;
   --radius-boton: 2px;
+  /* Junta entre celdas y baldosas (y margen exterior de la retícula): `gap-junta`, `p-junta`. */
+  --spacing-junta: 4px;
   /* Corte del lienzo: por debajo de 900 px todas las filas van a una columna. */
   --breakpoint-ancho: 900px;
   /* La cabecera de escritorio necesita más ancho: con menos, se usa el botón «Menú». */
@@ -35,10 +39,10 @@
 
 /* Hero a pantalla completa: la primera sección de cada página llena lo que queda de la ventana bajo la
    cabecera (y las migas, si las hay). Es min-height: en pantallas bajas el contenido manda y no se corta.
-   1rem = relleno superior de la retícula + junta bajo la cabecera. `100vh` es el respaldo sin `dvh`. */
+   Dos juntas = relleno superior de la retícula + junta bajo la cabecera. `100vh` es el respaldo sin `dvh`. */
 @utility hero-pantalla {
-  min-height: calc(100vh - var(--alto-cabecera) - var(--alto-migas, 0px) - 1rem);
-  min-height: calc(100dvh - var(--alto-cabecera) - var(--alto-migas, 0px) - 1rem);
+  min-height: calc(100vh - var(--alto-cabecera) - var(--alto-migas, 0px) - 2 * var(--spacing-junta));
+  min-height: calc(100dvh - var(--alto-cabecera) - var(--alto-migas, 0px) - 2 * var(--spacing-junta));
 }
 
 /* Astro define --font-archivo y --font-figtree (con fallbacks); `inline` evita la referencia circular. */
@@ -65,7 +69,7 @@
   }
   /* Celda de migas (52 px) más su junta: el hero de las páginas interiores la descuenta. */
   main:has(> [data-migas]) {
-    --alto-migas: 60px;
+    --alto-migas: calc(52px + var(--spacing-junta));
   }
 
   :focus-visible {

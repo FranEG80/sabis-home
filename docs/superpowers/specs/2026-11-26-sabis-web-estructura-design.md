@@ -209,10 +209,13 @@ https://claude.ai/artifact/AGvm4LzSdzzMv6t89mDMaX. Pie: variante B del
 artboard «Pie de página (4 opciones)». Cierre: el que trae el artboard B.
 
 Rasgos a respetar:
-- Retícula de baldosas: celdas separadas por juntas de 8 px, fondo de junta
-  `#D9D4C9`, celdas `#F2F0EB`, baldosas hidráulicas fotográficas.
-- Color: azul marino `#0F2C4F` / `#173E6B` (botones primarios), rojo
-  `#A8322A` (acento, diana), texto `#1C1B1A` / `#1E3550`, gris `#5A5853`.
+- Retícula de baldosas: celdas separadas por juntas de 4 px (token
+  `--spacing-junta`), fondo de junta `#D9D4C9`, celdas `#F2F0EB`, baldosas
+  hidráulicas fotográficas.
+- Color (azul y rojo muestreados del logo, decisión del cliente): azul
+  `#10537F` (titulares y botones primarios; hover `#0B3E60`), rojo `#B82F1D`
+  (acento, diana, foco; hover `#93251A`), texto `#1C1B1A` / `#1E3550`, gris
+  `#5A5853`.
 - Tipografía: Archivo (anchura estrecha, titulares y navegación) y Figtree
   (cuerpo y H1). Desde Google Fonts o autoalojadas.
 - Secciones de la home, en orden: hero «Levantamos lo mínimo. No todo el

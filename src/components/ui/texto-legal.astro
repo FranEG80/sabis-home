@@ -28,7 +28,7 @@ const mosaico = (await getImage({ src: florAzulMostaza, width: 480 })).src
 const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
 ---
 
-<section aria-labelledby="legal-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
+<section aria-labelledby="legal-titulo" class="grid gap-junta ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
   <Celda class="flex flex-col justify-center gap-6 px-6 pt-12 pb-10 ancho:py-16 ancho:pr-8 ancho:pl-13">
     <span class={etiqueta}>Información legal</span>
     <h1
@@ -40,19 +40,19 @@ const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
     <p class="max-w-[46ch] text-[20px] leading-[1.45] text-[#4a4843] ancho:text-[22px]">{entradilla}</p>
     <p class="text-gris text-[16px]">Última actualización: {ACTUALIZADO}</p>
   </Celda>
-  <div aria-hidden="true" class="hidden grid-cols-2 gap-2 ancho:grid">
+  <div aria-hidden="true" class="hidden grid-cols-2 gap-junta ancho:grid">
     <Baldosa baldosa={florAzul} ancho={300} sizes="(min-width: 900px) 15vw, 0px" class="min-h-[160px]" />
     <Baldosa baldosa={estrellaVerde} ancho={300} sizes="(min-width: 900px) 15vw, 0px" class="min-h-[160px]" />
   </div>
 </section>
 
-<div class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
+<div class="grid gap-junta ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
   <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
     <div class="prosa texto-legal">
       <slot />
     </div>
   </Celda>
-  <div class="grid content-start gap-2 ancho:content-stretch ancho:grid-rows-[auto_auto_1fr]">
+  <div class="grid content-start gap-junta ancho:content-stretch ancho:grid-rows-[auto_auto_1fr]">
     <Celda as="aside" aria-labelledby="legal-titular" class="grid gap-5 px-6 py-10 ancho:px-9">
       <h2 id="legal-titular" class={etiqueta}>Titular del sitio</h2>
       <dl class="grid gap-4 text-[17px] leading-[1.45]">

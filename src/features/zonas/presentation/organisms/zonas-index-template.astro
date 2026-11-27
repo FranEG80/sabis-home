@@ -37,7 +37,7 @@ const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
 const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
 ---
 
-<section aria-labelledby="zonas-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="zonas-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-10 ancho:gap-7 ancho:py-16 ancho:pr-8 ancho:pl-13">
     <span class={etiqueta}>Zonas</span>
     <h1 id="zonas-titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
@@ -58,7 +58,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
 
 {
   grupos.map((g) => (
-    <section aria-labelledby={g.id} class="grid gap-2">
+    <section aria-labelledby={g.id} class="grid gap-junta">
       <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
         <div class="grid gap-3.5">
           <span class={etiqueta}>{g.etiqueta}</span>
@@ -68,7 +68,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
         </div>
         <p class="text-gris max-w-[40ch] text-[19px] leading-[1.45] ancho:text-[21px]">{g.texto}</p>
       </Celda>
-      <ul class="grid gap-2 ancho:grid-cols-3">
+      <ul class="grid gap-junta ancho:grid-cols-3">
         {g.zonas.map((z) => (
           <Celda as="li" class="flex">
             <a href={z.href} class="group flex min-h-[170px] w-full flex-col justify-end gap-2 px-7 py-8 no-underline ancho:min-h-[220px] ancho:px-9">
@@ -89,14 +89,14 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
   ))
 }
 
-<section aria-labelledby="sedes-titulo" class="grid gap-2">
+<section aria-labelledby="sedes-titulo" class="grid gap-junta">
   <Celda class="px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
     <div class="grid gap-3.5">
       <span class={etiqueta}>Desde dónde salimos</span>
       <h2 id="sedes-titulo" class={h2}>Nuestras bases</h2>
     </div>
   </Celda>
-  <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.6fr)]">
+  <div class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.6fr)]">
     {sedes.map((s) => <ZonaSede sede={s} nivel="h3" etiqueta="Base" />)}
     <Baldosa baldosa={florAzul} ancho={300} sizes="(min-width: 900px) 20vw, 0px" class="hidden ancho:block" />
   </div>

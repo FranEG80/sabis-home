@@ -22,7 +22,7 @@ const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
 const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
 ---
 
-<section aria-labelledby="servicios-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="servicios-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-10 ancho:gap-7 ancho:py-16 ancho:pr-8 ancho:pl-13">
     <span class={etiqueta}>Servicios</span>
     <h1 id="servicios-titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
@@ -51,7 +51,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
 
 {
   destacado && (
-    <section aria-labelledby="destacado-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+    <section aria-labelledby="destacado-titulo" class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
       <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-12 ancho:px-13 ancho:py-14">
         <span class={etiqueta}>Servicio principal</span>
         <h2 id="destacado-titulo" class={h2}>
@@ -80,7 +80,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
   )
 }
 
-<section aria-labelledby="resto-titulo" class="grid gap-2">
+<section aria-labelledby="resto-titulo" class="grid gap-junta">
   <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
     <div class="grid gap-3.5">
       <span class={etiqueta}>Además</span>
@@ -88,7 +88,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
     </div>
     <p class="text-gris max-w-[36ch] text-[19px] leading-[1.45] ancho:text-[21px]">Llevamos {experienciaEnTexto(anios)} de experiencia. Nuestra experiencia nos avala.</p>
   </Celda>
-  <ul class="grid gap-2 ancho:grid-cols-3">
+  <ul class="grid gap-junta ancho:grid-cols-3">
     {
       resto.map((s, i) => (
         <>

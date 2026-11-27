@@ -60,9 +60,9 @@ const serializar = (objeto: object) => JSON.stringify(objeto).replace(/</g, '\\u
     >
       Saltar al contenido
     </a>
-    <Reticula class="pb-24 cabecera:pb-2">
+    <Reticula class="pb-24 cabecera:pb-junta">
       <SiteHeader localidad={localidad} />
-      <main id="contenido" tabindex="-1" class="grid gap-2 focus:outline-none">
+      <main id="contenido" tabindex="-1" class="grid gap-junta focus:outline-none">
         {
           migas && migas.length > 0 && (
             <Celda data-migas class="px-5 py-1 ancho:px-13">

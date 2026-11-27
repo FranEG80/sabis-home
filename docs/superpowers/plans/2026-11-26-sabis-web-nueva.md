@@ -21,7 +21,7 @@
 - Tono de tú a tú, factual. Frase de experiencia permitida: «20 años de experiencia. Nuestra experiencia nos avala.»
 - Mensaje del cliente: «¿Tienes un problema? Escríbenos y te lo solucionamos».
 - Titular H1 de la home: «Levantamos lo mínimo.» / «No todo el suelo.»
-- Tokens de diseño (lienzo B · Muestrario original): junta `#D9D4C9`, celda `#F2F0EB`, celda secundaria `#E7E3DA`, marino `#0F2C4F`, marino botón `#173E6B`, rojo `#A8322A` (hover `#86261F`), texto `#1C1B1A`, texto azul `#1E3550`, gris `#5A5853`, gris claro `#77736B`, foco `#B8352A`. Junta entre celdas `8px`. Radio de botón `2px`.
+- Tokens de diseño (lienzo B · Muestrario original, con el azul y el rojo del logo por decisión del cliente, Task 18): junta `#D9D4C9`, celda `#F2F0EB`, celda secundaria `#E7E3DA`, marino y marino botón `#10537F` (hover `#0B3E60`), rojo `#B82F1D` (hover `#93251A`), texto `#1C1B1A`, texto azul `#1E3550`, gris `#5A5853`, gris claro `#77736B`, foco `#B82F1D`. Junta entre celdas `4px` (token `--spacing-junta`: `gap-junta`, `p-junta`). Radio de botón `2px`. Etiquetas del mapa de baldosas sobre placa de celda (el azul del logo directamente sobre el mapa no llega a 3:1).
 - Tipografía: Archivo (anchura 62–125, peso 500–900; titulares H2, navegación, botones, `font-stretch` 68–84 %) y Figtree (400/500/600/800; cuerpo y H1).
 - WCAG 2.1 AA: contraste ≥ 4.5:1 (3:1 a ≥ 24 px), foco visible, enlace «Saltar al contenido», teclado completo, objetivos ≥ 44 px, `prefers-reduced-motion`, `alt` en fotos reales y `alt=""` en baldosas.
 - Imports entre capas con alias `@/`. Ficheros de solo tipos con sufijo `.type.ts`. Zod solo en `src/shared/application/validation/validation.ts`.

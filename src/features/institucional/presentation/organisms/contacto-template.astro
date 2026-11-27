@@ -23,7 +23,7 @@ const queContar = [
 ]
 ---
 
-<section aria-labelledby="contacto-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[1.3fr_minmax(0,.7fr)]">
+<section aria-labelledby="contacto-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[1.3fr_minmax(0,.7fr)]">
   <Celda class={PORTADA}>
     <span class={ETIQUETA}>Solo por WhatsApp</span>
     <h1 id="contacto-titulo" class={H1}>Contacto</h1>
@@ -35,7 +35,7 @@ const queContar = [
       <WhatsAppBoton class="min-h-18! ancho:min-h-20! ancho:px-9! ancho:text-[27px]!" />
     </div>
   </Celda>
-  <div aria-hidden="true" class="grid grid-cols-2 gap-2">
+  <div aria-hidden="true" class="grid grid-cols-2 gap-junta">
     <Baldosa baldosa={florRojaAzul} ancho={360} sizes="(min-width: 900px) 18vw, 50vw" class="min-h-[160px]" />
     <Baldosa baldosa={estrellaVerde} ancho={360} sizes="(min-width: 900px) 18vw, 50vw" class="min-h-[160px]" />
     <Baldosa baldosa={estrellaVerde} ancho={360} sizes="(min-width: 900px) 18vw, 50vw" class="hidden min-h-[160px] ancho:block" />
@@ -43,7 +43,7 @@ const queContar = [
   </div>
 </section>
 
-<section aria-labelledby="contar-titulo" class="grid gap-2">
+<section aria-labelledby="contar-titulo" class="grid gap-junta">
   <Celda class={CABECERA}>
     <div class="grid gap-3.5">
       <span class={ETIQUETA}>En tu mensaje</span>
@@ -53,7 +53,7 @@ const queContar = [
     </div>
     <p class={FRASE}>Con estos cuatro datos llegamos sabiendo qué buscar y con el instrumento adecuado.</p>
   </Celda>
-  <ul class="grid gap-2 ancho:grid-cols-4">
+  <ul class="grid gap-junta ancho:grid-cols-4">
     {
       queContar.map((q, i) => (
         <Celda as="li" class="grid content-start gap-4 px-6 pt-8 pb-10 ancho:min-h-[280px] ancho:px-8">
@@ -68,7 +68,7 @@ const queContar = [
   </ul>
 </section>
 
-<section aria-labelledby="sedes-titulo" class="grid gap-2">
+<section aria-labelledby="sedes-titulo" class="grid gap-junta">
   <Celda class={CABECERA}>
     <div class="grid gap-3.5">
       <span class={ETIQUETA}>Desde dónde salimos</span>
@@ -76,7 +76,7 @@ const queContar = [
     </div>
     <p class={FRASE}>Vamos nosotros a tu casa, a tu comunidad o a tu negocio. Cada base atiende sus zonas.</p>
   </Celda>
-  <div class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.6fr)]">
+  <div class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.6fr)]">
     {sedes.map((s) => <ZonaSede sede={s} nivel="h3" etiqueta="Base" />)}
     <Baldosa baldosa={florAzul} ancho={300} sizes="(min-width: 900px) 20vw, 0px" class="hidden ancho:block" />
   </div>

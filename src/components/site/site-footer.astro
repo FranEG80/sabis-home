@@ -34,8 +34,8 @@ const legal = [
 ]
 ---
 
-<footer class="grid gap-2">
-  <div class="grid grid-cols-8 gap-2 ancho:grid-cols-16" aria-hidden="true">
+<footer class="grid gap-junta">
+  <div class="grid grid-cols-8 gap-junta ancho:grid-cols-16" aria-hidden="true">
     {
       cenefa.map((baldosa) => (
         <Baldosa baldosa={baldosa} ancho={90} sizes="(min-width: 900px) 90px, 12vw" class="aspect-square max-ancho:nth-[n+9]:hidden" />
@@ -43,7 +43,7 @@ const legal = [
     }
   </div>
 
-  <div class="grid grid-cols-1 gap-2 ancho:grid-cols-[1.25fr_1fr_1fr_1.15fr]">
+  <div class="grid grid-cols-1 gap-junta ancho:grid-cols-[1.25fr_1fr_1fr_1.15fr]">
     <div class="bg-celda flex min-w-0 flex-col justify-center gap-5 px-7 py-8">
       <Image
         src={logo}

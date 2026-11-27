@@ -73,7 +73,7 @@ const trabajos: Trabajo[] = [
 const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
 ---
 
-<section aria-labelledby="comunidades-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="comunidades-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
   <Celda class={PORTADA}>
     <span class={ETIQUETA}>Comunidades y empresas</span>
     <h1 id="comunidades-titulo" class:list={[H1, 'text-[clamp(2.5rem,4.6vw,4.25rem)]!']}>
@@ -100,7 +100,7 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
   </Celda>
 </section>
 
-<section id="trabajos" aria-labelledby="trabajos-titulo" class="grid scroll-mt-4 gap-2">
+<section id="trabajos" aria-labelledby="trabajos-titulo" class="grid scroll-mt-4 gap-junta">
   <Celda class={CABECERA}>
     <div class="grid gap-3.5">
       <span class={ETIQUETA}>Qué hacemos</span>
@@ -110,7 +110,7 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
     </div>
     <p class={FRASE}>La red que nadie vigila hasta que llega el recibo o aparece el charco.</p>
   </Celda>
-  <ul class="grid gap-2 ancho:grid-cols-2">
+  <ul class="grid gap-junta ancho:grid-cols-2">
     {
       trabajos.map((t) => (
         <Celda as="li" class="grid content-start gap-4 px-6 pt-9 pb-10 ancho:px-11 ancho:pt-11">
@@ -134,7 +134,7 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
   </ul>
 </section>
 
-<section aria-labelledby="administradores-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
+<section aria-labelledby="administradores-titulo" class="grid gap-junta ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
   <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
     <span class={ETIQUETA}>Cómo trabajamos con vosotros</span>
     <div class="prosa mt-6">
@@ -155,7 +155,7 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
       </li>
     </ul>
   </Celda>
-  <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
+  <div class="grid gap-junta ancho:grid-rows-[auto_1fr]">
     <Celda class="grid content-center gap-3 px-6 py-10 ancho:px-9">
       <span class={ETIQUETA}>Experiencia</span>
       <p class="font-archivo text-marino text-[72px] leading-[.9] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[88px]">{experienciaDestacada(anios)}</p>
@@ -165,7 +165,7 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
   </div>
 </section>
 
-<section aria-labelledby="herradura-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,1fr)_minmax(0,470px)]">
+<section aria-labelledby="herradura-titulo" class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,470px)]">
   <div
     class="grid content-center gap-5.5 bg-[#4e626d] bg-cover bg-center px-6 py-12 ancho:py-14 ancho:pr-[clamp(32px,6vw,96px)] ancho:pl-13"
     style={`background-image:url(${fondo})`}

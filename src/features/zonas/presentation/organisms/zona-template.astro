@@ -81,7 +81,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
 const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibold [font-stretch:84%] ancho:text-[32px]'
 ---
 
-<section aria-labelledby="zona-titulo" class="hero-pantalla grid gap-2 ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="zona-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-10 ancho:gap-7 ancho:py-16 ancho:pr-8 ancho:pl-13">
     <span class={etiqueta}>{zona.comarca}</span>
     <h1
@@ -110,7 +110,7 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
   </Celda>
 </section>
 
-<section aria-labelledby="sintomas" class="grid gap-2">
+<section aria-labelledby="sintomas" class="grid gap-junta">
   <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
     <div class="grid gap-3.5">
       <span class={etiqueta}>Síntomas en {zona.locativo}</span>
@@ -120,7 +120,7 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
     </div>
     <p class="text-gris max-w-[34ch] text-[19px] leading-[1.45] ancho:text-[21px]">Si te suena alguno, escríbenos y lo miramos.</p>
   </Celda>
-  <ul class="grid gap-2 ancho:grid-cols-3">
+  <ul class="grid gap-junta ancho:grid-cols-3">
     {
       sintomas.map((s) =>
         s.tipo === 'sintoma' ? (
@@ -143,7 +143,7 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
   </ul>
 </section>
 
-<section aria-label={`Fontanería en ${zona.locativo}`} class="grid gap-2 ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
+<section aria-label={`Fontanería en ${zona.locativo}`} class="grid gap-junta ancho:grid-cols-[minmax(0,2.06fr)_minmax(0,.94fr)]">
   <Celda as="article" class="px-6 pt-10 pb-12 ancho:px-13 ancho:pt-14 ancho:pb-16">
     <span class={etiqueta}>Tu fontanero en {zona.locativo}</span>
     <p class="font-archivo text-marino mt-4 max-w-[30ch] text-[30px] leading-[1.1] font-semibold [font-stretch:84%] text-balance ancho:text-[36px]">
@@ -151,7 +151,7 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
     </p>
     <ProsaDesplegable html={zona.html} class="mt-8" />
   </Celda>
-  <div class="grid gap-2 ancho:grid-rows-[auto_1fr]">
+  <div class="grid gap-junta ancho:grid-rows-[auto_1fr]">
     <ZonaSede sede={zona.sede} actual={zona.slug} cercanas={zona.cercanas} hrefTodas="/zonas" />
     <div
       aria-hidden="true"
@@ -162,7 +162,7 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
   </div>
 </section>
 
-<section id="como" aria-labelledby="como-titulo" class="grid scroll-mt-4 gap-2">
+<section id="como" aria-labelledby="como-titulo" class="grid scroll-mt-4 gap-junta">
   <Celda class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-6 pt-10 pb-10 ancho:px-13 ancho:pt-11 ancho:pb-14">
     <div class="grid gap-3.5">
       <span class={etiqueta}>Cómo localizamos</span>
@@ -172,7 +172,7 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
     </div>
     <p class="text-gris max-w-[34ch] text-[19px] leading-[1.45] ancho:text-[21px]">Primero localizamos. Después abrimos solo donde está la fuga.</p>
   </Celda>
-  <ul class:list={['grid gap-2', columnasInstrumentos[zona.instrumentos.length] ?? 'ancho:grid-cols-3']}>
+  <ul class:list={['grid gap-junta', columnasInstrumentos[zona.instrumentos.length] ?? 'ancho:grid-cols-3']}>
     {
       zona.instrumentos.map((ins) => {
         const foto = fotoDe(ins.slug)
@@ -206,7 +206,7 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
 
 {
   comunidad && (
-    <section aria-labelledby="comunidades-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,470px)_minmax(0,1fr)]">
+    <section aria-labelledby="comunidades-titulo" class="grid gap-junta ancho:grid-cols-[minmax(0,470px)_minmax(0,1fr)]">
       <Baldosa baldosa={florAzul} ancho={470} sizes="(min-width: 900px) 470px, 0px" class="hidden aspect-square ancho:block" />
       <div
         class="grid content-center gap-5 bg-[#4e626d] bg-cover bg-center px-6 py-12 ancho:py-11 ancho:pr-28 ancho:pl-16"
@@ -226,7 +226,7 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
   )
 }
 
-<section aria-labelledby="servicios-titulo" class="grid gap-2 ancho:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,1fr)]">
+<section aria-labelledby="servicios-titulo" class="grid gap-junta ancho:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,1fr)]">
   <Celda class="grid content-center gap-4 px-6 py-10 ancho:px-11 ancho:py-12">
     <span class={etiqueta}>Servicios</span>
     <h2 id="servicios-titulo" class="font-archivo text-marino text-[40px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[52px]">
