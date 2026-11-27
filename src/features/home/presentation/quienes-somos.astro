@@ -24,8 +24,9 @@ const { servicios, zonas, anios } = Astro.props
     </div>
     <p class={FRASE}>Somos de aquí y trabajamos aquí. ¿Tienes un problema? Escríbenos y te lo solucionamos.</p>
   </Celda>
-  {/* En escritorio el mapa (6:5) se estrecha si hace falta para que la sección quepa en la ventana. */}
-  <div class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.29fr)] cabecera:grid-cols-[minmax(0,1fr)_min(56%,calc((100dvh-var(--alto-cabecera)-280px)*1.2))]">
+  {/* En escritorio el mapa (6:5) se lleva la mayor parte de la fila (≥ 60 %, decisión del cliente sobre el lienzo):
+      experiencia y servicios van en la columna estrecha. Si la sección no cabe en una pantalla, prima el mapa. */}
+  <div class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] cabecera:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)]">
     <div class="grid gap-junta ancho:grid-rows-[auto_1fr]">
       <div class="grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-junta">
         <Celda class="grid content-center gap-3 px-6 py-8 ancho:px-7.5">

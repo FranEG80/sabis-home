@@ -11,7 +11,7 @@ const otras = zonas.filter((z) => !z.principal)
 ---
 
 <Celda class:list={['flex flex-col overflow-hidden', clase]}>
-  <ZonaMapa zonas={zonas}>
+  <ZonaMapa zonas={zonas} sizes="(min-width: 1440px) 890px, (min-width: 900px) 62vw, 100vw">
     <span class={ETIQUETA}>Zonas</span>
     <h3
       class="font-archivo text-marino mt-3 text-[40px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[clamp(34px,7.75cqw,62px)]"
@@ -19,9 +19,10 @@ const otras = zonas.filter((z) => !z.principal)
       Motril y toda la<br />Costa Tropical.
     </h3>
   </ZonaMapa>
+  {/* «Otras zonas»: franja fina justo debajo del mapa, a todo su ancho. */}
   {
     otras.length > 0 && (
-      <p class="text-gris flex flex-1 flex-wrap items-center gap-x-4 px-5 py-3 ancho:gap-x-2 text-[17px] ancho:px-10 ancho:text-[19px]">
+      <p class="text-gris border-junta flex flex-wrap items-center gap-x-4 border-t px-5 py-1 text-[17px] ancho:gap-x-2 ancho:px-10 ancho:text-[18px]">
         <span>Otras zonas:</span>
         {otras.map((z, i) => (
           <span class="inline-flex items-center gap-x-2 whitespace-nowrap">
