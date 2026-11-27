@@ -37,8 +37,9 @@ const focoCelda = 'focus-visible:after:outline-foco'
     </div>
     <p class={FRASE}>Usamos la que mejor encaja con cada avería.</p>
   </Celda>
-  {/* En escritorio el cuadrante se ajusta a la ventana (entre 640 y 900 px) para que la sección quepa en una pantalla. */}
-  <div class="grid gap-junta ancho:min-h-[900px] ancho:grid-cols-[minmax(0,.86fr)_minmax(0,2.06fr)] cabecera:min-h-0 cabecera:h-[clamp(640px,calc(100dvh-280px),900px)]">
+  {/* En escritorio el cuadrante se ajusta a la ventana (entre 640 y 900 px) para que la sección quepa en una pantalla.
+      Es un mínimo, no un alto fijo: si el texto pide más, la sección crece y no tapa la junta de abajo. */}
+  <div class="grid gap-junta ancho:min-h-[900px] ancho:grid-cols-[minmax(0,.86fr)_minmax(0,2.06fr)] cabecera:min-h-[clamp(640px,calc(100dvh-280px),900px)]">
     <div
       aria-hidden="true"
       class="bg-celda-2 hidden bg-size-[100%_auto] bg-top bg-repeat-y ancho:block"

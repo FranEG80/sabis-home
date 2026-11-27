@@ -78,7 +78,7 @@ const sizes = '(min-width: 900px) 17vw, 50vw'
     </div>
     <p class={FRASE}>Si te suena alguno, escríbenos y lo miramos.</p>
   </Celda>
-  <ul class="grid grid-cols-2 gap-junta ancho:grid-cols-6 ancho:grid-rows-[250px_230px_230px] cabecera:grid-rows-[210px_200px_200px]">
+  <ul class="grid grid-cols-2 gap-junta ancho:grid-cols-6 ancho:grid-rows-[minmax(250px,auto)_minmax(230px,auto)_minmax(230px,auto)] cabecera:grid-rows-[minmax(210px,auto)_minmax(200px,auto)_minmax(200px,auto)]">
     {
       SINTOMAS.map((s, i) => (
         <>
