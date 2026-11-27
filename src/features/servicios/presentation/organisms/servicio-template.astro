@@ -11,6 +11,7 @@ import ProsaDesplegable from '@/components/ui/prosa-desplegable.astro'
 import SaberMas from '@/components/ui/saber-mas.astro'
 import { apartarSeccion } from '@/components/ui/secciones-prosa'
 import { experienciaDestacada } from '@/shared/domain/experiencia'
+import TarjetaFoto from '@/components/ui/tarjeta-foto.astro'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 import ServicioBases from '@/features/servicios/presentation/molecules/servicio-bases.astro'
 import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
@@ -186,32 +187,9 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
   </Celda>
   <ul class:list={['grid gap-junta', columnasInstrumentos]}>
     {
-      servicio.instrumentos.map((ins) => {
-        const foto = fotoDe(ins.slug)
-        return foto ? (
-          <li class="bg-celda-2 relative min-h-[340px] min-w-0 overflow-hidden ancho:min-h-[380px]">
-            <Image src={foto.src} alt={foto.alt} widths={[480, 800]} sizes="(min-width: 900px) 33vw, 100vw" class="absolute inset-0 size-full object-cover" />
-            <a
-              href={ins.href}
-              class="group absolute inset-0 flex flex-col justify-end gap-2 bg-linear-to-t from-[rgb(8_14_22/.85)] via-[rgb(8_14_22/.35)] to-transparent px-7 pt-24 pb-7 text-white no-underline"
-            >
-              <h3 class="font-archivo text-[40px] leading-none font-extrabold tracking-[-0.012em] [font-stretch:68%]">{ins.nombre}</h3>
-              <p class="text-[19px] leading-snug">{ins.lema}</p>
-              <span class="font-archivo mt-1 text-lg font-bold [font-stretch:84%] group-hover:underline">Cómo funciona →</span>
-            </a>
-          </li>
-        ) : (
-          <Celda as="li" class="flex min-h-[220px] ancho:min-h-[380px]">
-            <a href={ins.href} class="group flex w-full flex-col justify-end gap-3 px-7 py-9 no-underline ancho:px-9">
-              <h3 class="font-archivo text-marino group-hover:text-rojo text-[44px] leading-none font-extrabold tracking-[-0.012em] [font-stretch:68%] transition-colors">
-                {ins.nombre}
-              </h3>
-              <p class="max-w-[32ch] text-[19px] leading-[1.4] text-[#4a4843] ancho:text-[21px]">{ins.lema}</p>
-              <span class="font-archivo text-marino group-hover:text-rojo mt-1 text-lg font-bold [font-stretch:84%]">Cómo funciona →</span>
-            </a>
-          </Celda>
-        )
-      })
+      servicio.instrumentos.map((ins) => (
+        <TarjetaFoto href={ins.href} titulo={ins.nombre} lema={ins.lema} foto={fotoDe(ins.slug)} sizes="(min-width: 900px) 33vw, 100vw" />
+      ))
     }
     {
       servicio.instrumentos.length !== 2 &&

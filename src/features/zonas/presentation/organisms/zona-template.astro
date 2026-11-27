@@ -9,6 +9,7 @@ import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import Faq from '@/components/ui/faq.astro'
 import ProsaDesplegable from '@/components/ui/prosa-desplegable.astro'
 import { experienciaDestacada } from '@/shared/domain/experiencia'
+import TarjetaFoto from '@/components/ui/tarjeta-foto.astro'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 import ZonaSede from '@/features/zonas/presentation/molecules/zona-sede.astro'
 import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
@@ -63,10 +64,12 @@ const fotoDe = (slug: string) => {
 
 const comunidad = zona.publico === 'comunidades'
 
-// Síntomas: baldosas intercaladas para que la retícula cierre en filas de tres.
+// Síntomas: en escritorio, baldosas intercaladas para que la retícula cierre en filas de tres. En móvil, dos
+// columnas compactas sin baldosas; si son impares, el último ocupa la fila entera.
 const baldosasSintomas = [estrellaVerde, florRojaAzul, estrellaOxblood]
+const impar = zona.sintomas.length % 2 === 1
 const sintomas = zona.sintomas.flatMap((texto, i) => {
-  const celda = { tipo: 'sintoma' as const, texto, icono: i % 4 }
+  const celda = { tipo: 'sintoma' as const, texto, icono: i % 4, ancha: impar && i === zona.sintomas.length - 1 }
   if (i === 0) return [celda, { tipo: 'baldosa' as const, baldosa: baldosasSintomas[0] }]
   return [celda]
 })
@@ -78,7 +81,7 @@ const azul = (await getImage({ src: lisoAzul, width: 1200 })).src
 
 const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
 const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
-const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibold [font-stretch:84%] ancho:text-[32px]'
+const tarjeta = 'font-archivo text-marino text-[20px] leading-[1.15] font-semibold [font-stretch:84%] ancho:text-[32px] ancho:leading-[1.12]'
 ---
 
 <section aria-labelledby="zona-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
@@ -120,12 +123,12 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
     </div>
     <p class="text-gris max-w-[34ch] text-[19px] leading-[1.45] ancho:text-[21px]">Si te suena alguno, escríbenos y lo miramos.</p>
   </Celda>
-  <ul class="grid gap-junta ancho:grid-cols-3">
+  <ul class="grid grid-cols-2 gap-junta ancho:grid-cols-3">
     {
       sintomas.map((s) =>
         s.tipo === 'sintoma' ? (
-          <Celda as="li" class="flex min-h-[180px] flex-col justify-between gap-6 px-6 py-8 ancho:min-h-[230px] ancho:px-8">
-            <svg width="48" height="48" viewBox="2.5 2.5 19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-rojo">
+          <Celda as="li" class:list={['flex flex-col justify-between gap-3 px-4 py-5 ancho:min-h-[230px] ancho:gap-6 ancho:px-8 ancho:py-8', s.ancha && 'max-ancho:col-span-2']}>
+            <svg width="48" height="48" viewBox="2.5 2.5 19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-rojo size-9 ancho:size-12">
               {s.icono === 0 && <><path d="M12 3.5c3 3.6 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.4 5.5-10Z" /><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" /></>}
               {s.icono === 1 && <><circle cx="12" cy="12" r="8.5" /><path d="M12 12l4-3" /><path d="M7.5 15.5h9" /><path d="M12 3.5v2M3.5 12h2M18.5 12h2" /></>}
               {s.icono === 2 && <><path d="M4 4h16v16H4z" /><path d="M4 10h16M10 4v6M14 10v10" /><path d="M7 14.5c.6.8.6 1.7 0 2.5M17.5 13.5c.6.8.6 1.7 0 2.5" /></>}
@@ -174,32 +177,9 @@ const tarjeta = 'font-archivo text-marino text-[28px] leading-[1.12] font-semibo
   </Celda>
   <ul class:list={['grid gap-junta', columnasInstrumentos[zona.instrumentos.length] ?? 'ancho:grid-cols-3']}>
     {
-      zona.instrumentos.map((ins) => {
-        const foto = fotoDe(ins.slug)
-        return foto ? (
-          <li class="bg-celda-2 relative min-h-[340px] min-w-0 overflow-hidden ancho:min-h-[380px]">
-            <Image src={foto.src} alt={foto.alt} widths={[480, 800]} sizes="(min-width: 900px) 50vw, 100vw" class="absolute inset-0 size-full object-cover" />
-            <a
-              href={ins.href}
-              class="group absolute inset-0 flex flex-col justify-end gap-2 bg-linear-to-t from-[rgb(8_14_22/.85)] via-[rgb(8_14_22/.35)] to-transparent px-7 pt-24 pb-7 text-white no-underline"
-            >
-              <h3 class="font-archivo text-[40px] leading-none font-extrabold tracking-[-0.012em] [font-stretch:68%]">{ins.nombre}</h3>
-              <p class="text-[19px] leading-snug">{ins.lema}</p>
-              <span class="font-archivo mt-1 text-lg font-bold [font-stretch:84%] group-hover:underline">Cómo funciona →</span>
-            </a>
-          </li>
-        ) : (
-          <Celda as="li" class="flex min-h-[220px] ancho:min-h-[380px]">
-            <a href={ins.href} class="group flex w-full flex-col justify-end gap-3 px-7 py-9 no-underline ancho:px-9">
-              <h3 class="font-archivo text-marino group-hover:text-rojo text-[44px] leading-none font-extrabold tracking-[-0.012em] [font-stretch:68%] transition-colors">
-                {ins.nombre}
-              </h3>
-              <p class="max-w-[32ch] text-[19px] leading-[1.4] text-[#4a4843] ancho:text-[21px]">{ins.lema}</p>
-              <span class="font-archivo text-marino group-hover:text-rojo mt-1 text-lg font-bold [font-stretch:84%]">Cómo funciona →</span>
-            </a>
-          </Celda>
-        )
-      })
+      zona.instrumentos.map((ins) => (
+        <TarjetaFoto href={ins.href} titulo={ins.nombre} lema={ins.lema} foto={fotoDe(ins.slug)} sizes="(min-width: 900px) 50vw, 100vw" />
+      ))
     }
   </ul>
 </section>

@@ -1,0 +1,71 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+
+/**
+ * Tarjeta enlazada de la retícula (instrumentos en zonas, servicios e instrumentos), como `<li>`.
+ * Escritorio (`ancho`): la del lienzo, foto a sangre con el texto en blanco sobre un degradado, o celda alta sin foto.
+ * Móvil: fila compacta, miniatura recortada a la izquierda (si hay foto) y nombre y lema a la derecha; toda la fila
+ * es el enlace. La acción («Cómo funciona →») solo se ve en escritorio; en móvil sigue en el nombre accesible.
+ */
+type Props = {
+  href: string
+  titulo: string
+  lema: string
+  foto?: { src: ImageMetadata; alt: string; encuadre?: string }
+  /** Encabezado de la tarjeta: h2 en un índice, h3 dentro de una sección. */
+  nivel?: 'h2' | 'h3'
+  accion?: string
+  sizes?: string
+  /** Medida máxima del lema sobre la foto en escritorio (clase), si la tarjeta la limita. */
+  medidaLema?: string
+  class?: string
+}
+
+const { href, titulo, lema, foto, nivel = 'h3', accion = 'Cómo funciona →', sizes = '(min-width: 900px) 33vw, 100vw', medidaLema, class: clase } = Astro.props
+const Titulo = nivel
+
+// Partes comunes en móvil: la fila entera es el enlace (el ::after cubre la tarjeta).
+const enlaceMovil = 'group flex min-h-28 flex-col justify-center gap-1 px-5 py-4 no-underline max-ancho:after:absolute max-ancho:after:inset-0'
+const tituloMovil = 'font-archivo text-[28px] leading-none font-extrabold tracking-[-0.012em] [font-stretch:68%]'
+const lemaMovil = 'text-[17px] leading-snug text-[#4a4843]'
+---
+
+{
+  foto ? (
+    <li
+      class:list={[
+        'bg-celda relative min-h-28 min-w-0 overflow-hidden pl-[104px]',
+        'ancho:bg-celda-2 ancho:min-h-[380px] ancho:pl-0',
+        clase,
+      ]}
+    >
+      <Image
+        src={foto.src}
+        alt={foto.alt}
+        widths={[240, 480, 800]}
+        sizes={`(max-width: 899px) 104px, ${sizes}`}
+        class:list={['absolute inset-y-0 left-0 h-full w-[104px] object-cover ancho:inset-x-0 ancho:w-full', foto.encuadre]}
+      />
+      <a
+        href={href}
+        class:list={[
+          enlaceMovil,
+          'ancho:absolute ancho:inset-0 ancho:justify-end ancho:gap-2 ancho:bg-linear-to-t ancho:from-[rgb(8_14_22/.85)] ancho:via-[rgb(8_14_22/.35)] ancho:to-transparent ancho:px-7 ancho:pt-24 ancho:pb-7 ancho:text-white',
+        ]}
+      >
+        <Titulo class:list={[tituloMovil, 'text-marino max-ancho:group-hover:text-rojo max-ancho:transition-colors ancho:text-[40px] ancho:text-white']}>{titulo}</Titulo>
+        <p class:list={[lemaMovil, 'ancho:text-[19px] ancho:text-white', medidaLema]}>{lema}</p>
+        <span class="font-archivo mt-1 text-lg font-bold [font-stretch:84%] group-hover:underline max-ancho:sr-only">{accion}</span>
+      </a>
+    </li>
+  ) : (
+    <li class:list={['bg-celda relative flex min-w-0 ancho:min-h-[380px]', clase]}>
+      <a href={href} class:list={[enlaceMovil, 'w-full ancho:justify-end ancho:gap-3 ancho:px-9 ancho:py-9']}>
+        <Titulo class:list={[tituloMovil, 'text-marino group-hover:text-rojo transition-colors ancho:text-[44px]']}>{titulo}</Titulo>
+        <p class:list={[lemaMovil, 'max-w-[32ch] ancho:text-[21px] ancho:leading-[1.4]']}>{lema}</p>
+        <span class="font-archivo text-marino group-hover:text-rojo mt-1 text-lg font-bold [font-stretch:84%] max-ancho:sr-only">{accion}</span>
+      </a>
+    </li>
+  )
+}

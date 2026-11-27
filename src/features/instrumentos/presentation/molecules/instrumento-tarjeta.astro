@@ -1,7 +1,6 @@
 ---
-import { Image } from 'astro:assets'
 import type { InstrumentoResumenDTO } from '@/features/instrumentos/application/dto/instrumento-dto.type'
-import Celda from '@/components/ui/celda.astro'
+import TarjetaFoto from '@/components/ui/tarjeta-foto.astro'
 import { fotoInstrumento } from '@/features/instrumentos/presentation/fotos-instrumento'
 
 type Props = {
@@ -14,33 +13,17 @@ type Props = {
   class?: string
 }
 
-const { instrumento, nivel = 'h3', sinFoto = false, sizes = '(min-width: 900px) 33vw, 100vw', class: clase } = Astro.props
+const { instrumento, nivel = 'h3', sinFoto = false, sizes, class: clase } = Astro.props
 const foto = sinFoto ? undefined : fotoInstrumento(instrumento.foto)
-const Titulo = nivel
 ---
 
-{
-  foto ? (
-    <li class:list={['bg-celda-2 relative min-h-[340px] min-w-0 overflow-hidden ancho:min-h-[380px]', clase]}>
-      <Image src={foto.src} alt={foto.alt} widths={[480, 800]} sizes={sizes} class:list={['absolute inset-0 size-full object-cover', foto.encuadre]} />
-      <a
-        href={instrumento.href}
-        class="group absolute inset-0 flex flex-col justify-end gap-2 bg-linear-to-t from-[rgb(8_14_22/.85)] via-[rgb(8_14_22/.35)] to-transparent px-7 pt-24 pb-7 text-white no-underline"
-      >
-        <Titulo class="font-archivo text-[40px] leading-none font-extrabold tracking-[-0.012em] [font-stretch:68%]">{instrumento.nombre}</Titulo>
-        <p class="max-w-[36ch] text-[19px] leading-snug">{instrumento.lema}</p>
-        <span class="font-archivo mt-1 text-lg font-bold [font-stretch:84%] group-hover:underline">Cómo funciona →</span>
-      </a>
-    </li>
-  ) : (
-    <Celda as="li" class:list={['flex min-h-[220px] ancho:min-h-[380px]', clase]}>
-      <a href={instrumento.href} class="group flex w-full flex-col justify-end gap-3 px-7 py-9 no-underline ancho:px-9">
-        <Titulo class="font-archivo text-marino group-hover:text-rojo text-[44px] leading-none font-extrabold tracking-[-0.012em] [font-stretch:68%] transition-colors">
-          {instrumento.nombre}
-        </Titulo>
-        <p class="max-w-[32ch] text-[19px] leading-[1.4] text-[#4a4843] ancho:text-[21px]">{instrumento.lema}</p>
-        <span class="font-archivo text-marino group-hover:text-rojo mt-1 text-lg font-bold [font-stretch:84%]">Cómo funciona →</span>
-      </a>
-    </Celda>
-  )
-}
+<TarjetaFoto
+  href={instrumento.href}
+  titulo={instrumento.nombre}
+  lema={instrumento.lema}
+  foto={foto}
+  nivel={nivel}
+  sizes={sizes}
+  medidaLema="ancho:max-w-[36ch]"
+  class={clase}
+/>

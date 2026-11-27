@@ -1,0 +1,48 @@
+---
+import type { SegmentoNav } from '@/components/site/nav.type'
+
+/** Lista de enlaces de un bloque del pie (Servicios o Zonas), con subtítulo para los tramos agrupados. */
+type Props = {
+  tramos: SegmentoNav[]
+  /** Prefijo de los id de subtítulo: la lista sale dos veces en el HTML (escritorio y desplegable de móvil). */
+  id: string
+  class?: string
+}
+
+const { tramos, id, class: clase } = Astro.props
+
+const etiqueta = 'text-gris text-[13px] font-semibold tracking-[.2em] uppercase'
+const enlacePie =
+  'font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center text-[17px] leading-normal font-semibold no-underline [font-stretch:84%] ancho:min-h-7'
+---
+
+<ul class:list={['grid', clase]}>
+  {
+    tramos.map((tramo, i) =>
+      tramo.grupo ? (
+        <li class="mt-2">
+          <span id={`${id}-${i}`} class={etiqueta}>
+            {tramo.grupo}
+          </span>
+          <ul aria-labelledby={`${id}-${i}`} class="grid">
+            {tramo.enlaces.map((z) => (
+              <li>
+                <a href={z.href} class={enlacePie}>
+                  {z.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ) : (
+        tramo.enlaces.map((z, j) => (
+          <li class:list={[i > 0 && j === 0 && 'mt-2']}>
+            <a href={z.href} class={enlacePie}>
+              {z.label}
+            </a>
+          </li>
+        ))
+      ),
+    )
+  }
+</ul>

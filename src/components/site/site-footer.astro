@@ -8,6 +8,7 @@ import florAzul from '@/assets/baldosas/flor-azul.jpg'
 import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
 import { NOMBRE_ZONA } from '@/shared/domain/catalogo.constants'
 import { NAV, segmentosDe } from '@/components/site/nav'
+import PieEnlaces from '@/components/site/pie-enlaces.astro'
 import Baldosa from '@/components/ui/baldosa.astro'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 
@@ -18,15 +19,16 @@ const servicios = [
   ...hijosDe('/servicios').filter((h) => !OMITIR_EN_PIE.has(h.label)),
   { label: 'Comunidades y empresas', href: '/comunidades-y-empresas' },
 ]
-const zonas = segmentosDe(hijosDe('/zonas'))
+const bloques = [
+  { titulo: 'Servicios', id: 'servicios', tramos: [{ enlaces: servicios }] },
+  { titulo: 'Zonas', id: 'zonas', tramos: segmentosDe(hijosDe('/zonas')) },
+]
 
 // Cenefa del lienzo: cuatro baldosas que se repiten; en móvil, solo la primera fila de ocho.
 const cenefa = Array.from({ length: 16 }, (_, i) => [florAzul, estrellaOxblood, estrellaVerde, florVerdeMostaza][i % 4])
 const anio = new Date().getFullYear()
 
 const etiqueta = 'text-gris text-[13px] font-semibold tracking-[.2em] uppercase'
-const enlacePie =
-  'font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center text-[17px] leading-normal font-semibold no-underline [font-stretch:84%] ancho:min-h-7'
 const legal = [
   { label: 'Aviso legal', href: '/aviso-legal' },
   { label: 'Privacidad', href: '/politica-de-privacidad' },
@@ -56,38 +58,39 @@ const legal = [
       <p class="text-gris max-w-[30ch] text-[15px] leading-snug">Fontanería y localización de fugas en la costa de Granada.</p>
     </div>
 
-    <nav aria-label="Servicios" class="bg-celda grid min-w-0 content-start gap-2 px-8 py-7">
-      <span class={etiqueta}>Servicios</span>
-      <ul class="grid">
-        {servicios.map((s) => <li><a href={s.href} class={enlacePie}>{s.label}</a></li>)}
-      </ul>
-    </nav>
-
-    <nav aria-label="Zonas" class="bg-celda grid min-w-0 content-start gap-2 px-8 py-7">
-      <span class={etiqueta}>Zonas</span>
-      <ul class="grid">
-        {
-          zonas.map((tramo, i) =>
-            tramo.grupo ? (
-              <li class="mt-2">
-                <span id={`pie-zonas-${i}`} class={etiqueta}>
-                  {tramo.grupo}
-                </span>
-                <ul aria-labelledby={`pie-zonas-${i}`} class="grid">
-                  {tramo.enlaces.map((z) => <li><a href={z.href} class={enlacePie}>{z.label}</a></li>)}
-                </ul>
-              </li>
-            ) : (
-              tramo.enlaces.map((z, j) => (
-                <li class:list={[i > 0 && j === 0 && 'mt-2']}>
-                  <a href={z.href} class={enlacePie}>{z.label}</a>
-                </li>
-              ))
-            ),
-          )
-        }
-      </ul>
-    </nav>
+    {/* Servicios y Zonas: en escritorio, listas abiertas; en móvil, desplegables cerrados (sin JS) para acortar el pie. */}
+    {
+      bloques.map((b) => (
+        <>
+          <nav aria-label={b.titulo} class="bg-celda hidden min-w-0 content-start gap-2 px-8 py-7 ancho:grid">
+            <span class={etiqueta}>{b.titulo}</span>
+            <PieEnlaces tramos={b.tramos} id={`pie-${b.id}`} />
+          </nav>
+          <nav aria-label={b.titulo} class="bg-celda min-w-0 ancho:hidden">
+            <details class="group">
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-8 [&::-webkit-details-marker]:hidden">
+                <span class={etiqueta}>{b.titulo}</span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  class="text-marino shrink-0 transition-transform duration-250 group-open:rotate-180"
+                >
+                  <path d="M5 8l5 5 5-5" />
+                </svg>
+              </summary>
+              <PieEnlaces tramos={b.tramos} id={`pie-movil-${b.id}`} class="px-8 pb-5" />
+            </details>
+          </nav>
+        </>
+      ))
+    }
 
     <div class="bg-celda grid min-w-0 content-start gap-3.5 px-8 py-7">
       <span class={etiqueta}>Contacto</span>
