@@ -11,7 +11,8 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
 ---
 
 <section aria-labelledby="comunidades-titulo" class="grid gap-junta ancho:grid-cols-[minmax(0,470px)_minmax(0,1fr)]">
-  <Baldosa baldosa={florAzul} ancho={470} sizes="(min-width: 900px) 470px, 0px" class="hidden aspect-square w-full ancho:block" />
+  {/* La foto de esta baldosa trae su propio canto gris: se amplía un 5 % para que no se doble con la junta. */}
+  <Baldosa baldosa={florAzul} ancho={470} sizes="(min-width: 900px) 470px, 0px" imagenClase="scale-105" class="hidden aspect-square w-full ancho:block" />
   <div
     class="grid content-center gap-5.5 bg-[#4e626d] bg-cover bg-center px-6 py-12 ancho:py-11 ancho:pr-[clamp(32px,8vw,116px)] ancho:pl-16"
     style={`background-image:url(${fondo})`}

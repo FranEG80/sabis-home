@@ -7,10 +7,12 @@ type Props = {
   /** Ancho mostrado en escritorio, para elegir el tamaño servido. */
   ancho?: number
   sizes?: string
+  /** Clases extra de la imagen (p. ej. ampliarla para recortar el canto de la propia foto). */
+  imagenClase?: string
   class?: string
 }
 
-const { baldosa, ancho = 240, sizes, class: clase } = Astro.props
+const { baldosa, ancho = 240, sizes, imagenClase, class: clase } = Astro.props
 ---
 
 <div class:list={['bg-celda-2 relative min-w-0 overflow-hidden', clase]}>
@@ -21,6 +23,6 @@ const { baldosa, ancho = 240, sizes, class: clase } = Astro.props
     widths={[ancho, ancho * 2]}
     sizes={sizes ?? `${ancho}px`}
     loading="lazy"
-    class="absolute inset-0 size-full object-cover"
+    class:list={['absolute inset-0 size-full object-cover', imagenClase]}
   />
 </div>
