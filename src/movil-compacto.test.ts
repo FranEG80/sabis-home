@@ -70,7 +70,7 @@ describe.skipIf(!hayDist)('móvil compacto (dist/)', () => {
           expect(img, archivo).toMatch(/w-\[104px\][^"]*ancho:w-full/)
         }
       }
-      if (archivo === 'fontanero-motril.html') expect(sinFoto, 'Motril: medidor de humedad sin foto').toBe(1)
+      if (archivo === 'fontanero-motril.html') expect(sinFoto, 'Motril: todos los instrumentos con foto').toBe(0)
     }
   })
 })

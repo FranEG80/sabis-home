@@ -3,12 +3,12 @@ import { Image } from 'astro:assets'
 import type { BaseServicioDTO, ServicioResumenDTO } from '@/features/servicios/application/dto/servicio-dto.type'
 import Baldosa from '@/components/ui/baldosa.astro'
 import Celda from '@/components/ui/celda.astro'
+import { atributosTransicion } from '@/components/ui/transicion-foto'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import { experienciaEnTexto } from '@/shared/domain/experiencia'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 import ServicioBases from '@/features/servicios/presentation/molecules/servicio-bases.astro'
 import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
-import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
 import baldosaLevantada from '@/assets/fotos/baldosa-levantada-tuberia.jpg'
 import geofonoCascos from '@/assets/fotos/geofono-cascos.jpg'
 
@@ -17,6 +17,11 @@ const { servicios, bases, anios } = Astro.props
 
 const destacado = servicios.find((s) => s.destacado)
 const resto = servicios.filter((s) => !s.destacado)
+
+// Celdas de «Qué más hacemos» en escritorio, sobre 12 columnas: la primera manda y las juntas no coinciden entre filas.
+// Arriba 7 + 5; abajo, la baldosa (3) + 5 + 4.
+const anchosResto = ['ancho:col-span-7', 'ancho:col-span-5', 'ancho:col-span-5', 'ancho:col-span-4']
+const PRIMERA_DE_ABAJO = 2
 
 const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
 const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
@@ -44,6 +49,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
       sizes="(min-width: 1440px) 750px, (min-width: 900px) 53vw, 100vw"
       loading="eager"
       fetchpriority="high"
+      data-profundidad="portada"
       class="absolute inset-0 size-full object-cover"
     />
   </Celda>
@@ -52,9 +58,9 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
 {
   destacado && (
     <section aria-labelledby="destacado-titulo" class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-      <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-12 ancho:px-13 ancho:py-14">
+      <Celda {...atributosTransicion(destacado.href)} class="flex flex-col justify-center gap-6 px-6 pt-10 pb-12 ancho:px-13 ancho:py-14">
         <span class={etiqueta}>Servicio principal</span>
-        <h2 id="destacado-titulo" class={h2}>
+        <h2 id="destacado-titulo" data-viaja="titulo" class={h2}>
           <a href={destacado.href} class="hover:text-rojo no-underline transition-colors">
             {destacado.nombre}
           </a>
@@ -88,29 +94,39 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
     </div>
     <p class="text-gris max-w-[36ch] text-[19px] leading-[1.45] ancho:text-[21px]">Llevamos {experienciaEnTexto(anios)} de experiencia. Nuestra experiencia nos avala.</p>
   </Celda>
-  <ul class="grid gap-junta ancho:grid-cols-3">
+  <ul class="grid gap-junta ancho:grid-cols-12">
     {
       resto.map((s, i) => (
         <>
-          <Celda as="li" class="flex">
-            <a href={s.href} class="group flex min-h-[220px] w-full flex-col justify-end gap-3 px-7 py-9 no-underline ancho:min-h-[300px] ancho:px-9">
-              <h3 class="font-archivo text-marino group-hover:text-rojo text-[44px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] transition-colors">
+          {i === PRIMERA_DE_ABAJO && (
+            <li aria-hidden="true" class="hidden ancho:col-span-3 ancho:block">
+              <Baldosa baldosa={estrellaOxblood} ancho={360} sizes="(min-width: 900px) 25vw, 0px" class="size-full" />
+            </li>
+          )}
+          <Celda as="li" {...atributosTransicion(s.href)} class:list={['flex', anchosResto[i]]}>
+            <a
+              href={s.href}
+              class:list={[
+                'group flex w-full flex-col gap-3 px-7 py-9 no-underline ancho:min-h-[280px]',
+                i === 0 ? 'ancho:px-13' : 'ancho:px-9',
+              ]}
+            >
+              <h3
+                data-viaja="titulo"
+                class:list={[
+                  'font-archivo text-marino group-hover:text-rojo text-[44px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] transition-colors',
+                  i === 0 && 'ancho:text-[clamp(64px,6.5vw,84px)]',
+                ]}
+              >
                 {s.nombre}
               </h3>
-              <p class="max-w-[36ch] text-[19px] leading-[1.4] text-[#4a4843]">{s.entradilla}</p>
-              <span class="font-archivo text-marino group-hover:text-rojo mt-1 text-lg font-bold [font-stretch:84%]">Ver servicio →</span>
+              <p class:list={['max-w-[36ch] text-[19px] leading-[1.4] text-[#4a4843]', i === 0 && 'text-balance ancho:max-w-[40ch] ancho:text-[23px]']}>
+                {s.entradilla}
+              </p>
+              {/* Pegado abajo: el hueco queda entre el texto y el enlace, y los enlaces de una fila coinciden. */}
+              <span class="font-archivo text-marino group-hover:text-rojo mt-auto pt-2 text-lg font-bold transition-colors [font-stretch:84%]">Ver servicio →</span>
             </a>
           </Celda>
-          {i === 0 && (
-            <li aria-hidden="true" class="hidden ancho:block">
-              <Baldosa baldosa={florVerdeMostaza} ancho={460} sizes="(min-width: 900px) 33vw, 0px" class="size-full" />
-            </li>
-          )}
-          {i === 2 && (
-            <li aria-hidden="true" class="hidden ancho:block">
-              <Baldosa baldosa={estrellaOxblood} ancho={460} sizes="(min-width: 900px) 33vw, 0px" class="size-full" />
-            </li>
-          )}
         </>
       ))
     }

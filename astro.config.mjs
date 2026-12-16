@@ -13,6 +13,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
+  // Precarga al pasar el ratón, enfocar o tocar un enlace interno: la transición entre páginas no espera a la red.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [underConstructionIntegration(underConstruction)],
   vite: {
     plugins: [tailwindcss()],

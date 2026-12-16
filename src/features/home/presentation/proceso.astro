@@ -26,14 +26,15 @@ const celda = 'bg-[#4e626d] bg-cover bg-center'
   <ol class="grid grid-cols-2 gap-junta ancho:grid-cols-[1fr_1.08fr_1.06fr_1.1fr]">
     {
       PASOS.map((paso, i) => (
-        <li class:list={[celda, 'grid min-w-0 content-start gap-4 px-5 py-8 ancho:px-7.5 ancho:py-11']} style={`background-image:url(${fondo})`}>
+        <li class:list={[celda, 'grid min-w-0 content-start gap-4 px-5 py-8 ancho:px-7.5 ancho:py-11']} style={`background-image:url(${fondo});--orden:${i}`}>
           <span
             aria-hidden="true"
+            data-entra
             class="font-archivo text-[84px] leading-[.8] font-extrabold tracking-[-0.012em] text-[#f3eee3] [font-stretch:68%] ancho:text-[clamp(96px,8.6vw,124px)]"
           >
             {String(i + 1).padStart(2, '0')}
           </span>
-          <span class:list={[ARCHIVO, 'text-[20px] leading-tight font-medium text-[#e4e9ec] ancho:text-[23px]']}>{paso}</span>
+          <span data-entra class:list={[ARCHIVO, 'text-[20px] leading-tight font-medium text-[#e4e9ec] ancho:text-[23px]']}>{paso}</span>
         </li>
       ))
     }

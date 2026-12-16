@@ -1,5 +1,6 @@
 ---
 import type { ZonaResumenDTO } from '@/features/zonas/application/dto/zona-dto.type'
+import { atributosTransicion } from '@/components/ui/transicion-foto'
 import Celda from '@/components/ui/celda.astro'
 import ZonaMapa from '@/features/zonas/presentation/molecules/zona-mapa.astro'
 import { ARCHIVO, ETIQUETA } from '@/features/home/presentation/estilos'
@@ -30,6 +31,8 @@ const otras = zonas.filter((z) => !z.principal)
             {i > 0 && <span class="hidden ancho:inline" aria-hidden="true">·</span>}
             <a
               href={z.href}
+              {...atributosTransicion(z.href)}
+              data-viaja="titulo"
               class:list={[ARCHIVO, 'text-marino hover:text-rojo inline-flex min-h-11 items-center text-[19px] font-semibold no-underline transition-colors ancho:text-[20px]']}
             >
               {z.locativo}

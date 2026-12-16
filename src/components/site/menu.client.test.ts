@@ -102,4 +102,17 @@ describe('initMenu: botón «Menú» en móvil', () => {
     expect(root.dataset.estado).toBe('cerrado')
     expect(document.activeElement).toBe(toggle)
   })
+
+  it('al tabular fuera de la cabecera se cierra (va superpuesto y taparía lo enfocado)', () => {
+    const { root, toggle } = montarMovil()
+    toggle.click()
+    const fuera = document.createElement('button')
+    document.body.append(fuera)
+    const enlace = root.querySelector('nav a') as HTMLAnchorElement
+    enlace.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: toggle }))
+    expect(root.dataset.estado).toBe('abierto')
+    enlace.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: fuera }))
+    expect(root.dataset.estado).toBe('cerrado')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+  })
 })

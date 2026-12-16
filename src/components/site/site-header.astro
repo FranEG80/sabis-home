@@ -26,21 +26,21 @@ const separador = 'border-junta mt-2 border-t-2 pt-2'
 const subtitulo = 'text-gris block px-5 pt-1 pb-0.5 text-[13px] font-semibold tracking-[.2em] uppercase'
 ---
 
-{/* Alto: 56 px en móvil (logo 40 + 2 × 8) y 60 px en escritorio (logo 44 + 2 × 8); --alto-cabecera en global.css lo repite para el hero. */}
+{/* Alto: 48 px (logo 40 + 2 × 4); --alto-cabecera en global.css lo repite para el hero. */}
 <header
   data-menu
-  class="group grid grid-cols-[minmax(0,1fr)_auto] gap-junta cabecera:min-h-15 cabecera:grid-cols-[150px_minmax(0,1fr)_200px] cabecera-xl:grid-cols-[180px_minmax(0,1fr)_240px]"
+  class="group relative grid grid-cols-[minmax(0,1fr)_auto] gap-junta cabecera:grid-cols-[150px_minmax(0,1fr)_200px] cabecera-xl:grid-cols-[180px_minmax(0,1fr)_240px]"
 >
-  <div class="bg-celda col-span-2 flex min-w-0 items-center px-5 py-2 [.js_&]:col-span-1 cabecera:col-span-1 cabecera:justify-center">
+  <div class="bg-celda col-span-2 flex min-w-0 items-center px-5 py-1 [.js_&]:col-span-1 cabecera:col-span-1 cabecera:justify-center">
     <a href="/" aria-label="Sabis Home, inicio" class="leading-none">
       <Image
         src={logo}
         alt="Sabis Home, fontanería y localización de fugas"
-        height={44}
-        widths={[73, 146]}
-        sizes="73px"
+        height={40}
+        widths={[67, 134]}
+        sizes="67px"
         loading="eager"
-        class="h-10 w-auto cabecera:h-11"
+        class="h-10 w-auto"
       />
     </a>
   </div>
@@ -65,16 +65,21 @@ const subtitulo = 'text-gris block px-5 pt-1 pb-0.5 text-[13px] font-semibold tr
         aria-hidden="true"
         focusable="false"
       >
-        <path d="M4 7h16M4 12h16M4 17h16"></path>
+        {/* Tres rayas que pasan a aspa al abrir (global.css). */}
+        <path data-raya d="M4 7h16"></path>
+        <path data-raya d="M4 12h16"></path>
+        <path data-raya d="M4 17h16"></path>
       </svg>
       Menú
     </button>
   </div>
 
+  {/* En móvil, con JS, se superpone a la página en vez de empujarla. */}
   <nav
     id="menu-principal"
+    data-menu-panel
     aria-label="Principal"
-    class="bg-celda col-span-2 min-w-0 max-cabecera:[.js_header:not([data-estado=abierto])_&]:hidden cabecera:col-span-1 cabecera:flex cabecera:items-center cabecera:justify-center cabecera:px-5 cabecera:py-2"
+    class="bg-celda col-span-2 min-w-0 max-cabecera:[.js_&]:absolute max-cabecera:[.js_&]:inset-x-0 max-cabecera:[.js_&]:top-full max-cabecera:[.js_&]:z-30 max-cabecera:[.js_&]:mt-junta max-cabecera:[.js_&]:shadow-[0_18px_40px_rgb(28_27_26/0.18)] max-cabecera:[.js_header:not([data-estado=abierto])_&]:hidden cabecera:col-span-1 cabecera:flex cabecera:items-center cabecera:justify-center cabecera:px-5 cabecera:py-0.5"
   >
     <ul
       class="divide-junta flex flex-col divide-y py-2 cabecera:flex-row cabecera:flex-wrap cabecera:items-center cabecera:justify-center cabecera:gap-x-6 cabecera:divide-y-0 cabecera:py-0 cabecera-xl:gap-x-[38px]"
@@ -101,42 +106,47 @@ const subtitulo = 'text-gris block px-5 pt-1 pb-0.5 text-[13px] font-semibold tr
                   stroke-linejoin="round"
                   aria-hidden="true"
                   focusable="false"
-                  class="shrink-0 transition-transform duration-250 in-aria-expanded:rotate-180"
+                  class="gira-desplegable shrink-0 in-aria-expanded:rotate-180"
                 >
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
-              <ul
+              <div
                 id={idSubmenu(item.label)}
-                class="pb-3 pl-5 [.js_&]:hidden [.js_[aria-expanded=true]+&]:block cabecera:[html:not(.js)_&]:hidden cabecera:[html:not(.js)_li:is(:hover,:focus-within)>&]:block cabecera:border-junta cabecera:absolute cabecera:top-full cabecera:left-1/2 cabecera:z-30 cabecera:mt-2 cabecera:w-max cabecera:min-w-64 cabecera:-translate-x-1/2 cabecera:border-4 cabecera:bg-celda cabecera:py-3 cabecera:pl-0 cabecera:shadow-[0_18px_40px_rgb(28_27_26/0.18)]"
+                data-submenu
+                class="[.js_&]:hidden [.js_[aria-expanded=true]+&]:grid cabecera:[html:not(.js)_&]:hidden cabecera:[html:not(.js)_li:is(:hover,:focus-within)>&]:block cabecera:border-junta cabecera:absolute cabecera:top-full cabecera:left-1/2 cabecera:z-30 cabecera:mt-0.5 cabecera:w-max cabecera:min-w-64 cabecera:-translate-x-1/2 cabecera:border-4 cabecera:bg-celda cabecera:shadow-[0_18px_40px_rgb(28_27_26/0.18)]"
               >
-                {segmentosDe(item.hijos).map((tramo, i) =>
-                  tramo.grupo ? (
-                    <li class:list={[i > 0 && separador]}>
-                      <span id={`${idSubmenu(item.label)}-${i}`} class={subtitulo}>
-                        {tramo.grupo}
-                      </span>
-                      <ul aria-labelledby={`${idSubmenu(item.label)}-${i}`}>
-                        {tramo.enlaces.map((hijo) => (
-                          <li>
+                <div class="desplegable cabecera:overflow-visible">
+                  <ul class="pb-3 pl-5 cabecera:py-3 cabecera:pl-0">
+                    {segmentosDe(item.hijos).map((tramo, i) =>
+                      tramo.grupo ? (
+                        <li class:list={[i > 0 && separador]}>
+                          <span id={`${idSubmenu(item.label)}-${i}`} class={subtitulo}>
+                            {tramo.grupo}
+                          </span>
+                          <ul aria-labelledby={`${idSubmenu(item.label)}-${i}`}>
+                            {tramo.enlaces.map((hijo) => (
+                              <li>
+                                <a href={hijo.href} class={enlaceSubmenu}>
+                                  {hijo.label}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      ) : (
+                        tramo.enlaces.map((hijo, j) => (
+                          <li class:list={[i > 0 && j === 0 && separador]}>
                             <a href={hijo.href} class={enlaceSubmenu}>
                               {hijo.label}
                             </a>
                           </li>
-                        ))}
-                      </ul>
-                    </li>
-                  ) : (
-                    tramo.enlaces.map((hijo, j) => (
-                      <li class:list={[i > 0 && j === 0 && separador]}>
-                        <a href={hijo.href} class={enlaceSubmenu}>
-                          {hijo.label}
-                        </a>
-                      </li>
-                    ))
-                  ),
-                )}
-              </ul>
+                        ))
+                      ),
+                    )}
+                  </ul>
+                </div>
+              </div>
             </li>
           ) : (
             <li>
@@ -154,7 +164,7 @@ const subtitulo = 'text-gris block px-5 pt-1 pb-0.5 text-[13px] font-semibold tr
     href={whatsapp}
     target="_blank"
     rel="noopener"
-    class="bg-marino hover:bg-marino-hover font-archivo hidden items-center justify-center gap-3 px-6 text-[21px] font-bold text-white no-underline transition-colors duration-250 ease-[cubic-bezier(.16,1,.3,1)] [font-stretch:82%] cabecera:flex"
+    class="bg-marino hover:bg-marino-hover font-archivo hidden items-center justify-center gap-3 px-6 text-[21px] font-bold text-white no-underline pulsable [font-stretch:82%] cabecera:flex"
   >
     <IconoWhatsApp tamano={26} />
     WhatsApp

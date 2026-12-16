@@ -22,8 +22,30 @@
   /* La cabecera de escritorio necesita más ancho: con menos, se usa el botón «Menú». */
   --breakpoint-cabecera: 1100px;
   --breakpoint-cabecera-xl: 1400px;
-  /* Onda de la diana de la portada. */
-  --animate-diana: diana 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  /* Movimiento. Entradas y salidas: `ease-out`; lo que se desplaza por la pantalla: `ease-in-out`.
+     `transition-colors` sin más = cambio de color de 150 ms con `ease`. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Desplegables: arranca suave y frena largo; texto y flecha van a la par. */
+  --ease-despliega: cubic-bezier(0.32, 0.72, 0, 1);
+  --duracion-despliega: 350ms;
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease;
+  /* Diana de la portada: apunta (hasta 650 ms) y lanza dos ondas; todo acaba antes de 5 s (WCAG 2.2.2). */
+  --animate-apunta: apunta 500ms var(--ease-out) 150ms backwards;
+  --animate-aparece: aparece 300ms var(--ease-out) backwards;
+  --animate-diana: diana 2.1s var(--ease-out) 550ms 2;
+  @keyframes apunta {
+    from {
+      opacity: 0;
+      scale: 1.4;
+    }
+  }
+  @keyframes aparece {
+    from {
+      opacity: 0;
+    }
+  }
   @keyframes diana {
     0% {
       opacity: 0.7;
@@ -46,6 +68,39 @@
   min-height: calc(100dvh - var(--alto-cabecera) - var(--alto-migas, 0px) - 2 * var(--spacing-junta));
 }
 
+/* Enlace o botón que cede al pulsarlo. */
+@utility pulsable {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    scale 160ms var(--ease-out);
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      scale: 0.97;
+    }
+  }
+}
+
+/* Contenido de un desplegable: se recorta mientras la fila de rejilla que lo contiene se abre o se cierra.
+   El relleno va en el hijo, no aquí, para que cerrado mida cero. */
+@utility desplegable {
+  min-height: 0;
+  overflow: clip;
+}
+
+/* Flecha (o «+») de un desplegable: gira a la vez que se abre el texto. */
+@utility gira-desplegable {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: rotate var(--duracion-despliega) var(--ease-despliega);
+  }
+}
+
+/* Foto de tarjeta que se acerca al pasar el ratón (la escala la pone `group-hover`). */
+@utility acerca-foto {
+  transition: scale 300ms var(--ease-out);
+}
+
 /* Astro define --font-archivo y --font-figtree (con fallbacks); `inline` evita la referencia circular. */
 @theme inline {
   --font-archivo: var(--font-archivo);
@@ -59,18 +114,39 @@
     font-family: var(--font-figtree);
   }
 
-  /* Alto de la cabecera (site-header.astro): logo de 40 px en móvil y 44 px en escritorio, más 8 px arriba y abajo. */
-  :root {
-    --alto-cabecera: 56px;
+  /* Títulos en líneas parejas, sin una palabra descolgada. */
+  h2,
+  h3 {
+    text-wrap: balance;
   }
-  @media (width >= 1100px) {
-    :root {
-      --alto-cabecera: 60px;
+
+  a,
+  button,
+  summary {
+    transition-property: color, background-color, border-color;
+    transition-duration: 150ms;
+    transition-timing-function: ease;
+  }
+
+  /* «Cómo trabajamos →» se desplaza hasta su sección. Con teclado (foco visible) el salto es inmediato. */
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(:has(:focus-visible)) {
+      scroll-behavior: smooth;
     }
   }
-  /* Celda de migas (52 px) más su junta: el hero de las páginas interiores la descuenta. */
+
+  /* Alto de la cabecera (site-header.astro): logo de 40 px más 4 px arriba y abajo. */
+  :root {
+    --alto-cabecera: 48px;
+  }
+  /* Celda de migas (44 px para el dedo; 32 px en escritorio) más su junta: el hero de las páginas interiores la descuenta. */
   main:has(> [data-migas]) {
-    --alto-migas: calc(52px + var(--spacing-junta));
+    --alto-migas: calc(44px + var(--spacing-junta));
+  }
+  @media (width >= 900px) {
+    main:has(> [data-migas]) {
+      --alto-migas: calc(32px + var(--spacing-junta));
+    }
   }
 
   :focus-visible {
@@ -162,12 +238,328 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *:not(.wa-fijo),
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
+/* ── Movimiento ─────────────────────────────────────────────────────────────
+   Con movimiento reducido no se apaga todo: se quitan desplazamientos, escalas y giros, y quedan los fundidos y
+   los cambios de color. Por eso cada desplazamiento va dentro de `prefers-reduced-motion: no-preference`. */
+
+/* Desplegables (`details`): la altura se abre con una fila de rejilla de 0fr a 1fr, que se anima también en Safari y
+   Firefox (`interpolate-size` solo existe en Chrome y Edge). El contenido va dentro de un único `.desplegable`. */
+details::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  grid-template-columns: minmax(0, 1fr);
+  opacity: 0;
+  transition-property: opacity, content-visibility;
+  transition-duration: var(--duracion-despliega);
+  transition-timing-function: var(--ease-despliega);
+  transition-behavior: allow-discrete;
+}
+details[open]::details-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    transition-property: opacity, grid-template-rows, content-visibility;
   }
+}
+/* Safari quita la altura al contenido en cuanto empieza a cerrarse, aunque `content-visibility` siga en transición, y
+   cierra de golpe. Donde no hay `interpolate-size` (Safari y Firefox), el texto cerrado se oculta con `visibility`. */
+@supports not (interpolate-size: allow-keywords) {
+  details::details-content {
+    content-visibility: visible;
+    visibility: hidden;
+    transition-property: opacity, visibility;
+  }
+  details[open]::details-content {
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      transition-property: opacity, grid-template-rows, visibility;
+    }
+  }
+}
+
+/* Menú: los submenús (atributo `hidden`) y, en móvil, el panel (`data-estado` de la cabecera). */
+.js [data-submenu] {
+  transition-property: opacity, display;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+.js [data-submenu][hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 100ms;
+}
+@starting-style {
+  .js [data-submenu]:not([hidden]) {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Escritorio: crece desde su botón. */
+  @media (width >= 1100px) {
+    .js [data-submenu] {
+      transform-origin: top;
+      transition-property: opacity, scale, display;
+    }
+    .js [data-submenu][hidden] {
+      scale: 0.97;
+    }
+    @starting-style {
+      .js [data-submenu]:not([hidden]) {
+        scale: 0.97;
+      }
+    }
+  }
+  /* Móvil: se despliega dentro del panel. */
+  @media (width < 1100px) {
+    .js [data-submenu] {
+      grid-template-rows: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      transition-property: opacity, grid-template-rows, display;
+      transition-duration: var(--duracion-despliega);
+      transition-timing-function: var(--ease-despliega);
+    }
+    .js [data-submenu][hidden] {
+      grid-template-rows: 0fr;
+      transition-duration: var(--duracion-despliega);
+    }
+    @starting-style {
+      .js [data-submenu]:not([hidden]) {
+        grid-template-rows: 0fr;
+      }
+    }
+  }
+}
+@media (width < 1100px) {
+  .js [data-menu-panel] {
+    transition-property: opacity, translate, display;
+    transition-duration: 200ms;
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+  .js [data-menu]:not([data-estado='abierto']) [data-menu-panel] {
+    opacity: 0;
+    pointer-events: none;
+    transition-duration: 150ms;
+  }
+  @starting-style {
+    .js [data-menu][data-estado='abierto'] [data-menu-panel] {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-menu]:not([data-estado='abierto']) [data-menu-panel] {
+      translate: 0 -8px;
+    }
+    @starting-style {
+      .js [data-menu][data-estado='abierto'] [data-menu-panel] {
+        translate: 0 -8px;
+      }
+    }
+  }
+}
+/* Icono del botón «Menú»: tres rayas que pasan a aspa. */
+[data-raya] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 200ms var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-raya] {
+    transition-property: opacity, translate, rotate;
+  }
+}
+[data-estado='abierto'] [data-raya]:nth-of-type(1) {
+  translate: 0 5px;
+  rotate: 45deg;
+}
+[data-estado='abierto'] [data-raya]:nth-of-type(2) {
+  opacity: 0;
+}
+[data-estado='abierto'] [data-raya]:nth-of-type(3) {
+  translate: 0 -5px;
+  rotate: -45deg;
+}
+
+/* Entrada al bajar (revelar.client.ts): cada pieza lleva `data-entra` con su tipo y entra la primera vez que se ve.
+   Se oculta solo en pantalla, para que al imprimir no falte nada. Con movimiento reducido, un fundido. */
+@keyframes entra {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes coloca {
+  from {
+    opacity: 0;
+    scale: var(--desde);
+  }
+}
+@media screen {
+  [data-revelar='pendiente'] {
+    opacity: 0;
+  }
+}
+[data-revelar='visto'] {
+  animation: aparece 300ms var(--ease-out) calc(var(--orden, 0) * 45ms) backwards;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-revelar='visto'] {
+    animation-name: entra;
+    animation-duration: 400ms;
+  }
+  /* Las baldosas se colocan en su hueco; las marcas del mapa crecen en su punto (usan `translate` para situarse). */
+  [data-revelar='visto']:is([data-entra='baldosa'], [data-entra='marca']) {
+    --desde: 0.86;
+    animation-name: coloca;
+  }
+}
+
+/* Nivel alto (`data-movimiento="alto"` en base-layout.astro). */
+@keyframes titular {
+  from {
+    clip-path: inset(0 -5% 100% -5%);
+    translate: 0 0.35em;
+  }
+  to {
+    clip-path: inset(-20% -5% -20% -5%);
+  }
+}
+@keyframes dibuja {
+  from {
+    fill-opacity: 0;
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 1.05;
+  }
+  to {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes profundidad-portada {
+  to {
+    transform: translateY(70px);
+  }
+}
+@keyframes profundidad-tarjeta {
+  from {
+    transform: scale(1.1) translateY(-4%);
+  }
+  to {
+    transform: scale(1.1) translateY(4%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-movimiento='alto'] {
+    /* Titulares: el de la portada, línea a línea al cargar; los de sección, de arriba abajo al verse. */
+    [data-lineas] > * {
+      animation: titular 600ms var(--ease-out) backwards;
+      &:nth-child(2) {
+        animation-delay: 90ms;
+      }
+      &:nth-child(3) {
+        animation-delay: 180ms;
+      }
+    }
+    [data-revelar='visto'][data-entra='titulo'] {
+      animation-name: titular;
+      animation-duration: 600ms;
+    }
+    /* Iconos de síntomas: el trazo se dibuja (cada forma lleva pathLength="1"). */
+    [data-revelar='visto'] [data-dibuja] > * {
+      animation: dibuja 900ms var(--ease-in-out) calc(var(--orden, 0) * 45ms + 150ms) backwards;
+    }
+    /* Fotos con profundidad, ligadas al scroll. Solo en escritorio. Longhands y variable: el minificador no debe
+       juntarlos en el shorthand `animation`, que no admite timeline. */
+    @media (width >= 900px) {
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        [data-profundidad] {
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-duration: auto;
+          animation-timeline: var(--linea);
+        }
+        /* Empieza cuando el borde de arriba ya ha salido de la ventana: así no asoma un hueco. */
+        [data-profundidad='portada'] {
+          --linea: scroll(root);
+          animation-name: profundidad-portada;
+          animation-range: 130px 100vh;
+        }
+        [data-profundidad='tarjeta'] {
+          --linea: view();
+          animation-name: profundidad-tarjeta;
+        }
+      }
+    }
+  }
+}
+
+/* Transición entre páginas (CSS nativo, sin router). Firefox navega como siempre. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease;
+}
+/* La foto del instrumento y el nombre del instrumento, servicio o zona van de la tarjeta a la portada (y vuelven). En la tarjeta, `data-viaja="foto"`
+   es la propia tarjeta; en móvil es una fila con miniatura y viaja solo la imagen. */
+@media (width >= 900px) {
+  [data-en-transicion][data-viaja='foto'],
+  [data-en-transicion] [data-viaja='foto'] {
+    view-transition-name: var(--foto);
+    view-transition-class: foto;
+  }
+}
+@media (width < 900px) {
+  [data-en-transicion][data-viaja='foto'] img,
+  [data-en-transicion] [data-viaja='foto'] img {
+    view-transition-name: var(--foto);
+    view-transition-class: foto;
+  }
+}
+[data-en-transicion][data-viaja='titulo'],
+[data-en-transicion] [data-viaja='titulo'] {
+  /* La caja, justa al texto: si no, se estiraría al cambiar de ancho de celda. */
+  width: fit-content;
+  view-transition-name: var(--titulo);
+  view-transition-class: titulo;
+}
+/* Un nombre en línea («Motril →») necesita caja propia para viajar. */
+[data-en-transicion] span[data-viaja='titulo']:not(.block) {
+  display: inline-block;
+}
+::view-transition-group(*.foto),
+::view-transition-group(*.titulo) {
+  animation-duration: 350ms;
+  animation-timing-function: var(--ease-in-out);
+}
+/* El título, siempre por encima de la foto. */
+::view-transition-group(*.titulo) {
+  z-index: 1;
+}
+::view-transition-image-pair(*.foto) {
+  overflow: clip;
+}
+::view-transition-old(*.foto),
+::view-transition-new(*.foto),
+::view-transition-old(*.titulo),
+::view-transition-new(*.titulo) {
+  animation-duration: 350ms;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Cambia de letra y de color por el camino: se ajusta sin recortar ni deformar. */
+::view-transition-old(*.titulo),
+::view-transition-new(*.titulo) {
+  object-fit: contain;
+  object-position: left center;
 }

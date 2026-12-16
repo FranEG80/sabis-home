@@ -40,7 +40,7 @@ const legal = [
   <div class="grid grid-cols-8 gap-junta ancho:grid-cols-16" aria-hidden="true">
     {
       cenefa.map((baldosa) => (
-        <Baldosa baldosa={baldosa} ancho={90} sizes="(min-width: 900px) 90px, 12vw" class="aspect-square max-ancho:nth-[n+9]:hidden" />
+        <Baldosa baldosa={baldosa} entra={false} ancho={90} sizes="(min-width: 900px) 90px, 12vw" class="aspect-square max-ancho:nth-[n+9]:hidden" />
       ))
     }
   </div>
@@ -80,12 +80,14 @@ const legal = [
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
-                  class="text-marino shrink-0 transition-transform duration-250 group-open:rotate-180"
+                  class="text-marino gira-desplegable shrink-0 group-open:rotate-180"
                 >
                   <path d="M5 8l5 5 5-5" />
                 </svg>
               </summary>
-              <PieEnlaces tramos={b.tramos} id={`pie-movil-${b.id}`} class="px-8 pb-5" />
+              <div class="desplegable">
+                <PieEnlaces tramos={b.tramos} id={`pie-movil-${b.id}`} class="px-8 pb-5" />
+              </div>
             </details>
           </nav>
         </>
@@ -117,14 +119,14 @@ const legal = [
     </div>
   </div>
 
-  <div class="bg-celda flex flex-wrap items-center justify-between gap-x-7 gap-y-1 px-8 py-3.5">
+  <div class="bg-celda flex flex-wrap items-center justify-between gap-x-7 px-8 py-1.5 ancho:py-1">
     <span class="text-gris text-[15px]">© {anio} Sabis Home</span>
     <nav aria-label="Legal">
       <ul class="flex flex-wrap gap-x-6">
         {
           legal.map((l) => (
             <li>
-              <a href={l.href} class="font-archivo text-gris hover:text-rojo inline-flex min-h-11 items-center text-[15px] font-semibold no-underline [font-stretch:84%]">
+              <a href={l.href} class="font-archivo text-gris hover:text-rojo inline-flex min-h-11 items-center text-[15px] font-semibold no-underline [font-stretch:84%] ancho:min-h-8">
                 {l.label}
               </a>
             </li>

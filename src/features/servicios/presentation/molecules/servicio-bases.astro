@@ -1,6 +1,7 @@
 ---
 import type { BaseServicioDTO } from '@/features/servicios/application/dto/servicio-dto.type'
 import Baldosa from '@/components/ui/baldosa.astro'
+import { atributosTransicion } from '@/components/ui/transicion-foto'
 import Celda from '@/components/ui/celda.astro'
 import florAzul from '@/assets/baldosas/flor-azul.jpg'
 
@@ -31,7 +32,7 @@ const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
   <div class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,.6fr)]">
     {
       bases.map((b) => (
-        <Celda class="grid content-start gap-4 px-6 py-9 ancho:px-9">
+        <Celda data-entra class="grid content-start gap-4 px-6 py-9 ancho:px-9">
           <span class={etiqueta}>Desde nuestra base en</span>
           <h3 class="font-archivo text-marino text-[44px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[52px]">
             {b.localidad}
@@ -41,9 +42,10 @@ const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
               <li>
                 <a
                   href={z.href}
+                  {...atributosTransicion(z.href)}
                   class="font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center text-[22px] leading-tight font-semibold no-underline [font-stretch:84%]"
                 >
-                  Fontanero en {z.locativo} →
+                  <span class="text-balance">Fontanero en <span data-viaja="titulo">{z.locativo}</span> →</span>
                 </a>
               </li>
             ))}

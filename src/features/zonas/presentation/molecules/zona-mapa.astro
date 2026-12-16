@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets'
 import type { ZonaResumenDTO } from '@/features/zonas/application/dto/zona-dto.type'
 import type { ZonaSlug } from '@/shared/domain/catalogo.type'
+import { atributosTransicion } from '@/components/ui/transicion-foto'
 import mapaCosta from '@/assets/fotos/mapa-costa-baldosas.jpg'
 
 /**
@@ -31,6 +32,8 @@ const marcas = zonas.flatMap((z) => {
   const marca = z.principal ? MARCAS[z.slug] : undefined
   return marca ? [{ ...marca, zona: z }] : []
 })
+// Las marcas entran de oeste a este, como se recorre la costa.
+const orden = (x: number) => marcas.filter((m) => m.x < x).length
 const nombres = new Intl.ListFormat('es', { type: 'conjunction' }).format(marcas.map((m) => m.zona.nombre))
 const alt = `Mapa en azulejos de la Costa Tropical, con la tierra en verde y el mar en azul, que marca ${nombres}.`
 
@@ -75,6 +78,7 @@ const placa =
       marcas.map((m) => (
         <>
           <svg
+            data-entra="marca"
             viewBox="0 0 40 40"
             aria-hidden="true"
             focusable="false"
@@ -83,23 +87,25 @@ const placa =
             stroke-width="3.5"
             stroke-linecap="round"
             class="text-rojo pointer-events-none absolute size-[max(26px,3.75cqw)] -translate-1/2"
-            style={`left:${m.x}%;top:${m.y}%`}
+            style={`left:${m.x}%;top:${m.y}%;--orden:${orden(m.x)}`}
           >
             <circle cx="20" cy="20" r="10" fill="#f2f0eb" fill-opacity=".9" />
             <path d="M20 2v10M20 28v10M2 20h10M28 20h10" />
           </svg>
           <a
+            data-entra="marca"
             href={m.zona.href}
+            data-transicion={m.zona.href}
             class:list={[
               'font-archivo absolute flex min-h-11 items-center leading-none font-extrabold whitespace-nowrap no-underline [font-stretch:72%]',
               'hover:underline hover:decoration-2 hover:underline-offset-[.12em] focus-visible:outline-offset-0',
               enlaceMovil[m.ladoMovil ?? m.lado],
               enlaceEscritorio[m.lado],
             ]}
-            style={`left:${m.x}%;top:${m.y}%`}
+            style={`left:${m.x}%;top:${m.y}%;--orden:${orden(m.x)};${atributosTransicion(m.zona.href).style}`}
           >
             <span class="sr-only">Fontanero en </span>
-            <span data-placa class={placa}>{m.zona.nombre}</span>
+            <span data-placa data-viaja="titulo" class={placa}>{m.zona.nombre}</span>
           </a>
         </>
       ))

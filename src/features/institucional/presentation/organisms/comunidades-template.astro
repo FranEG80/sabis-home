@@ -95,6 +95,7 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
       sizes="(min-width: 1440px) 750px, (min-width: 900px) 53vw, 100vw"
       loading="eager"
       fetchpriority="high"
+      data-profundidad="portada"
       class="absolute inset-0 size-full object-cover"
     />
   </Celda>
@@ -113,17 +114,18 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
   <ul class="grid gap-junta ancho:grid-cols-2">
     {
       trabajos.map((t) => (
-        <Celda as="li" class="grid content-start gap-4 px-6 pt-9 pb-10 ancho:px-11 ancho:pt-11">
+        <Celda as="li" class="flex flex-col gap-4 px-6 pt-9 pb-10 ancho:px-11 ancho:pt-11">
           <h3 class={H3}>{t.titulo}</h3>
           <p class:list={[TEXTO, 'max-w-[52ch]']}>{t.texto}</p>
           <SaberMas titulo={t.tituloMas ?? t.titulo} nivel="ninguno" fila={false} tituloVisible={Boolean(t.tituloMas)}>
             {t.mas.map((m) => <p>{m}</p>)}
           </SaberMas>
-          <ul class="flex flex-wrap gap-x-7">
+          {/* Pegados abajo: quedan a la misma altura que los de la tarjeta de al lado. */}
+          <ul class="mt-auto flex flex-wrap gap-x-7">
             {t.enlaces.map((e) => (
               <li>
                 <a href={e.href} class={ENLACE}>
-                  {e.nombre} →
+                  {e.nombre}&nbsp;→
                 </a>
               </li>
             ))}
@@ -165,9 +167,11 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
   </div>
 </section>
 
-<section aria-labelledby="herradura-titulo" class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,470px)]">
+<section aria-labelledby="herradura-titulo" class="grid gap-junta ancho:grid-cols-[minmax(0,470px)_minmax(0,1fr)]">
+  {/* A la izquierda, como en la portada: a la derecha quedaría pegada a la baldosa roja de arriba. */}
+  <Baldosa baldosa={florAzul} ancho={470} sizes="(min-width: 900px) 470px, 0px" imagenClase="scale-105" class="hidden aspect-square min-h-full w-full ancho:block" />
   <div
-    class="grid content-center gap-5.5 bg-[#4e626d] bg-cover bg-center px-6 py-12 ancho:py-14 ancho:pr-[clamp(32px,6vw,96px)] ancho:pl-13"
+    class="grid content-center gap-5.5 bg-[#4e626d] bg-cover bg-center px-6 py-12 ancho:py-14 ancho:pr-[clamp(32px,6vw,96px)] ancho:pl-16"
     style={`background-image:url(${fondo})`}
   >
     <span class="text-[15px] font-semibold tracking-[.2em] text-[#e4e9ec] uppercase">Desde nuestra base en Almuñécar</span>
@@ -196,7 +200,6 @@ const fondo = (await getImage({ src: lisoAzul, width: 1200 })).src
       </a>
     </div>
   </div>
-  <Baldosa baldosa={florAzul} ancho={470} sizes="(min-width: 900px) 470px, 0px" class="hidden aspect-square w-full ancho:block" />
 </section>
 
 <Faq preguntas={faq} />

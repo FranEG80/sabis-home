@@ -1,7 +1,9 @@
 ---
+import { getImage } from 'astro:assets'
 import type { SedeDTO, ZonaResumenDTO } from '@/features/zonas/application/dto/zona-dto.type'
 import Baldosa from '@/components/ui/baldosa.astro'
 import Celda from '@/components/ui/celda.astro'
+import { atributosTransicion } from '@/components/ui/transicion-foto'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import WhatsAppBoton from '@/components/ui/whatsapp-boton.astro'
 import ZonaMapa from '@/features/zonas/presentation/molecules/zona-mapa.astro'
@@ -10,6 +12,7 @@ import estrellaOxblood from '@/assets/baldosas/estrella-oxblood.jpg'
 import estrellaVerde from '@/assets/baldosas/estrella-verde.jpg'
 import florAzul from '@/assets/baldosas/flor-azul.jpg'
 import florRojaAzul from '@/assets/baldosas/flor-roja-azul.jpg'
+import mapaCosta from '@/assets/fotos/mapa-costa-baldosas.jpg'
 
 type Props = { zonas: ZonaResumenDTO[]; sedes: SedeDTO[] }
 const { zonas, sedes } = Astro.props
@@ -33,6 +36,9 @@ const grupos = [
   },
 ]
 
+// El mapa (6:5) es más bajo que el hero: encima sigue la pared de azulejos, repitiendo su primera hilera (417 de 1200 px).
+const hilera = (await getImage({ src: mapaCosta, width: 1440, height: 417, fit: 'cover', position: 'top' })).src
+
 const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
 const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
 ---
@@ -51,7 +57,8 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
       <WhatsAppBoton />
     </div>
   </Celda>
-  <Celda class="grid content-center p-0">
+  <Celda class="flex flex-col">
+    <div aria-hidden="true" class="hidden flex-1 bg-size-[100%_auto] bg-bottom bg-repeat-y ancho:block" style={`background-image:url(${hilera})`}></div>
     <ZonaMapa zonas={zonas} prioritario sizes="(min-width: 1440px) 760px, (min-width: 900px) 53vw, 100vw" />
   </Celda>
 </section>
@@ -70,11 +77,11 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
       </Celda>
       <ul class="grid gap-junta ancho:grid-cols-3">
         {g.zonas.map((z) => (
-          <Celda as="li" class="flex">
+          <Celda as="li" {...atributosTransicion(z.href)} class="flex">
             <a href={z.href} class="group flex min-h-[170px] w-full flex-col justify-end gap-2 px-7 py-8 no-underline ancho:min-h-[220px] ancho:px-9">
               <span class="text-gris text-[16px]">Fontanero en</span>
-              <span class="font-archivo text-marino group-hover:text-rojo text-[44px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] transition-colors ancho:text-[56px]">
-                {z.locativo} →
+              <span class="font-archivo text-marino group-hover:text-rojo text-[44px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] text-balance transition-colors ancho:text-[clamp(37px,3.9vw,56px)]">
+                <span data-viaja="titulo">{z.locativo}</span> →
               </span>
             </a>
           </Celda>

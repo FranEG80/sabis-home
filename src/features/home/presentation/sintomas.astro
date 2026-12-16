@@ -91,8 +91,9 @@ const sizes = '(min-width: 900px) 17vw, 50vw'
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
+              data-dibuja
               class="text-rojo size-9 shrink-0 ancho:size-14"
-              set:html={s.icono}
+              set:html={s.icono.replace(/<(path|circle) /g, '<$1 pathLength="1" ')}
             />
             <p class:list={[ARCHIVO, 'text-marino max-w-[18ch] leading-[1.15] font-semibold ancho:leading-[1.12]', s.textoClase, (i === 4 || i === 5) && 'ancho:max-w-[26ch]']}>
               {s.texto}

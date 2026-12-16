@@ -1,5 +1,6 @@
 ---
 import type { ServiciosHomeDTO } from '@/features/home/application/dto/home-dto.type'
+import { atributosTransicion } from '@/components/ui/transicion-foto'
 import Celda from '@/components/ui/celda.astro'
 import { ARCHIVO, ETIQUETA } from '@/features/home/presentation/estilos'
 
@@ -16,6 +17,8 @@ const { principales, otros } = servicios
         <li>
           <a
             href={s.href}
+            {...atributosTransicion(s.href)}
+            data-viaja="titulo"
             class:list={[
               ARCHIVO,
               'text-marino hover:text-rojo inline-flex min-h-11 items-center text-[20px] leading-tight font-semibold no-underline transition-colors ancho:min-h-10 ancho:text-[clamp(21px,1.75vw,25px)]',

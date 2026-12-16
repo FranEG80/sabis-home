@@ -1,4 +1,5 @@
 ---
+import { atributosTransicion } from '@/components/ui/transicion-foto'
 import type { SedeDTO, ZonaResumenDTO } from '@/features/zonas/application/dto/zona-dto.type'
 
 type Props = {
@@ -18,7 +19,7 @@ const { sede, actual, nivel: Titulo = 'p', etiqueta = 'Trabajamos desde', cercan
 const otras = [...sede.zonas, ...cercanas].filter((z, i, todas) => z.slug !== actual && todas.findIndex((t) => t.slug === z.slug) === i)
 ---
 
-<div class="bg-celda grid min-w-0 content-start gap-4 px-6 py-9 ancho:px-9">
+<div data-entra class="bg-celda grid min-w-0 content-start gap-4 px-6 py-9 ancho:px-9">
   <span class="text-gris text-[15px] font-semibold tracking-[.2em] uppercase">{etiqueta}</span>
   <Titulo class="font-archivo text-marino text-[44px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[52px]">
     {sede.localidad}
@@ -38,7 +39,7 @@ const otras = [...sede.zonas, ...cercanas].filter((z, i, todas) => z.slug !== ac
         <ul class="flex flex-wrap gap-x-5">
           {otras.map((z) => (
             <li>
-              <a href={z.href} class="font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center text-[19px] font-semibold no-underline [font-stretch:84%]">
+              <a href={z.href} {...atributosTransicion(z.href)} data-viaja="titulo" class="font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center text-[19px] font-semibold no-underline [font-stretch:84%]">
                 {z.nombre}
               </a>
             </li>

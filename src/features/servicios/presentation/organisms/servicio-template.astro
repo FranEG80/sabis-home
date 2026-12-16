@@ -5,6 +5,7 @@ import type { ServicioDTO } from '@/features/servicios/application/dto/servicio-
 import Baldosa from '@/components/ui/baldosa.astro'
 import Boton from '@/components/ui/boton.astro'
 import Celda from '@/components/ui/celda.astro'
+import { atributosTransicion } from '@/components/ui/transicion-foto'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import Faq from '@/components/ui/faq.astro'
 import ProsaDesplegable from '@/components/ui/prosa-desplegable.astro'
@@ -21,8 +22,10 @@ import florAzulMostaza from '@/assets/baldosas/flor-azul-mostaza.jpg'
 import florRojaAzul from '@/assets/baldosas/flor-roja-azul.jpg'
 import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
 import baldosaLevantada from '@/assets/fotos/baldosa-levantada-tuberia.jpg'
+import gasTrazador from '@/assets/fotos/gas-trazador.jpg'
 import geofonoCascos from '@/assets/fotos/geofono-cascos.jpg'
 import maletinCamara from '@/assets/fotos/maletin-camara-inspeccion.jpg'
+import medidorHumedad from '@/assets/fotos/medidor-de-humedad.jpg'
 import pantallaTermografica from '@/assets/fotos/pantalla-termografica.jpg'
 import sondaGeofono from '@/assets/fotos/sonda-geofono-camino.jpg'
 
@@ -39,6 +42,11 @@ const FOTOS = {
   pantallaTermografica: { src: pantallaTermografica, alt: 'Pantalla de cámara termográfica mostrando una imagen térmica de una pared' },
   maletinCamara: { src: maletinCamara, alt: 'Maletín rojo abierto con cámara de inspección de tuberías y su cable enrollado' },
   sondaGeofono: { src: sondaGeofono, alt: 'Técnico recorriendo un camino con la sonda del geófono apoyada en el suelo' },
+  gasTrazador: {
+    src: gasTrazador,
+    alt: 'Técnico agachado sobre un suelo de baldosa hidráulica con el detector de gas trazador junto a la botella de gas',
+  },
+  medidorHumedad: { src: medidorHumedad, alt: 'Medidor de humedad apoyado en una pared con una mancha de humedad y salitre' },
 } satisfies Record<string, Foto>
 
 // Portada: foto real si hay una que cuente el servicio; si no, suelo de baldosas.
@@ -58,6 +66,8 @@ const FOTO_INSTRUMENTO: Record<string, Foto> = {
   geofono: FOTOS.sondaGeofono,
   termografia: FOTOS.pantallaTermografica,
   'camara-de-arquetas': FOTOS.maletinCamara,
+  'gas-trazador': FOTOS.gasTrazador,
+  'medidor-de-humedad': FOTOS.medidorHumedad,
 }
 const fotoDe = (slug: string) => {
   const foto = FOTO_INSTRUMENTO[slug]
@@ -116,14 +126,14 @@ const etiqueta = 'text-gris text-[15px] font-semibold tracking-[.2em] uppercase'
 const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tracking-[-0.012em] [font-stretch:68%] ancho:text-[76px]'
 ---
 
-<section aria-labelledby="servicio-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="servicio-titulo" {...atributosTransicion(servicio.href)} data-en-transicion class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-10 ancho:gap-7 ancho:py-16 cabecera:gap-[clamp(16px,2.8dvh,28px)] cabecera:py-[clamp(24px,4.5dvh,64px)] ancho:pr-8 ancho:pl-13 cabecera:pr-6">
     <span class={etiqueta}>{servicio.destacado ? 'Servicio principal' : 'Servicio'}</span>
     <h1
       id="servicio-titulo"
-      class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] cabecera:text-[clamp(2.75rem,min(5.6vw,9dvh),5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance"
+      class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] max-[374px]:text-[12vw] cabecera:text-[clamp(2.75rem,min(5.6vw,9dvh),5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance"
     >
-      <span class="block">{servicio.nombre}</span>
+      <span data-viaja="titulo" class="block">{servicio.nombre}</span>
       <span class="text-rojo block">en la Costa Tropical</span>
     </h1>
     <p data-resumen class="max-w-[38ch] text-[18px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">{servicio.entradilla}</p>
@@ -142,6 +152,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
           sizes="(min-width: 1440px) 750px, (min-width: 900px) 53vw, 100vw"
           loading="eager"
           fetchpriority="high"
+          data-profundidad="portada"
           class:list={['absolute inset-0 size-full object-cover', portada.encuadre]}
         />
       </Celda>
@@ -223,11 +234,11 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
   <ul class="grid gap-junta ancho:grid-cols-4">
     {
       servicio.otros.map((s) => (
-        <Celda as="li" class="flex">
+        <Celda as="li" {...atributosTransicion(s.href)} class="flex">
           <a href={s.href} class="group flex min-h-[150px] w-full flex-col justify-end gap-1 px-7 py-7 no-underline">
             <span class="text-gris text-[15px]">{s.destacado ? 'Servicio principal' : 'Servicio'}</span>
-            <span class="font-archivo text-marino group-hover:text-rojo text-[34px] leading-none font-extrabold [font-stretch:68%] transition-colors">
-              {s.nombre} →
+            <span class="font-archivo text-marino group-hover:text-rojo text-[34px] leading-none ancho:text-[clamp(24px,2.4vw,34px)] font-extrabold [font-stretch:68%] text-balance transition-colors">
+              <span data-viaja="titulo">{s.nombre}</span> →
             </span>
           </a>
         </Celda>

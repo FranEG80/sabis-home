@@ -29,11 +29,13 @@ const id = `faq-${titulo
       <Celda as="details" class="group">
         <summary class="font-archivo text-marino hover:text-rojo flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 px-6 py-6 text-2xl leading-tight font-semibold [font-stretch:84%] ancho:px-13 ancho:text-[28px] [&::-webkit-details-marker]:hidden">
           {pregunta}
-          <span aria-hidden="true" class="text-rojo shrink-0 text-3xl leading-none transition-transform duration-250 group-open:rotate-45">
+          <span aria-hidden="true" class="text-rojo gira-desplegable shrink-0 text-3xl leading-none group-open:rotate-45">
             +
           </span>
         </summary>
-        <p class="text-tinta max-w-[68ch] px-6 pb-8 text-lg leading-relaxed ancho:px-13">{respuesta}</p>
+        <div class="desplegable">
+          <p class="text-tinta max-w-[68ch] px-6 pb-8 text-lg leading-relaxed ancho:px-13">{respuesta}</p>
+        </div>
       </Celda>
     ))
   }

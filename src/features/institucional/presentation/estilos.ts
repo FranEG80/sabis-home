@@ -11,4 +11,4 @@ export const CABECERA = 'flex flex-wrap items-end justify-between gap-x-10 gap-y
 export const FRASE = 'text-gris max-w-[36ch] text-[19px] leading-[1.45] ancho:text-[21px]'
 export const TEXTO = 'text-tinta text-[18px] leading-[1.55] ancho:text-[19px]'
 export const ENLACE =
-  'font-archivo text-rojo hover:text-rojo-hover inline-flex min-h-11 items-center self-start text-[21px] font-bold [font-stretch:84%]'
+  'font-archivo text-rojo hover:text-rojo-hover inline-flex min-h-11 items-center text-[21px] font-bold [font-stretch:84%]'

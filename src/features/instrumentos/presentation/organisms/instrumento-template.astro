@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets'
 import type { InstrumentoDTO } from '@/features/instrumentos/application/dto/instrumento-dto.type'
 import Baldosa from '@/components/ui/baldosa.astro'
 import Boton from '@/components/ui/boton.astro'
+import { atributosTransicion } from '@/components/ui/transicion-foto'
 import Celda from '@/components/ui/celda.astro'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import Faq from '@/components/ui/faq.astro'
@@ -41,11 +42,16 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
 const dosCifras = (n: number) => String(n).padStart(2, '0')
 ---
 
-<section aria-labelledby="instrumento-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
+<section
+  aria-labelledby="instrumento-titulo"
+  {...atributosTransicion(instrumento.href)}
+  data-en-transicion
+  class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]"
+>
   <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-10 ancho:gap-7 ancho:py-16 cabecera:gap-[clamp(16px,2.8dvh,28px)] cabecera:py-[clamp(24px,4.5dvh,64px)] ancho:pr-8 ancho:pl-13 cabecera:pr-6">
     <span class={etiqueta}>Cómo localizamos</span>
     <div class="grid gap-4">
-      <h1 id="instrumento-titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] cabecera:text-[clamp(2.75rem,min(5.6vw,9dvh),5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
+      <h1 id="instrumento-titulo" data-viaja="titulo" class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] cabecera:text-[clamp(2.75rem,min(5.6vw,9dvh),5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance">
         {instrumento.nombre}
       </h1>
       <p class="font-archivo text-rojo max-w-[24ch] text-[28px] leading-[1.1] font-bold [font-stretch:76%] ancho:text-[34px]">
@@ -60,7 +66,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
   </Celda>
   {
     portada ? (
-      <Celda secundaria class="min-h-[300px]">
+      <Celda secundaria data-viaja="foto" class="min-h-[300px]">
         <Image
           src={portada.src}
           alt={portada.alt}
@@ -68,6 +74,7 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
           sizes="(min-width: 1440px) 900px, (min-width: 900px) 62vw, 100vw"
           loading="eager"
           fetchpriority="high"
+          data-profundidad="portada"
           class:list={['absolute inset-0 size-full object-cover', portada.encuadre]}
         />
       </Celda>
@@ -147,11 +154,11 @@ const dosCifras = (n: number) => String(n).padStart(2, '0')
   <ul class:list={['grid gap-junta', columnasServicios]}>
     {
       instrumento.servicios.map((s) => (
-        <Celda as="li" class="flex">
+        <Celda as="li" {...atributosTransicion(s.href)} class="flex">
           <a href={s.href} class="group flex min-h-[120px] w-full flex-col justify-end gap-1 px-7 py-7 no-underline ancho:min-h-[150px]">
             <span class="text-gris text-[15px]">Servicio</span>
-            <span class="font-archivo text-marino group-hover:text-rojo text-[34px] leading-none font-extrabold [font-stretch:68%] transition-colors">
-              {s.nombre} →
+            <span class="font-archivo text-marino group-hover:text-rojo text-[34px] leading-none ancho:text-[clamp(24px,2.4vw,34px)] font-extrabold [font-stretch:68%] text-balance transition-colors">
+              <span data-viaja="titulo">{s.nombre}</span> →
             </span>
           </a>
         </Celda>

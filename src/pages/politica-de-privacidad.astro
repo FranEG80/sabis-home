@@ -10,6 +10,8 @@ const migas = [
   { nombre: 'Inicio', href: '/' },
   { nombre: 'Política de privacidad', href: '/politica-de-privacidad' },
 ]
+// El correo puede partirse antes de la arroba en pantallas muy estrechas.
+const [usuario, dominio] = business.email.split('@')
 ---
 
 <BaseLayout
@@ -39,7 +41,7 @@ const migas = [
       <li><strong>Responsable:</strong> {business.razonSocial} ({business.nombreComercial})</li>
       <li><strong>NIF:</strong> {business.nif}</li>
       <li><strong>Domicilio social:</strong> {business.domicilioSocial}</li>
-      <li><strong>Correo electrónico:</strong> {business.email}</li>
+      <li class="wrap-anywhere"><strong>Correo electrónico:</strong> {usuario}<wbr />@{dominio}</li>
     </ul>
 
     <h2>Qué datos tratamos</h2>

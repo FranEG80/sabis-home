@@ -79,6 +79,12 @@ export function initMenu(root: HTMLElement): void {
     }
   })
 
+  // En móvil el menú va superpuesto: al tabular fuera se cierra para no tapar lo enfocado.
+  root.addEventListener('focusout', (e) => {
+    const destino = e.relatedTarget as Node | null
+    if (destino && !root.contains(destino)) fijarMenu(false)
+  })
+
   root.ownerDocument.addEventListener('click', (e) => {
     if (root.contains(e.target as Node)) return
     cerrarTodos()

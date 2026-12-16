@@ -5,6 +5,7 @@ import type { ZonaDTO } from '@/features/zonas/application/dto/zona-dto.type'
 import Baldosa from '@/components/ui/baldosa.astro'
 import Boton from '@/components/ui/boton.astro'
 import Celda from '@/components/ui/celda.astro'
+import { atributosTransicion } from '@/components/ui/transicion-foto'
 import CierreWhatsApp from '@/components/ui/cierre-whatsapp.astro'
 import Faq from '@/components/ui/faq.astro'
 import ProsaDesplegable from '@/components/ui/prosa-desplegable.astro'
@@ -20,9 +21,11 @@ import florRojaAzul from '@/assets/baldosas/flor-roja-azul.jpg'
 import florVerdeMostaza from '@/assets/baldosas/flor-verde-mostaza.jpg'
 import lisoAzul from '@/assets/baldosas/liso-azul.jpg'
 import baldosaLevantada from '@/assets/fotos/baldosa-levantada-tuberia.jpg'
+import gasTrazador from '@/assets/fotos/gas-trazador.jpg'
 import geofonoCascos from '@/assets/fotos/geofono-cascos.jpg'
 import maletinCamara from '@/assets/fotos/maletin-camara-inspeccion.jpg'
 import maletinGeofono from '@/assets/fotos/maletin-geofono.jpg'
+import medidorHumedad from '@/assets/fotos/medidor-de-humedad.jpg'
 import pantallaTermografica from '@/assets/fotos/pantalla-termografica.jpg'
 import sondaGeofono from '@/assets/fotos/sonda-geofono-camino.jpg'
 
@@ -40,6 +43,11 @@ const FOTOS = {
   maletinCamara: { src: maletinCamara, alt: 'Maletín rojo abierto con cámara de inspección de tuberías y su cable enrollado' },
   maletinGeofono: { src: maletinGeofono, alt: 'Maletín abierto con el geófono amarillo, cascos verdes, cables y varilla' },
   sondaGeofono: { src: sondaGeofono, alt: 'Técnico recorriendo un camino con la sonda del geófono apoyada en el suelo' },
+  gasTrazador: {
+    src: gasTrazador,
+    alt: 'Técnico agachado sobre un suelo de baldosa hidráulica con el detector de gas trazador junto a la botella de gas',
+  },
+  medidorHumedad: { src: medidorHumedad, alt: 'Medidor de humedad apoyado en una pared con una mancha de humedad y salitre' },
 } satisfies Record<string, Foto>
 
 // Cada zona abre con una foto distinta; la tarjeta del instrumento que repetiría esa foto va sin ella.
@@ -55,6 +63,8 @@ const FOTO_INSTRUMENTO: Record<string, Foto> = {
   geofono: FOTOS.sondaGeofono,
   termografia: FOTOS.pantallaTermografica,
   'camara-de-arquetas': FOTOS.maletinCamara,
+  'gas-trazador': FOTOS.gasTrazador,
+  'medidor-de-humedad': FOTOS.medidorHumedad,
 }
 const portada = PORTADA[zona.slug] ?? FOTOS.baldosaLevantada
 const fotoDe = (slug: string) => {
@@ -84,7 +94,7 @@ const h2 = 'font-archivo text-marino text-[48px] leading-[.95] font-extrabold tr
 const tarjeta = 'font-archivo text-marino text-[20px] leading-[1.15] font-semibold [font-stretch:84%] ancho:text-[32px] ancho:leading-[1.12]'
 ---
 
-<section aria-labelledby="zona-titulo" class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
+<section aria-labelledby="zona-titulo" {...atributosTransicion(zona.href)} data-en-transicion class="hero-pantalla grid gap-junta ancho:grid-cols-[.87fr_1fr]">
   <Celda class="flex flex-col justify-center gap-6 px-6 pt-10 pb-10 ancho:gap-7 ancho:py-16 cabecera:gap-[clamp(16px,2.8dvh,28px)] cabecera:py-[clamp(24px,4.5dvh,64px)] ancho:pr-8 ancho:pl-13 cabecera:pr-6">
     <span class={etiqueta}>{zona.comarca}</span>
     <h1
@@ -92,7 +102,7 @@ const tarjeta = 'font-archivo text-marino text-[20px] leading-[1.15] font-semibo
       class="text-marino text-[clamp(2.75rem,5.6vw,5rem)] cabecera:text-[clamp(2.75rem,min(5.6vw,9dvh),5rem)] leading-[.93] font-extrabold tracking-[-0.035em] text-balance"
     >
       <span class="block">Fontanero en</span>
-      <span class="text-rojo block">{zona.locativo}</span>
+      <span data-viaja="titulo" class="text-rojo block">{zona.locativo}</span>
     </h1>
     <p data-resumen class="max-w-[38ch] text-[18px] leading-[1.45] text-[#4a4843] ancho:text-[23px]">{zona.entradilla}</p>
     <div class="flex flex-wrap gap-4 cabecera:gap-3">
@@ -108,6 +118,7 @@ const tarjeta = 'font-archivo text-marino text-[20px] leading-[1.15] font-semibo
       sizes="(min-width: 1440px) 750px, (min-width: 900px) 53vw, 100vw"
       loading="eager"
       fetchpriority="high"
+      data-profundidad="portada"
       class:list={['absolute inset-0 size-full object-cover', portada.encuadre]}
     />
   </Celda>
@@ -128,11 +139,11 @@ const tarjeta = 'font-archivo text-marino text-[20px] leading-[1.15] font-semibo
       sintomas.map((s) =>
         s.tipo === 'sintoma' ? (
           <Celda as="li" class:list={['flex flex-col justify-between gap-3 px-4 py-5 ancho:min-h-[230px] ancho:gap-6 ancho:px-8 ancho:py-8', s.ancha && 'max-ancho:col-span-2']}>
-            <svg width="48" height="48" viewBox="2.5 2.5 19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-rojo size-9 ancho:size-12">
-              {s.icono === 0 && <><path d="M12 3.5c3 3.6 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.4 5.5-10Z" /><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" /></>}
-              {s.icono === 1 && <><circle cx="12" cy="12" r="8.5" /><path d="M12 12l4-3" /><path d="M7.5 15.5h9" /><path d="M12 3.5v2M3.5 12h2M18.5 12h2" /></>}
-              {s.icono === 2 && <><path d="M4 4h16v16H4z" /><path d="M4 10h16M10 4v6M14 10v10" /><path d="M7 14.5c.6.8.6 1.7 0 2.5M17.5 13.5c.6.8.6 1.7 0 2.5" /></>}
-              {s.icono === 3 && <><path d="M4 12h16l-2 4H6Z" /><path d="M10 16v4h4v-4" /><path d="M9 3c0 2 2 2 2 4M13 3c0 2 2 2 2 4" /></>}
+            <svg width="48" height="48" viewBox="2.5 2.5 19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-dibuja class="text-rojo size-9 ancho:size-12">
+              {s.icono === 0 && <><path pathLength="1" d="M12 3.5c3 3.6 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.4 5.5-10Z" /><path pathLength="1" d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" /></>}
+              {s.icono === 1 && <><circle pathLength="1" cx="12" cy="12" r="8.5" /><path pathLength="1" d="M12 12l4-3" /><path pathLength="1" d="M7.5 15.5h9" /><path pathLength="1" d="M12 3.5v2M3.5 12h2M18.5 12h2" /></>}
+              {s.icono === 2 && <><path pathLength="1" d="M4 4h16v16H4z" /><path pathLength="1" d="M4 10h16M10 4v6M14 10v10" /><path pathLength="1" d="M7 14.5c.6.8.6 1.7 0 2.5M17.5 13.5c.6.8.6 1.7 0 2.5" /></>}
+              {s.icono === 3 && <><path pathLength="1" d="M4 12h16l-2 4H6Z" /><path pathLength="1" d="M10 16v4h4v-4" /><path pathLength="1" d="M9 3c0 2 2 2 2 4M13 3c0 2 2 2 2 4" /></>}
             </svg>
             <p class={tarjeta}>{s.texto}</p>
           </Celda>
@@ -187,7 +198,7 @@ const tarjeta = 'font-archivo text-marino text-[20px] leading-[1.15] font-semibo
 {
   comunidad && (
     <section aria-labelledby="comunidades-titulo" class="grid gap-junta ancho:grid-cols-[minmax(0,470px)_minmax(0,1fr)]">
-      <Baldosa baldosa={florAzul} ancho={470} sizes="(min-width: 900px) 470px, 0px" class="hidden aspect-square ancho:block" />
+      <Baldosa baldosa={florAzul} ancho={470} sizes="(min-width: 900px) 470px, 0px" imagenClase="scale-105" class="hidden aspect-square min-h-full w-full ancho:block" />
       <div
         class="grid content-center gap-5 bg-[#4e626d] bg-cover bg-center px-6 py-12 ancho:py-11 ancho:pr-28 ancho:pl-16"
         style={`background-image:url(${azul})`}
@@ -198,7 +209,7 @@ const tarjeta = 'font-archivo text-marino text-[20px] leading-[1.15] font-semibo
         <p class="max-w-[50ch] text-[20px] leading-[1.45] text-[#e4e9ec] ancho:text-[23px]">
           Redes comunitarias, arquetas y saneamiento. Te contamos cómo trabajamos con comunidades, administradores de fincas y empresas.
         </p>
-        <a href="/comunidades-y-empresas" class="font-archivo inline-flex min-h-11 items-center text-[22px] font-bold text-[#f3eee3] [font-stretch:84%] hover:text-white">
+        <a href="/comunidades-y-empresas" class="font-archivo inline-flex min-h-11 items-center text-[22px] font-bold text-balance text-[#f3eee3] [font-stretch:84%] hover:text-white">
           Ver servicio para comunidades →
         </a>
       </div>
@@ -218,9 +229,10 @@ const tarjeta = 'font-archivo text-marino text-[20px] leading-[1.15] font-semibo
           <li>
             <a
               href={s.href}
+              {...atributosTransicion(s.href)}
               class="font-archivo text-marino hover:text-rojo inline-flex min-h-11 items-center text-[24px] leading-tight font-semibold no-underline [font-stretch:84%] ancho:text-[25px]"
             >
-              {s.nombre} →
+              <span class="text-balance"><span data-viaja="titulo">{s.nombre}</span> →</span>
             </a>
           </li>
         ))

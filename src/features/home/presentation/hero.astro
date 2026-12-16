@@ -15,7 +15,8 @@ const listaZonas = new Intl.ListFormat('es', { type: 'conjunction' }).format(zon
   <Celda class="flex flex-col justify-center gap-7 px-6 pt-12 pb-10 ancho:gap-8 ancho:py-16 cabecera:gap-[clamp(16px,3.2dvh,32px)] cabecera:py-[clamp(24px,5dvh,64px)] ancho:pr-7 ancho:pl-13">
     <h1
       id="hero-titulo"
-      class="text-marino text-[clamp(2.75rem,6.1vw,5.4rem)] leading-[.93] font-extrabold tracking-[-0.035em] whitespace-nowrap"
+      data-lineas
+      class="text-marino text-[clamp(2.75rem,6.1vw,5.4rem)] max-[374px]:text-[12vw] ancho:max-cabecera:text-[5.6vw] leading-[.93] font-extrabold tracking-[-0.035em] whitespace-nowrap"
     >
       <span class="block">Levantamos</span>
       <span class="block">lo mínimo.</span>
@@ -37,25 +38,29 @@ const listaZonas = new Intl.ListFormat('es', { type: 'conjunction' }).format(zon
       sizes="(min-width: 1440px) 760px, (min-width: 900px) 53vw, 100vw"
       loading="eager"
       fetchpriority="high"
+      data-profundidad="portada"
       class="absolute inset-0 size-full object-cover"
     />
-    {/* Diana sobre la baldosa levantada: el punto exacto donde abrimos. */}
-    <svg
-      viewBox="0 0 100 100"
-      aria-hidden="true"
-      class="text-rojo absolute top-[54.5%] left-[41%] size-[110px] -translate-1/2 overflow-visible ancho:size-[150px]"
-    >
-      <circle
-        cx="50"
-        cy="50"
-        r="24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        class="origin-center animate-diana motion-reduce:opacity-0"></circle>
-      <circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="3.5"></circle>
-      <path d="M50 4v28M50 68v28M4 50h28M68 50h28" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"></path>
-      <circle cx="50" cy="50" r="2.4" fill="currentColor"></circle>
-    </svg>
+    {/* Diana sobre la baldosa levantada: el punto exacto donde abrimos. Al cargar apunta y lanza dos ondas; en total,
+        menos de 5 s (WCAG 2.2.2). */}
+    <div data-profundidad="portada" class="absolute inset-0">
+      <svg
+        viewBox="0 0 100 100"
+        aria-hidden="true"
+        class="text-rojo motion-safe:animate-apunta motion-reduce:animate-aparece absolute top-[54.5%] left-[41%] size-[110px] -translate-1/2 overflow-visible ancho:size-[150px]"
+      >
+        <circle
+          cx="50"
+          cy="50"
+          r="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="origin-center opacity-0 motion-safe:animate-diana"></circle>
+        <circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="3.5"></circle>
+        <path d="M50 4v28M50 68v28M4 50h28M68 50h28" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"></path>
+        <circle cx="50" cy="50" r="2.4" fill="currentColor"></circle>
+      </svg>
+    </div>
   </Celda>
 </section>
