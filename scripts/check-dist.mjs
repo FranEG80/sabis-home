@@ -102,6 +102,11 @@ for (const file of paginas) {
     }
   }
 
+  const ogImagen = [...html.matchAll(/<meta\s[^>]*>/gi)].map((m) => m[0]).find((t) => atributo(t, 'property') === 'og:image')
+  const imagen = ogImagen ? (atributo(ogImagen, 'content') ?? '') : ''
+  if (!imagen.startsWith(`${SITE}/`)) fallo(`og:image ausente o no absoluta: «${imagen}»`)
+  else if (!existeEnDist(imagen.slice(SITE.length))) fallo(`og:image no existe en dist: ${imagen}`)
+
   for (const [img] of html.matchAll(/<img\s[^>]*>/gi)) {
     if (atributo(img, 'alt') === undefined) fallo(`<img> sin atributo alt: ${atributo(img, 'src')}`)
   }

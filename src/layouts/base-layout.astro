@@ -8,6 +8,7 @@ import Celda from '@/components/ui/celda.astro'
 import Migas from '@/components/ui/migas.astro'
 import Reticula from '@/components/ui/reticula.astro'
 import WhatsAppFijo from '@/components/ui/whatsapp-fijo.astro'
+import { IMAGEN_COMPARTIR } from '@/shared/infrastructure/config/imagen-compartir.constants'
 
 type Props = {
   title: string
@@ -23,7 +24,9 @@ const { title, description, canonicalPath, migas, jsonLd = [], localidad, noinde
 
 // URLs sin barra final (decisión del cliente); la portada es `/`.
 const ruta = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '')
-const canonical = new URL(ruta, Astro.site ?? 'https://sabis.pro').href
+const sitio = Astro.site ?? 'https://sabis.pro'
+const canonical = new URL(ruta, sitio).href
+const imagenCompartir = new URL(IMAGEN_COMPARTIR.ruta, sitio).href
 // El script inline de <head> marca `html.js` antes del primer pintado: el CSS
 // pliega el menú solo si hay JS, sin parpadeo ni salto de maquetación.
 // `<` escapado para que ningún texto pueda cerrar el <script>.
@@ -44,13 +47,20 @@ const serializar = (objeto: object) => JSON.stringify(objeto).replace(/</g, '\\u
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content="Sabis Home" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imagenCompartir} />
+    <meta property="og:image:type" content={IMAGEN_COMPARTIR.tipo} />
+    <meta property="og:image:width" content={String(IMAGEN_COMPARTIR.ancho)} />
+    <meta property="og:image:height" content={String(IMAGEN_COMPARTIR.alto)} />
+    <meta property="og:image:alt" content={IMAGEN_COMPARTIR.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-archivo" preload />
     <Font cssVariable="--font-figtree" preload />
     {jsonLd.map((objeto) => <script type="application/ld+json" set:html={serializar(objeto)} />)}
