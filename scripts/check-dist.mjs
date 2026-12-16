@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { buscarProhibidos } from '../src/shared/domain/contenido-prohibido.ts'
 
-const SITE = 'https://sabis.pro'
+const SITE = 'https://sabishome.es'
 const dist = join(process.cwd(), 'dist')
 /** Únicas páginas donde se admite un enlace mailto: (la LSSI exige mostrar un correo). */
 const MAILTO_PERMITIDO = new Set(['/aviso-legal', '/politica-de-privacidad'])

@@ -9,7 +9,7 @@ import {
   serviceLd,
 } from '@/shared/infrastructure/seo/json-ld'
 
-const site = 'https://sabis.pro'
+const site = 'https://sabishome.es'
 const j = (x: object) => JSON.parse(JSON.stringify(x))
 
 describe('plumberLd', () => {
@@ -19,12 +19,12 @@ describe('plumberLd', () => {
 
   it('datos de la sede Motril', () => {
     expect(m['@type']).toBe('Plumber')
-    expect(m['@id']).toBe('https://sabis.pro/#sede-motril')
+    expect(m['@id']).toBe('https://sabishome.es/#sede-motril')
     expect(m.address.postalCode).toBe('18600')
     expect(m.telephone).toBe('+34744475415')
     expect(m.sameAs).toContain('https://maps.app.goo.gl/PMg7VPBw5P3FF7v37')
     expect(m.areaServed.map((x: { name: string }) => x.name)).toEqual(['Motril', 'Salobreña', 'Castell de Ferro', 'Alpujarra'])
-    expect(m.parentOrganization).toEqual({ '@id': 'https://sabis.pro/#organizacion' })
+    expect(m.parentOrganization).toEqual({ '@id': 'https://sabishome.es/#organizacion' })
     expect(m.openingHoursSpecification[0].dayOfWeek).toEqual([
       'Monday',
       'Tuesday',
@@ -69,12 +69,12 @@ describe('plumberLd sin dirección de calle', () => {
 describe('organizationLd', () => {
   const o = j(organizationLd(business, site))
   it('identidad', () => {
-    expect(o['@id']).toBe('https://sabis.pro/#organizacion')
+    expect(o['@id']).toBe('https://sabishome.es/#organizacion')
     expect(o.name).toBe('Sabis Home')
-    expect(o.logo).toBe('https://sabis.pro/brand/logo.png')
+    expect(o.logo).toBe('https://sabishome.es/brand/logo.png')
     expect(o.subOrganization).toEqual([
-      { '@id': 'https://sabis.pro/#sede-motril' },
-      { '@id': 'https://sabis.pro/#sede-almunecar' },
+      { '@id': 'https://sabishome.es/#sede-motril' },
+      { '@id': 'https://sabishome.es/#sede-almunecar' },
     ])
   })
   it('sin aseguradoras', () => {
@@ -95,11 +95,11 @@ describe('otros', () => {
       site,
     ))
     expect(ld.itemListElement[2].position).toBe(3)
-    expect(ld.itemListElement[2].item).toBe('https://sabis.pro/servicios/fugas')
+    expect(ld.itemListElement[2].item).toBe('https://sabishome.es/servicios/fugas')
   })
   it('serviceLd', () => {
     const ld = j(serviceLd({ nombre: 'X', descripcion: 'Y', url: '/x/' }, site, NOMBRE_ZONA))
-    expect(ld.provider).toEqual({ '@id': 'https://sabis.pro/#organizacion' })
+    expect(ld.provider).toEqual({ '@id': 'https://sabishome.es/#organizacion' })
     expect(ld.areaServed).toHaveLength(6)
   })
   it('todos los horario.dias del negocio se mapean', () => {

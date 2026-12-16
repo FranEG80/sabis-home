@@ -5,7 +5,7 @@ import { getZonasModule } from '@/features/zonas/infrastructure/di/zonas-contain
 import { rutasPublicas } from '@/shared/infrastructure/seo/rutas'
 
 export const GET: APIRoute = async ({ site }) => {
-  const origen = site?.origin ?? 'https://sabis.pro'
+  const origen = site?.origin ?? 'https://sabishome.es'
   const [zonas, servicios, instrumentos] = await Promise.all([
     getZonasModule().queries.listar(),
     getServiciosModule().queries.listar(),

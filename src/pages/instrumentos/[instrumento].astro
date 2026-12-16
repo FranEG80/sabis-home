@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const { slug } = Astro.props as { slug: InstrumentoSlug }
 const instrumento = await getInstrumentosModule().queries.obtener(slug)
 if (!instrumento) throw new Error(`Instrumento sin contenido: ${slug}`)
-const site = Astro.site?.origin ?? 'https://sabis.pro'
+const site = Astro.site?.origin ?? 'https://sabishome.es'
 const migas = [
   { nombre: 'Inicio', href: '/' },
   { nombre: 'Cómo localizamos', href: '/instrumentos' },

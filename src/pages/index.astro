@@ -25,7 +25,7 @@ const [zonas, servicios, instrumentos] = UNDER_CONSTRUCTION
       getServiciosModule().queries.listar(),
       getInstrumentosModule().queries.listar(),
     ])
-const site = Astro.site?.origin ?? 'https://sabis.pro'
+const site = Astro.site?.origin ?? 'https://sabishome.es'
 const jsonLd = [organizationLd(business, site), ...business.sedes.map((s) => plumberLd(business, s, site, NOMBRE_ZONA))]
 ---
 

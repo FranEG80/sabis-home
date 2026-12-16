@@ -6,7 +6,7 @@ import { business } from '@/shared/infrastructure/config/business'
 import { buildLlmsTxt } from '@/shared/infrastructure/seo/llms'
 
 export const GET: APIRoute = async ({ site }) => {
-  const origen = site?.origin ?? 'https://sabis.pro'
+  const origen = site?.origin ?? 'https://sabishome.es'
   const [zonas, servicios, instrumentos] = await Promise.all([
     getZonasModule().queries.listar(),
     getServiciosModule().queries.listar(),

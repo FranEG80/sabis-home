@@ -3,8 +3,8 @@ import { business } from '@/shared/infrastructure/config/business'
 import { buildLlmsTxt } from '@/shared/infrastructure/seo/llms'
 
 const secciones = [
-  { titulo: 'Zonas', enlaces: [{ nombre: 'Motril', url: 'https://sabis.pro/fontanero-motril/', descripcion: 'Fontanero en Motril.' }] },
-  { titulo: 'Servicios', enlaces: [{ nombre: 'Fugas', url: 'https://sabis.pro/servicios/fugas/', descripcion: 'Localizamos fugas.' }] },
+  { titulo: 'Zonas', enlaces: [{ nombre: 'Motril', url: 'https://sabishome.es/fontanero-motril/', descripcion: 'Fontanero en Motril.' }] },
+  { titulo: 'Servicios', enlaces: [{ nombre: 'Fugas', url: 'https://sabishome.es/servicios/fugas/', descripcion: 'Localizamos fugas.' }] },
 ]
 const txt = buildLlmsTxt(business, secciones)
 
@@ -23,7 +23,7 @@ describe('buildLlmsTxt', () => {
     expect(txt).toContain('https://wa.me/34744475415')
     expect(txt).toContain('## Zonas')
     expect(txt).toContain('## Servicios')
-    expect(txt).toContain('- [Motril](https://sabis.pro/fontanero-motril/): Fontanero en Motril.')
+    expect(txt).toContain('- [Motril](https://sabishome.es/fontanero-motril/): Fontanero en Motril.')
   })
   it('no contiene contenido prohibido ni correo', () => {
     expect(txt.toLowerCase()).not.toContain('mapfre')
