@@ -1,31 +1,23 @@
 ---
-import { Image, getImage } from 'astro:assets'
+import { getImage } from 'astro:assets'
 import type { TecnicasHomeDTO } from '@/features/home/application/dto/home-dto.type'
-import { atributosTransicion } from '@/components/ui/transicion-foto'
+import type { InstrumentoSlug } from '@/shared/domain/catalogo.type'
 import Celda from '@/components/ui/celda.astro'
-import { fotoInstrumento } from '@/features/instrumentos/presentation/fotos-instrumento'
+import TecnicaTarjeta from '@/features/home/presentation/tecnica-tarjeta.astro'
 import { CABECERA, ETIQUETA, FRASE, H2 } from '@/features/home/presentation/estilos'
 import florAzulMostaza from '@/assets/baldosas/flor-azul-mostaza.jpg'
 
 type Props = { tecnicas: TecnicasHomeDTO }
-const { conFoto, sinFoto } = Astro.props.tecnicas
+const { grandes, apaisadas } = Astro.props.tecnicas
 
-// Posición de cada foto en el cuadrante del lienzo (fila 1: dos fotos; fila 2: una foto y dos celdas de texto).
+// Posición de cada foto en el cuadrante del lienzo (fila 1: dos grandes; fila 2: una grande y dos apaisadas apiladas).
 const POSICION = ['ancho:row-start-1 ancho:col-start-1', 'ancho:row-start-1 ancho:col-start-2', 'ancho:row-start-2 ancho:col-start-1']
-const fotos = conFoto.map((instrumento, i) => {
-  const foto = fotoInstrumento(instrumento.foto)
-  if (!foto) throw new Error(`Sin foto: ${instrumento.slug}`)
-  return { instrumento, foto, posicion: POSICION[i] }
-})
+// La celda apaisada recorta mucho de alto: cada encuadre deja el instrumento por encima del título.
+const ENCUADRE_APAISADO: Partial<Record<InstrumentoSlug, string>> = {
+  'gas-trazador': 'object-[50%_92%]',
+  'medidor-de-humedad': 'object-[50%_34%]',
+}
 const mosaico = (await getImage({ src: florAzulMostaza, width: 480 })).src
-const titulo = 'font-archivo leading-none font-extrabold tracking-[-0.012em] [font-stretch:68%]'
-// Toda la tarjeta enlaza a la página del instrumento: el foco se dibuja en el ::after, que cubre la tarjeta entera,
-// hacia dentro (offset negativo) para que no lo tape la junta; el enlace en sí no lleva contorno.
-const enlace =
-  'no-underline after:absolute after:inset-0 hover:underline hover:decoration-2 hover:underline-offset-[.12em] focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-6'
-// Blanco sobre la foto; rojo de foco sobre la celda clara.
-const focoFoto = 'focus-visible:after:outline-white'
-const focoCelda = 'focus-visible:after:outline-foco'
 ---
 
 <section aria-labelledby="tecnicas-titulo" class="grid gap-junta">
@@ -48,46 +40,9 @@ const focoCelda = 'focus-visible:after:outline-foco'
     >
     </div>
     <div class="grid gap-junta ancho:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] ancho:grid-rows-2">
-      {
-        fotos.map(({ instrumento, foto, posicion }) => (
-          <article
-            {...atributosTransicion(instrumento.href)}
-            data-viaja="foto"
-            data-entra
-            class:list={['group/tarjeta bg-celda-2 relative isolate flex min-h-[320px] min-w-0 cabecera:min-h-0 flex-col justify-end overflow-clip', posicion]}
-          >
-            <Image
-              src={foto.src}
-              alt={foto.alt}
-              widths={[480, 800, 1040]}
-              sizes="(min-width: 1440px) 520px, (min-width: 900px) 36vw, 100vw"
-              data-profundidad="tarjeta"
-              class:list={['absolute inset-0 -z-10 size-full object-cover', 'acerca-foto motion-safe:group-hover/tarjeta:scale-103', foto.encuadre]}
-            />
-            <div class="grid gap-1.5 bg-linear-to-t from-[rgb(8_14_22/.85)] to-transparent px-6 pt-24 pb-6 text-white ancho:px-7.5 ancho:pb-6.5">
-              <h3 data-viaja="titulo" class:list={[titulo, 'text-[36px] ancho:text-[40px]']}>
-                <a href={instrumento.href} class:list={[enlace, focoFoto, 'text-white']}>
-                  {instrumento.nombre}
-                </a>
-              </h3>
-              <p class="max-w-[40ch] text-[18px] leading-snug ancho:text-[19px]">{instrumento.lema}</p>
-            </div>
-          </article>
-        ))
-      }
+      {grandes.map((instrumento, i) => <TecnicaTarjeta instrumento={instrumento} class={POSICION[i]} />)}
       <div class="grid gap-junta ancho:col-start-2 ancho:row-start-2 ancho:grid-rows-2">
-        {
-          sinFoto.map((instrumento) => (
-            <Celda as="article" data-entra {...atributosTransicion(instrumento.href)} class="group relative grid content-end gap-3 px-6 py-9 ancho:px-9 ancho:py-10 cabecera:gap-2 cabecera:py-6">
-              <h3 data-viaja="titulo" class:list={[titulo, 'text-marino group-hover:text-rojo text-[40px] transition-colors ancho:text-[clamp(38px,3.2vw,46px)]']}>
-                <a href={instrumento.href} class:list={[enlace, focoCelda]}>
-                  {instrumento.nombre}
-                </a>
-              </h3>
-              <p class="max-w-[40ch] text-[19px] leading-[1.4] text-[#4a4843] ancho:text-[21px]">{instrumento.lema}</p>
-            </Celda>
-          ))
-        }
+        {apaisadas.map((instrumento) => <TecnicaTarjeta instrumento={instrumento} apaisada encuadre={ENCUADRE_APAISADO[instrumento.slug]} />)}
       </div>
     </div>
   </div>

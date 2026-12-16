@@ -17,17 +17,17 @@ const servicio = (slug: ServicioSlug): ServicioResumenDTO => ({ slug, nombre: sl
 const todos = (['gas-trazador', 'geofono', 'termografia', 'camara-de-arquetas', 'medidor-de-humedad'] as const).map((s) => instrumento(s))
 
 describe('repartirTecnicas', () => {
-  it('tres con foto en el orden del lienzo y el resto en su orden', () => {
-    const { conFoto, sinFoto } = repartirTecnicas(todos)
-    expect(conFoto.map((i) => i.slug)).toEqual(['geofono', 'termografia', 'camara-de-arquetas'])
-    expect(sinFoto.map((i) => i.slug)).toEqual(['gas-trazador', 'medidor-de-humedad'])
+  it('tres grandes en el orden del lienzo y el resto, apaisadas, en su orden', () => {
+    const { grandes, apaisadas } = repartirTecnicas(todos)
+    expect(grandes.map((i) => i.slug)).toEqual(['geofono', 'termografia', 'camara-de-arquetas'])
+    expect(apaisadas.map((i) => i.slug)).toEqual(['gas-trazador', 'medidor-de-humedad'])
   })
-  it('falla si falta un instrumento con foto', () => {
+  it('falla si falta un instrumento grande', () => {
     expect(() => repartirTecnicas(todos.filter((i) => i.slug !== 'termografia'))).toThrow('termografia')
   })
-  it('falla si un instrumento con foto no la tiene', () => {
-    const sinFoto = todos.map((i) => (i.slug === 'geofono' ? { ...i, foto: undefined } : i))
-    expect(() => repartirTecnicas(sinFoto)).toThrow('geofono')
+  it.each(['geofono', 'gas-trazador'])('falla si %s no tiene foto: todas las técnicas la llevan', (slug) => {
+    const sinFoto = todos.map((i) => (i.slug === slug ? { ...i, foto: undefined } : i))
+    expect(() => repartirTecnicas(sinFoto)).toThrow(slug)
   })
 })
 
