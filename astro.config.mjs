@@ -9,7 +9,7 @@ const underConstruction =
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://sabis.pro',
+  site: 'https://sabishome.es',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
@@ -22,6 +22,8 @@ export default defineConfig({
   env: {
     schema: {
       UNDER_CONSTRUCTION: envField.boolean({ context: 'server', access: 'public', default: false }),
+      // La pone Vercel en el build: dominio de producción, sin protocolo. Solo se usa para `og:image`.
+      VERCEL_PROJECT_PRODUCTION_URL: envField.string({ context: 'server', access: 'public', optional: true }),
     },
   },
   fonts: [
